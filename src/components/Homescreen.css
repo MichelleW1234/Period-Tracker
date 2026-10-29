@@ -1,0 +1,48 @@
+.calendar{
+
+    height: 50rem;
+    width: 80rem;;
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(1fr);
+
+    gap: 1rem;
+    
+}
+
+.calendarCell{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border: 0.5rem solid rgb(120, 0, 122);
+
+}
+
+.calendarCellOccupied{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border: 0.5rem solid rgb(0, 255, 38);
+
+}
+
+.buttonrow{
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3rem;
+
+}
