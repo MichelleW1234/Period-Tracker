@@ -1,10 +1,16 @@
+import {useState} from "react";
+
 import { endDateKey, monthKey, startDateKey, yearKey } from "../constants.js";
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
 import {useMonth} from "./../providers/MonthProvider.jsx";
 
+import EditingFlag from "./EditingFlag.jsx";
+
 import "./Homescreen.css";
 
 function Homescreen() {
+
+  const [dateToEdit, setDateToEdit] = useState(0);
 
   const {Month, setMonth} = useMonth();
   const {PeriodData, setPeriodData} = usePeriodData();
@@ -14,36 +20,118 @@ function Homescreen() {
     month: "long"
   });
 
+  const today = new Date();
+  const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
 
-  const choosingDate = (currDate) => {
 
-    setPeriodData(prev => {
+  const editingDate = (currDate) => {
 
-      const value = prev.find(dict => currDate.getTime() === dict[startDateKey].getTime() || currDate.getTime() === dict[endDateKey].getTime());
+    if (currDate === todayDate) {
 
-      if (value){
+      let averagePeriodLength;
 
-        if (prev[value][startDateKey].getTime() === currDate) {
+      if (PeriodData.length === 0) {
 
-          prev[value][startDateKey] = null;
-
-        } else {
-
-          prev[value][endDateKey] = null; // set to average length instead?
-
-        }
+        averagePeriodLength = 7 * 24 * 60 * 60 * 1000;
 
       } else {
 
-
-        
+        averagePeriodLength = PeriodData.reduce((sum, period) => {
+          return sum + (period[endDateKey] - period[startDateKey]);
+        }, 0)  / PeriodData.length;
 
       }
 
-    });
+      setPeriodData(prev => {
+
+        let copy = [...prev];
+
+        copy.push({[startDateKey]: currDate, [endDateKey] : currDate + averagePeriodLength})
+
+        return copy;
+
+      });
+
+    } else {
+
+      setPeriodData(prev => {
+
+        let copy = [...prev];
+
+        const index = copy.findIndex(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
+
+        if (index !== -1){
+
+          if (currDate === copy[index][startDateKey]){
+
+            copy.splice(index, 1);
+
+          } else {
+
+            copy.splice(index, 1, {[startDateKey] : copy[index][startDateKey], [endDateKey] : currDate});
+
+          }
+          
+        } else {
+
+          const closestIndex = PeriodData.reduce((bestIndex, current, index) => {
+              return Math.abs(current[endDateKey] - currDate) <
+                    Math.abs(PeriodData[bestIndex][endDateKey] - currDate)
+                  ? index
+                  : bestIndex;
+          }, 0);
+
+          if (copy[closestIndex][startDateKey] > currDate){
+
+            copy.splice(closestIndex, 1, {[startDateKey] : currDate, [endDateKey] : copy[closestIndex][endDateKey]});
+            
+          } else {
+
+            copy.splice(closestIndex, 1, {[startDateKey] : copy[closestIndex][startDateKey], [endDateKey] : currDate});
+
+          }
+
+        }
+
+        return copy;
+
+      });
+
+    }
+  
+  }
+
+
+  const addingDate = (currDate) => {
+
+    let averagePeriodLength;
+
+    if (PeriodData.length === 0) {
+
+      averagePeriodLength = 7 * 24 * 60 * 60 * 1000;
+
+    } else {
+
+      averagePeriodLength = PeriodData.reduce((sum, period) => {
+        return sum + (period.endDate - period.startDate);
+      }, 0);
+
+    }
   
 
+    setPeriodData(prev => {
+
+      let copy = [...prev];
+
+      copy.push({[startDateKey]: currDate, [endDateKey] : currDate + averagePeriodLength})
+
+      return copy;
+
+    });
+
   }
+
+
 
   const backMonth = () => {
 
@@ -95,47 +183,84 @@ function Homescreen() {
 
   
   return (
-    <div className="screen">
-      <h1>Your Period Tracker:</h1>
-      <h2>{monthName} {Month[yearKey]}</h2>
 
-      <div className = "calendar">
+    <>
+      {dateToEdit !== -1 &&
+        <EditingFlag
+          dateToEdit = {dateToEdit}
+          setDateToEdit = {setDateToEdit}
+        />
+      }
+      <div className="screen">
+        <h1>Your Period Tracker:</h1>
+        <h2>{monthName} {Month[yearKey]}</h2>
 
-        {Array.from({ length: daysInMonth }).map((_, num) => {
+          <div className = "calendar">
 
-          const currDate = new Date(Month[yearKey], Month[monthKey], num);
-          const exists = PeriodData.some(item =>
-            item[startDateKey].getTime() >= currDate.getTime() && item[endDateKey].getTime() <= currDate.getTime()
-          );
+            {Array.from({ length: daysInMonth }).map((_, num) => {
 
-          return (
+              const currDate = new Date(Month[yearKey], Month[monthKey], num).getTime();
+              const exists = PeriodData.some(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
 
-            exists ? (
+              return (
 
-              <div key={num + 1} className="calendarCellOccupied" onClick = {() => choosingDate(currDate)}>
-                <p>{num + 1}</p>
-              </div>
+                currDate > todayDate ? (
 
-            ) : (
+                  <div 
+                  key={num + 1} 
+                  className="calendarCellUnchangeable">
+                    <p>{num + 1}</p>
+                  </div>
 
-              <div key={num + 1} className="calendarCell" onClick = {() => choosingDate(currDate)}>
-                <p>{num + 1}</p>
-              </div>
+                ) : currDate < todayDate ? (
 
-            )
+                  exists ? (
 
-          )
+                    <div
+                      key={num + 1} 
+                      className="calendarCellOccupied"
+                      onClick = {() => setDateToEdit(currDate)}>
+                      <p>{num + 1}</p>
+                    </div>
 
-        })}
+                  ) : (
 
+                    <div
+                    key={num + 1}
+                    className="calendarCellPast">
+                      <p>{num + 1}</p>
+                    </div>
+
+                  )
+                   
+                ) : (
+
+                  <div
+                    key={num + 1} 
+                    className={ 
+                      exists ? "calendarCellOccupied"
+                      : "calendarCell"
+                    }
+                    onClick = {() => editingDate(currDate)}>
+                    <p>{num + 1}</p>
+                  </div>
+
+                )
+
+              )
+
+            })}
+
+          </div>
+
+
+        <div className="buttonrow">
+          <button onClick = {() => backMonth()}>Last</button>
+          <button onClick = {() => forwardMonth()}>Next</button>
+        </div>
+        
       </div>
-
-      <div className="buttonrow">
-        <button onClick = {() => backMonth()}>Last</button>
-        <button onClick = {() => forwardMonth()}>Next</button>
-      </div>
-      
-    </div>
+    </>
   );
 }
 
