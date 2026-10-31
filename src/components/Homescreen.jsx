@@ -15,14 +15,13 @@ function Homescreen() {
   const {Month, setMonth} = useMonth();
   const {PeriodData, setPeriodData} = usePeriodData();
 
-  const daysInMonth = new Date(new Date().getFullYear(), Month[monthKey] + 1,0).getDate();
+  const daysInMonth = new Date(Month[yearKey], Month[monthKey] + 1,0).getDate();
   const monthName = new Date(2000, Month[monthKey]).toLocaleString("en-US", {
     month: "long"
   });
 
   const today = new Date();
   const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
-
 
   const editingDate = (currDate) => {
 
@@ -185,19 +184,54 @@ function Homescreen() {
   return (
 
     <>
+      {/*
       {dateToEdit !== -1 &&
         <EditingFlag
           dateToEdit = {dateToEdit}
           setDateToEdit = {setDateToEdit}
         />
       }
+      */}
       <div className="screen">
         <h1>Your Period Tracker:</h1>
         <h2>{monthName} {Month[yearKey]}</h2>
 
+          <div className="calendarDates">
+            <h2 className="calendarDate">Sunday</h2>
+            <h2 className="calendarDate">Monday</h2>
+            <h2 className="calendarDate">Tuesday</h2>
+            <h2 className="calendarDate">Wednesday</h2>
+            <h2 className="calendarDate">Thursday</h2>
+            <h2 className="calendarDate">Friday</h2>
+            <h2 className="calendarDate">Saturday</h2>
+          </div>
+
           <div className = "calendar">
 
-            {Array.from({ length: daysInMonth }).map((_, num) => {
+            {Array.from({ length: new Date(Month[yearKey], Month[monthKey], 1).getDay()}).map((_, num) => {
+
+              const isSunday = (new Date(Month[yearKey], Month[monthKey], 1).getDay()) === 0;
+
+              return(
+
+                !isSunday  ? (
+
+                  <div
+                    key={num} 
+                    className="calendarCellBlank">
+                  </div>
+
+                ) : (
+
+                  null
+
+                )
+
+              )
+            
+            })}
+
+            {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
 
               const currDate = new Date(Month[yearKey], Month[monthKey], num).getTime();
               const exists = PeriodData.some(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
@@ -207,9 +241,9 @@ function Homescreen() {
                 currDate > todayDate ? (
 
                   <div 
-                  key={num + 1} 
+                  key={num} 
                   className="calendarCellUnchangeable">
-                    <p>{num + 1}</p>
+                    <p>{num}</p>
                   </div>
 
                 ) : currDate < todayDate ? (
@@ -217,18 +251,18 @@ function Homescreen() {
                   exists ? (
 
                     <div
-                      key={num + 1} 
+                      key={num} 
                       className="calendarCellOccupied"
                       onClick = {() => setDateToEdit(currDate)}>
-                      <p>{num + 1}</p>
+                      <p>{num}</p>
                     </div>
 
                   ) : (
 
                     <div
-                    key={num + 1}
+                    key={num}
                     className="calendarCellPast">
-                      <p>{num + 1}</p>
+                      <p>{num}</p>
                     </div>
 
                   )
@@ -236,13 +270,13 @@ function Homescreen() {
                 ) : (
 
                   <div
-                    key={num + 1} 
+                    key={num} 
                     className={ 
                       exists ? "calendarCellOccupied"
                       : "calendarCell"
                     }
                     onClick = {() => editingDate(currDate)}>
-                    <p>{num + 1}</p>
+                    <p>{num}</p>
                   </div>
 
                 )

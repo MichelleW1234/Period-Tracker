@@ -186,7 +186,7 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
 
         <div className = "calendar">
 
-          {Array.from({ length: daysInMonth }).map((_, num) => {
+          {Array.from({ length: daysInMonth}).map((_, num) => {
 
             const currDate = new Date(Month[yearKey], Month[monthKey], num).getTime();
             const exists = PeriodData.some(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
