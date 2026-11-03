@@ -2,234 +2,187 @@ import {useState} from "react";
 
 import { endDateKey, monthKey, startDateKey, yearKey } from "../constants.js";
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
-import {useMonth} from "./../providers/MonthProvider.jsx";
 
-import "./Homescreen.css";
+import "./EditingFlag.css";
 
 function EditingFlag({dateToEdit, setDateToEdit}) {
 
-  const {Month, setMonth} = useMonth();
   const {PeriodData, setPeriodData} = usePeriodData();
+  const [newEvent, setNewEvent] = useState({"start": dateToEdit, "end": -1, "title": ""})
 
-  const daysInMonth = new Date(new Date().getFullYear(), Month[monthKey] + 1,0).getDate();
-  const monthName = new Date(2000, Month[monthKey]).toLocaleString("en-US", {
+  const dateString = new Date(dateToEdit).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  const [month, setMonth] = useState(new Date(dateToEdit).getMonth());
+  const [year, setYear] = useState(new Date(dateToEdit).getFullYear());
+  
+  const daysInMonth = new Date(year, month + 1,0).getDate();
+  const monthName = new Date(2000, month).toLocaleString("en-US", {
     month: "long"
   });
 
-  const today = new Date();
-  const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
 
 
-  const editingDate = (currDate) => {
 
-    if (currDate === todayDate) {
+  const addEventEndDate = (currDate) => {
 
-      let averagePeriodLength;
+    setNewEvent(prev => ({
 
-      if (PeriodData.length === 0) {
+      ...prev,
 
-        averagePeriodLength = 7 * 24 * 60 * 60 * 1000;
+      "end": currDate
 
-      } else {
-
-        averagePeriodLength = PeriodData.reduce((sum, period) => {
-          return sum + (period[endDateKey] - period[startDateKey]);
-        }, 0)  / PeriodData.length;
-
-      }
-
-      setPeriodData(prev => {
-
-        let copy = [...prev];
-
-        copy.push({[startDateKey]: currDate, [endDateKey] : currDate + averagePeriodLength})
-
-        return copy;
-
-      });
-
-    } else {
-
-      setPeriodData(prev => {
-
-        let copy = [...prev];
-
-        const index = copy.findIndex(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
-
-        if (index !== -1){
-
-          if (currDate === copy[index][startDateKey]){
-
-            copy.splice(index, 1);
-
-          } else {
-
-            copy.splice(index, 1, {[startDateKey] : copy[index][startDateKey], [endDateKey] : currDate});
-
-          }
-          
-        } else {
-
-          const closestIndex = PeriodData.reduce((bestIndex, current, index) => {
-              return Math.abs(current[endDateKey] - currDate) <
-                    Math.abs(PeriodData[bestIndex][endDateKey] - currDate)
-                  ? index
-                  : bestIndex;
-          }, 0);
-
-          if (copy[closestIndex][startDateKey] > currDate){
-
-            copy.splice(closestIndex, 1, {[startDateKey] : currDate, [endDateKey] : copy[closestIndex][endDateKey]});
-            
-          } else {
-
-            copy.splice(closestIndex, 1, {[startDateKey] : copy[closestIndex][startDateKey], [endDateKey] : currDate});
-
-          }
-
-        }
-
-        return copy;
-
-      });
-
-    }
-  
-  }
-
-
-  const addingDate = (currDate) => {
-
-    let averagePeriodLength;
-
-    if (PeriodData.length === 0) {
-
-      averagePeriodLength = 7 * 24 * 60 * 60 * 1000;
-
-    } else {
-
-      averagePeriodLength = PeriodData.reduce((sum, period) => {
-        return sum + (period.endDate - period.startDate);
-      }, 0);
-
-    }
-  
-
-    setPeriodData(prev => {
-
-      let copy = [...prev];
-
-      copy.push({[startDateKey]: currDate, [endDateKey] : currDate + averagePeriodLength})
-
-      return copy;
-
-    });
+    }));
 
   }
 
+  const confirm = () => {
 
-
-  const backMonth = () => {
-
-    if (Month[monthKey] === 0) {
-
-      setMonth(prev => ({
-
-        [monthKey]: 11,
-        [yearKey]: prev[yearKey] - 1
-
-      }));
-
-    } else {
-
-      setMonth(prev => ({
-
+    setPeriodData(prev => [
         ...prev,
-        [monthKey]: prev[monthKey] - 1,
+        newEvent
+    ]);
 
-      }));
-
-    }
+    setDateToEdit(-1);
 
   }
 
-    const forwardMonth = () => {
+   const backMonth = () => {
 
-    if (Month[monthKey] === 11) {
+    if (month === 0) {
 
-      setMonth(prev => ({
-
-        [monthKey]: 0,
-        [yearKey]: prev[yearKey] + 1
-
-      }));
+      setMonth(11);
+      setYear(prev => prev - 1);
 
     } else {
 
-      setMonth(prev => ({
-
-        ...prev,
-        [monthKey]: prev[monthKey] + 1,
-
-      }));
+      setMonth(prev => prev -1);
 
     }
 
   }
+
+  const forwardMonth = () => {
+
+    if (month === 11) {
+
+      setMonth(0);
+      setYear(prev => prev + 1);
+
+    } else {
+
+      setMonth(prev => prev + 1);
+
+    }
+
+  }
+
 
   
   return (
+
     <div className="screenFloatingFlag">
-      <h2>{monthName} {Month[yearKey]}</h2>
+      <div className="eventClipboard">
+        <h1>Adding an event for: {dateString}</h1>
 
-      <button onClick = {() => setDateToEdit(-1)}>Close</button>
+        <h2>Event: </h2>
+        <input/>
 
-        <div className = "calendar">
+        <div>
 
-          {Array.from({ length: daysInMonth}).map((_, num) => {
+          <h1>{monthName} {year}</h1>
 
-            const currDate = new Date(Month[yearKey], Month[monthKey], num).getTime();
-            const exists = PeriodData.some(period => period[startDateKey] <= currDate && currDate <= period[endDateKey]);
+          <div className="miniCalendarDates">
+            <h2 className="calendarDate">Sun</h2>
+            <h2 className="calendarDate">Mon</h2>
+            <h2 className="calendarDate">Tue</h2>
+            <h2 className="calendarDate">Wed</h2>
+            <h2 className="calendarDate">Thur</h2>
+            <h2 className="calendarDate">Fri</h2>
+            <h2 className="calendarDate">Sat</h2>
+          </div>
 
-            return (
+          <div className = "miniCalendar">
 
-              currDate >= todayDate ? (
+            {Array.from({ length: new Date(year, month, 1).getDay()}).map((_, num) => {
 
-                <div 
-                key={num + 1} 
-                className="calendarCellUnchangeable">
-                  <p>{num + 1}</p>
-                </div>
+              const isSunday = (new Date(year, month, 1).getDay()) === 0;
 
-              ) : (
+              return(
 
-                <div
-                  key={num + 1} 
-                  className={ 
-                    exists ? "calendarCellOccupied"
-                    : currDate < todayDate ? "calendarCellPast" 
-                    : "calendarCell"
-                  } 
-                  onClick = {() => editingDate(currDate)}>
-                  <p>{num + 1}</p>
-                </div>
+                !isSunday  ? (
+
+                  <div
+                    key={num} 
+                    className="calendarCellBlank">
+                  </div>
+
+                ) : (
+
+                  null
+
+                )
+
+              )
+            
+            })}
+
+            {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
+
+              const currDate = new Date(year, month, num).getTime();
+
+              return (
+
+                currDate >= dateToEdit ? (
+
+                  <div 
+                    key={num} 
+                    className= {currDate === dateToEdit ?  "calendarCellCurrent"
+                      : currDate > dateToEdit && (newEvent["end"] !== -1 && currDate <= newEvent["end"]) ? "calendarCellCurrent" 
+                      : "calendarCellPast"}
+                    onClick={() => addEventEndDate(currDate)}
+                  >
+                    <p>{num}</p>
+                  </div>
+
+                ) : (
+
+                  <div 
+                    key={num} 
+                    className= "calendarCellPast"
+                  >
+                    <p>{num}</p>
+                  </div>
+
+                )
 
               )
 
-            )
+            })}
 
-          })}
+          </div>
+
+          <div className="buttonrow">
+            <button onClick = {() => backMonth()}>Last</button>
+            <button onClick = {() => forwardMonth()}>Next</button>
+          </div>
 
         </div>
-
-
-      <div className="buttonrow">
-        <button onClick = {() => backMonth()}>Last</button>
-        <button onClick = {() => forwardMonth()}>Next</button>
+          
       </div>
       
+      <div className="buttonrow">
+        <button onClick = {() => setDateToEdit(-1)}>Cancel</button>
+        <button onClick = {() => confirm()}>Confirm Event</button>
+      </div>
+
     </div>
+
   );
+
 }
 
 export default EditingFlag;

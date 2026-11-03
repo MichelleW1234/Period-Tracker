@@ -1,5 +1,5 @@
 /*
-    [{period start date, period end date}]
+  [{event start date, event end date, event title}]
 */
 
 import { createContext, useContext, useState, useEffect } from "react";
