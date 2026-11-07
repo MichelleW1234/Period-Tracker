@@ -10,7 +10,13 @@
     grid-template-columns: repeat(7, 1fr);
     grid-auto-rows: 10rem;
 
-    gap: 1rem;
+    gap: 1rem; 
+
+    h1 {
+
+        font-size: 3rem;
+
+    }
     
 }
 
@@ -53,45 +59,30 @@
 
 
 
-.calendarCellFuture{
+.calendarCellOther{
 
     height: 100%;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+    gap: 1rem;
 
     border: 0.5rem solid rgb(124, 0, 126);
     background-color: rgb(254, 203, 255);
 
-}
-
-.calendarCellFuture:hover{
-
-    border: 0.5rem solid rgb(17, 255, 0);
+    transition: transform 0.3s ease;
 
 }
 
+.calendarCellOther:hover{
 
-.calendarCellPast{
-
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    border: 0.5rem solid rgb(124, 0, 126);
-    background-color: rgb(254, 203, 255);
+    transform: scale(1.25);
 
 }
-
-.calendarCellPast:hover{
-
-    border: 0.5rem solid rgb(17, 255, 0);
-
-}
-
 
 .calendarCellCurrent{
 
@@ -100,15 +91,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+    gap: 1rem;
 
     border: 0.5rem solid rgb(255, 0, 0);
     background-color: rgb(254, 203, 255);
+
+    transition: transform 0.3s ease;
 
 }
 
 .calendarCellCurrent:hover{
 
-    border: 0.5rem solid rgb(17, 255, 0);
+    transform: scale(1.25);
 
 }
 
@@ -122,5 +119,16 @@
 
     gap: 3rem;
 
+
+}
+
+.calendarOptions {
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2rem;
 
 }

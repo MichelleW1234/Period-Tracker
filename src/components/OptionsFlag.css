@@ -1,0 +1,13 @@
+.eventClipboard{
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: aliceblue;
+
+    gap: 3rem;
+    padding: 3rem;
+    border-radius: 25px;
+
+}

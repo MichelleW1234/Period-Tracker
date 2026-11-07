@@ -1,18 +1,21 @@
 import {useState} from "react";
+import { Link } from "react-router-dom";
 
 import { endDateKey, monthKey, startDateKey, yearKey } from "../constants.js";
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
+import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
+import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
 
-import EditingFlag from "./EditingFlag.jsx";
+import OptionsFlag from "./OptionsFlag.jsx";
 
 import "./Homescreen.css";
 
+
 function Homescreen() {
 
-  const [dateToEdit, setDateToEdit] = useState(-1);
+  const [currDate, setCurrDate] = useState(-1);
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
-
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -58,10 +61,10 @@ function Homescreen() {
 
     <>
 
-      {dateToEdit !== -1 &&
-        <EditingFlag
-          dateToEdit = {dateToEdit}
-          setDateToEdit = {setDateToEdit}
+      {currDate !== -1 && 
+        <OptionsFlag 
+          currDate = {currDate}
+          setCurrDate = {setCurrDate}
         />
       }
 
@@ -112,16 +115,13 @@ function Homescreen() {
 
                 <div 
                   key={num} 
-                  className={currDate > todayDate ?
-                    "calendarCellFuture"
-                  : currDate < todayDate ? 
-                   "calendarCellPast"
-                  : "calendarCellCurrent"}
+                  className={currDate === todayDate ?
+                    "calendarCellCurrent"
+                    : "calendarCellOther"}
+                  onClick = {() => setCurrDate(currDate)}
                 >
-                  <p>{num}</p>
-                  <button onClick = {() => setDateToEdit(currDate)}>+</button>
+                  <h1>{num}</h1>
                 </div>
-
 
               )
 
@@ -129,14 +129,13 @@ function Homescreen() {
 
           </div>
 
-
         <div className="buttonrow">
-          <button onClick = {() => backMonth()}>Last</button>
-          <button onClick = {() => forwardMonth()}>Next</button>
+          <button className="buttonActive" onClick = {() => backMonth()}>Last</button>
+          <button className="buttonActive" onClick = {() => forwardMonth()}>Next</button>
         </div>
         
       </div>
-    </>
+</>
   );
 }
 

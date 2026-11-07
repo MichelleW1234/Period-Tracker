@@ -1,25 +1,15 @@
-.eventClipboard{
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    background-color: aliceblue;
-
-    gap: 3rem;
-    padding: 3rem;
-    border-radius: 25px;
-
-}
 
 .eventCheckList {
 
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    gap: 1rem;
+    gap: 2rem;
 
 }
+
 
 .miniCalendar{
 
@@ -32,7 +22,6 @@
     grid-auto-rows: 4rem;
 
     gap: 1rem;
-    
 
 }
 
@@ -45,5 +34,45 @@
     gap: 1rem;
 
     width:40rem;
+
+}
+
+.miniCalendarBoxNoninteractive{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(255, 204, 248);
+
+}
+
+
+.miniCalendarBoxInteractiveUnmarked{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(255, 204, 248);
+    border: 0.5rem solid rgb(124, 0, 107);
+
+}
+
+
+.miniCalendarBoxInteractiveMarked{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(255, 204, 248);
+    border: 0.5rem solid rgb(255, 0, 0);
 
 }

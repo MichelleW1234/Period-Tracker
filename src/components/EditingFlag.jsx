@@ -1,24 +1,28 @@
 import {useState} from "react";
+import {Link } from "react-router-dom";
 
 import { endDateKey, monthKey, startDateKey, yearKey } from "../constants.js";
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
+import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
+import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
 
 import "./EditingFlag.css";
 
-function EditingFlag({dateToEdit, setDateToEdit}) {
+function EditingFlag() {
 
   const {PeriodData, setPeriodData} = usePeriodData();
-  const [newEvent, setNewEvent] = useState({"start": dateToEdit, "end": -1, "title": ""})
+  const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
+  const {CurrentDate, setCurrentDate} = useCurrentDate();
 
-  const dateString = new Date(dateToEdit).toLocaleDateString("en-US", {
+  const [month, setMonth] = useState(new Date(CurrentEvent["start"]).getMonth());
+  const [year, setYear] = useState(new Date(CurrentEvent["start"]).getFullYear());
+
+  const dateString = new Date(CurrentEvent["start"]).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric"
   });
 
-  const [month, setMonth] = useState(new Date(dateToEdit).getMonth());
-  const [year, setYear] = useState(new Date(dateToEdit).getFullYear());
-  
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
     month: "long"
@@ -29,7 +33,7 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
 
   const addEventEndDate = (currDate) => {
 
-    setNewEvent(prev => ({
+    setCurrentEvent(prev => ({
 
       ...prev,
 
@@ -41,12 +45,34 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
 
   const confirm = () => {
 
-    setPeriodData(prev => [
-        ...prev,
-        newEvent
-    ]);
+    const startDate = new Date(CurrentEvent["start"]).setHours(...CurrentEvent["startTime"].split(":").map(Number));
+    const endDate = new Date(CurrentEvent["end"]).setHours(...CurrentEvent["endTime"].split(":").map(Number));
 
-    setDateToEdit(-1);
+    if (CurrentEvent["id"]) {
+
+      setPeriodData(prev => ({
+          ...prev,
+          [CurrentEvent["id"]]: {
+              "startDate": startDate,
+              "endDate": endDate,
+              "title": CurrentEvent["title"]
+          }
+      }));
+
+    } else {
+
+      setPeriodData(prev => ({
+        ...prev,
+        [crypto.randomUUID()]: {
+            "startDate": startDate,
+            "endDate": endDate,
+            "title": CurrentEvent["title"]
+        }
+      }));
+
+    }
+
+    setCurrentEvent(-1);
 
   }
 
@@ -84,14 +110,25 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
   
   return (
 
-    <div className="screenFloatingFlag">
+    <div className="screen">
       <div className="eventClipboard">
         <h1>Adding an event for: {dateString}</h1>
 
-        <h2>Event: </h2>
-        <input/>
+        <h2>Event: <input 
+          className=""
+          type="text"
+          value={CurrentEvent["title"]}
+          onChange={(e) => {
+            setCurrentEvent((prev) => ({
+              ...prev,
+              "title": e.target.value
+            }));
+          }}
+          placeholder="Untitled"
+        />
+        </h2>
 
-        <div>
+        <div className="eventCheckList">
 
           <h1>{monthName} {year}</h1>
 
@@ -136,13 +173,13 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
 
               return (
 
-                currDate >= dateToEdit ? (
+                currDate >= CurrentEvent["start"] ? (
 
                   <div 
                     key={num} 
-                    className= {currDate === dateToEdit ?  "calendarCellCurrent"
-                      : currDate > dateToEdit && (newEvent["end"] !== -1 && currDate <= newEvent["end"]) ? "calendarCellCurrent" 
-                      : "calendarCellPast"}
+                    className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
+                      : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
+                      : "miniCalendarBoxInteractiveUnmarked"}
                     onClick={() => addEventEndDate(currDate)}
                   >
                     <p>{num}</p>
@@ -152,7 +189,7 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
 
                   <div 
                     key={num} 
-                    className= "calendarCellPast"
+                    className= "miniCalendarBoxNoninteractive"
                   >
                     <p>{num}</p>
                   </div>
@@ -166,18 +203,63 @@ function EditingFlag({dateToEdit, setDateToEdit}) {
           </div>
 
           <div className="buttonrow">
-            <button onClick = {() => backMonth()}>Last</button>
-            <button onClick = {() => forwardMonth()}>Next</button>
+            <button className="buttonActive" onClick = {() => backMonth()}>Last</button>
+            <button className="buttonActive" onClick = {() => forwardMonth()}>Next</button>
           </div>
+
+          <h2>
+            Starts: {new Date(CurrentEvent["start"]).toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric"
+            })}  at: <input 
+                        type="time"
+                        value={CurrentEvent["startTime"]}
+                        onChange={(e) => {
+                          setCurrentEvent((prev) => ({
+                            ...prev,
+                            "startTime": e.target.value
+                          }));
+                        }}
+                    />
+          </h2>
+
+          <h2>
+            Ends: {new Date(CurrentEvent["end"]).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                  })} at: <input 
+                      type="time"
+                      value={CurrentEvent["endTime"]}
+                      onChange={(e) => {
+                        setCurrentEvent((prev) => ({
+                          ...prev,
+                          "endTime": e.target.value
+                        }));
+                      }}
+                  />
+          </h2>
 
         </div>
           
       </div>
       
-      <div className="buttonrow">
-        <button onClick = {() => setDateToEdit(-1)}>Cancel</button>
-        <button onClick = {() => confirm()}>Confirm Event</button>
-      </div>
+      {CurrentDate === -1 ? (
+
+        <div className="buttonrow">
+          <Link to = "/home" className="buttonActive" onClick = {() => setCurrentEvent(-1)}>Cancel and Back</Link>
+          <Link to = "/home" className="buttonActive" onClick = {() => confirm()}>Confirm and Save Event</Link>
+        </div>
+
+      ) : (
+
+        <div className="buttonrow">
+          <Link to = "/date" className="buttonActive" onClick = {() => setCurrentEvent(-1)}>Cancel and Back</Link>
+          <Link to = "/date" className="buttonActive" onClick = {() => confirm()}>Confirm and Save Event</Link>
+        </div>
+
+      )}
 
     </div>
 
