@@ -1,19 +1,21 @@
 import {useState} from "react";
-import { Link } from "react-router-dom";
 
-import { endDateKey, monthKey, startDateKey, yearKey } from "../constants.js";
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
-import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
 import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
 
 import OptionsFlag from "./OptionsFlag.jsx";
 
 import "./Homescreen.css";
+import { useEventInformer } from "../providers/EventInformerProvider.jsx";
+
 
 
 function Homescreen() {
 
-  const [currDate, setCurrDate] = useState(-1);
+  const {PeriodData, setPeriodData} = usePeriodData();
+  const {CurrentDate, setCurrentDate} = useCurrentDate();
+  const {EventInformer, setEventInformer} = useEventInformer();
+
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
 
@@ -61,11 +63,8 @@ function Homescreen() {
 
     <>
 
-      {currDate !== -1 && 
-        <OptionsFlag 
-          currDate = {currDate}
-          setCurrDate = {setCurrDate}
-        />
+      {CurrentDate !== -1 && 
+        <OptionsFlag/>
       }
 
       <div className="screen">
@@ -109,18 +108,26 @@ function Homescreen() {
 
             {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
 
-              const currDate = new Date(year, month, num).getTime();
+              const date = new Date(year, month, num).getTime();
+              const events = Object.entries(PeriodData).some(event => date >= event[1]["startDate"] && date <= event[1]["endDate"]);
 
               return (
 
                 <div 
-                  key={num} 
-                  className={currDate === todayDate ?
-                    "calendarCellCurrent"
-                    : "calendarCellOther"}
-                  onClick = {() => setCurrDate(currDate)}
+                  key={num}
+                  className={date === todayDate && events ?
+                              "calendarCellCurrentEvents"
+                              : date === todayDate ? 
+                              "calendarCellCurrent"
+                              : events ? 
+                              "calendarCellOtherEvents"
+                              : "calendarCellOther"
+                            }
+                  onClick = {() => setCurrentDate(date)}
                 >
+
                   <h1>{num}</h1>
+                  
                 </div>
 
               )
@@ -135,7 +142,26 @@ function Homescreen() {
         </div>
         
       </div>
-</>
+
+      <div className="todoList">
+        <h1> Active Events: </h1>
+
+        {EventInformer.map((event, index) => (
+
+          event["status"] ? (
+
+            <h2 key = {index} className="test">{PeriodData[event["id"]]["title"]}</h2>
+
+          ) : (
+
+            null
+
+          )
+
+        ))}
+          
+      </div>
+    </>
   );
 }
 

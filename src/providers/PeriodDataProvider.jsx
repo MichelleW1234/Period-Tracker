@@ -11,9 +11,9 @@ export function PeriodDataProvider({ children }) {
   const [PeriodData, setPeriodData] = useState(() => {
     try {
       const bound_Sequence_PeriodDataStored = JSON.parse(localStorage.getItem("PeriodData"));
-      return bound_Sequence_PeriodDataStored ? bound_Sequence_PeriodDataStored : [];
+      return bound_Sequence_PeriodDataStored ? bound_Sequence_PeriodDataStored : {};
     } catch {
-      return  [];
+      return  {};
     }
   });
 

@@ -10,7 +10,7 @@ body{
   user-select: none;
 
   /*For fallback:*/
-  background-color: rgb(255, 121, 251);
+  background-color: rgb(255, 134, 251);
   
 }
 
@@ -67,10 +67,6 @@ body{
   background-color: rgb(127, 66, 132);
 
 }
-
-
-
-
 
 
 

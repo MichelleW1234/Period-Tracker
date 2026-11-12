@@ -58,7 +58,6 @@
 }
 
 
-
 .calendarCellOther{
 
     height: 100%;
@@ -80,7 +79,35 @@
 
 .calendarCellOther:hover{
 
-    transform: scale(1.25);
+    transform: scale(1.15);
+
+}
+
+
+
+.calendarCellOtherEvents{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+    gap: 1rem;
+
+    color: white;
+    border: 0.5rem solid rgb(124, 0, 126);
+    background-color: rgb(238, 0, 255);
+
+    transition: transform 0.3s ease;
+
+}
+
+.calendarCellOtherEvents:hover{
+
+    transform: scale(1.15);
 
 }
 
@@ -105,7 +132,34 @@
 
 .calendarCellCurrent:hover{
 
-    transform: scale(1.25);
+    transform: scale(1.15);
+
+}
+
+
+.calendarCellCurrentEvents{
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+    gap: 1rem;
+
+    color: white;
+    border: 0.5rem solid rgb(0, 255, 13);
+    background-color: rgb(238, 0, 255);
+
+    transition: transform 0.3s ease;
+
+}
+
+.calendarCellCurrentEvents:hover{
+
+    transform: scale(1.15);
 
 }
 
@@ -130,5 +184,30 @@
     justify-content: center;
 
     gap: 2rem;
+
+}
+
+.todoList {
+
+    max-height: 75vh;
+    position: absolute;
+    top: 5rem;
+    right: 5rem;
+
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    gap: 1rem;
+
+}
+
+.test{
+
+    width: 30rem;
+
+    padding: 2rem;
+
+    background-color: rgb(241, 203, 255);
 
 }
