@@ -109,25 +109,23 @@ function Homescreen() {
             {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
 
               const date = new Date(year, month, num).getTime();
-              const events = Object.entries(PeriodData).some(event => date >= event[1]["startDate"] && date <= event[1]["endDate"]);
+              const events = Object.entries(PeriodData).filter(([id, event]) =>
+                              new Date(date).toLocaleDateString() === new Date(event["startDate"]).toLocaleDateString()
+                              && Date.now() <= event["endDate"]
+                            ).length;
 
               return (
 
                 <div 
                   key={num}
-                  className={date === todayDate && events ?
-                              "calendarCellCurrentEvents"
-                              : date === todayDate ? 
+                  className={ date === todayDate ? 
                               "calendarCellCurrent"
-                              : events ? 
-                              "calendarCellOtherEvents"
                               : "calendarCellOther"
                             }
                   onClick = {() => setCurrentDate(date)}
                 >
-
+                  <p className="calendarCellEventCount">({events})</p>
                   <h1>{num}</h1>
-                  
                 </div>
 
               )
@@ -144,19 +142,54 @@ function Homescreen() {
       </div>
 
       <div className="todoList">
-        <h1> Active Events: </h1>
+        <h1> Your Reminders: </h1>
 
-        {EventInformer.map((event, index) => (
+        {EventInformer.map((id, index) => (
 
-          event["status"] ? (
+          <div key = {index}>
+            <div key = {index} className="todoListCard">
 
-            <h2 key = {index} className="test">{PeriodData[event["id"]]["title"]}</h2>
+              <h1> {PeriodData[id]["title"]}</h1>
+                
+              {PeriodData[id]["remind"] === 0 ? (
+                
+                <h2> Scheduled: right now</h2>
+              
+              ) : PeriodData[id]["remind"] === 1800000 ? (
 
-          ) : (
+                <h2> Scheduled: in 30 minutes</h2>
+                
+              ) : PeriodData[id]["remind"] === 3600000 ? (
 
-            null
+                <h2> Scheduled: in 1 hour</h2>
 
-          )
+              ) : (
+
+                <h2> Scheduled: in 1 day</h2>
+
+              )}
+              
+              <h2> 
+                Starts: {new Date(PeriodData[id]["startDate"]).toLocaleString("en-US", {
+                                            month: "long",
+                                            day: "numeric",
+                                            year: "numeric",
+                                            hour: "numeric",
+                                            minute: "2-digit"
+                                        })}
+              </h2>
+              
+              <h2> Details: {PeriodData[id]["details"]} </h2>
+
+                <button className="buttonActive" onClick = {() => setEventInformer(prev => {
+
+                let copy = [...prev];
+                copy.splice(index, 1);
+                return copy;
+
+              })}> X </button>
+            </div>
+          </div>
 
         ))}
           

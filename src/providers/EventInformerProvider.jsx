@@ -21,28 +21,29 @@ export function EventInformerProvider ({ children }) {
 
         const EventInformer_Interval = setInterval(() => {
 
+            const now = Date.now();
+
             setEventInformer(prev => {
 
                 let copy = [...prev];
 
-                for (let i = 0; i<copy.length; i++){
+                const newAdditions = Object.fromEntries(
+                                        Object.entries(PeriodData).filter(([id, event]) =>
+                                            event["remind"] !== -1 &&
+                                            event["startDate"] - event["remind"] <= now &&
+                                            event["startDate"] - event["remind"] > now - 6000 &&
+                                            !copy.includes(id)
+                                        )
+                                    );
 
-                    if (PeriodData[copy[i]["id"]]["startDate"] <= Date.now() && PeriodData[copy[i]["id"]]["endDate"] >= Date.now()){
-
-                        copy[i]["status"] = true;
-
-                    } else {
-
-                        copy[i]["status"] = false;
-
-                    }
-
+                for (let id of Object.keys(newAdditions)) {
+                    copy.push(id);
                 }
 
                 return copy;
             });
 
-        }, 1000);
+        }, 6000);
 
         return () => clearInterval(EventInformer_Interval);
 

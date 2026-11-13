@@ -9,21 +9,24 @@ import { useEventInformer } from "../providers/EventInformerProvider.jsx";
 
 function OptionsFlag() {
 
-  const {PeriodData, setPeriodData} = usePeriodData();
-  const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
-  const {CurrentDate, setCurrentDate} = useCurrentDate();
-  const {EventInformer, setEventInformer} = useEventInformer();
+    const {PeriodData, setPeriodData} = usePeriodData();
+    const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
+    const {CurrentDate, setCurrentDate} = useCurrentDate();
+    const {EventInformer, setEventInformer} = useEventInformer();
 
 
     const thisDateEvents = Object.fromEntries(
-                        Object.entries(PeriodData).filter(event => CurrentDate >= event[1]["startDate"] && CurrentDate <= event[1]["endDate"])
-                    );
+        Object.entries(PeriodData).filter(([id, event]) =>
+            CurrentDate <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
+            CurrentDate >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
+        )
+    );
+
     const thisDateString = new Date(CurrentDate).toLocaleDateString("en-US", {
         month: "long",
         day: "numeric",
         year: "numeric"
     });
-    const todayDate = Date.now();
 
     const deleteEvent = (id) => {
 
@@ -92,16 +95,7 @@ function OptionsFlag() {
                                             minute: "2-digit"
                                         })}
                                     </h3>
-
-                                    {item["endDate"] >= todayDate ? (
-
-                                        <h3> Status: Active </h3>
-
-                                    ) : (
-
-                                        <h3> Status: Completed </h3>
-
-                                    )}
+                                    <h3>Additional Notes: {item["details"]}</h3>
 
                                 </div>
                                 
@@ -110,21 +104,23 @@ function OptionsFlag() {
                                     <Link
                                         className= "buttonActive"
                                         to = "/event" 
-                                        onClick = {() => setCurrentEvent({"start": new Date(new Date(item["startDate"]).getFullYear(), new Date(item["startDate"]).getMonth(), new Date(item["startDate"]).getDate()).getTime(), 
-                                                                                    "startTime": new Date(item["startDate"]).toLocaleTimeString("en-US", {
-                                                                                        hour: "2-digit",
-                                                                                        minute: "2-digit",
-                                                                                        hour12: false
-                                                                                        }), 
-                                                                                    "end": new Date(new Date(item["endDate"]).getFullYear(), new Date(item["endDate"]).getMonth(), new Date(item["endDate"]).getDate()).getTime(), 
-                                                                                    "endTime": new Date(item["endDate"]).toLocaleTimeString("en-US", {
-                                                                                        hour: "2-digit",
-                                                                                        minute: "2-digit",
-                                                                                        hour12: false
-                                                                                        }), 
-                                                                                    "title": item["title"],
-                                                                                    "id": id
-                                                                        })}
+                                        onClick = {() => setCurrentEvent({"start": CurrentDate, 
+                                                                            "startTime": new Date(item["startDate"]).toLocaleTimeString("en-US", {
+                                                                                hour: "2-digit",
+                                                                                minute: "2-digit",
+                                                                                hour12: false
+                                                                                }), 
+                                                                            "end": new Date(new Date(item["endDate"]).getFullYear(), new Date(item["endDate"]).getMonth(), new Date(item["endDate"]).getDate()).getTime(), 
+                                                                            "endTime": new Date(item["endDate"]).toLocaleTimeString("en-US", {
+                                                                                hour: "2-digit",
+                                                                                minute: "2-digit",
+                                                                                hour12: false
+                                                                                }), 
+                                                                            "title": item["title"],
+                                                                            "id": id,
+                                                                            "remind": item["remind"],
+                                                                            "details": ""
+                                                                })}
                                     >
                                         Edit
                                     </Link>  
@@ -142,7 +138,7 @@ function OptionsFlag() {
 
             )}
 
-            <Link to = "/event" className="buttonActive" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1})}>Add New Event</Link>
+            <Link to = "/event" className="buttonActive" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "details": ""})}>Add New Event</Link>
 
         </div>
 

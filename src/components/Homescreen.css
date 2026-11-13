@@ -58,8 +58,11 @@
 }
 
 
+
+
 .calendarCellOther{
 
+    position: relative;
     height: 100%;
     width: 100%;
     display: flex;
@@ -84,35 +87,9 @@
 }
 
 
-
-.calendarCellOtherEvents{
-
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    padding: 1rem;
-    gap: 1rem;
-
-    color: white;
-    border: 0.5rem solid rgb(124, 0, 126);
-    background-color: rgb(238, 0, 255);
-
-    transition: transform 0.3s ease;
-
-}
-
-.calendarCellOtherEvents:hover{
-
-    transform: scale(1.15);
-
-}
-
 .calendarCellCurrent{
 
+    position: relative;
     height: 100%;
     width: 100%;
     display: flex;
@@ -137,32 +114,17 @@
 }
 
 
-.calendarCellCurrentEvents{
+.calendarCellEventCount{
 
-    height: 100%;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
 
-    padding: 1rem;
-    gap: 1rem;
+    font-weight: bold;
 
-    color: white;
-    border: 0.5rem solid rgb(0, 255, 13);
-    background-color: rgb(238, 0, 255);
-
-    transition: transform 0.3s ease;
+    color: rgb(125, 0, 0);
 
 }
-
-.calendarCellCurrentEvents:hover{
-
-    transform: scale(1.15);
-
-}
-
 
 .buttonrow{
 
@@ -202,12 +164,25 @@
 
 }
 
-.test{
+.todoListCard{
 
-    width: 30rem;
+    width: 35rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
 
-    padding: 2rem;
+    padding: 5rem;
 
+    border: 0.25rem solid rgb(125, 0, 127);
     background-color: rgb(241, 203, 255);
 
+    button{
+
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+
+    }
+
 }
+
