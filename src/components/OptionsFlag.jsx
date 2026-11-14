@@ -7,7 +7,7 @@ import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
 
-function OptionsFlag() {
+function OptionsFlag({holiday, setHoliday}) {
 
     const {PeriodData, setPeriodData} = usePeriodData();
     const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
@@ -27,6 +27,8 @@ function OptionsFlag() {
         day: "numeric",
         year: "numeric"
     });
+
+
 
     const deleteEvent = (id) => {
 
@@ -50,7 +52,7 @@ function OptionsFlag() {
 
         <div className="eventClipboard">
 
-            <h1>Your Events for {thisDateString}:</h1>
+            <h1>Your Events for {thisDateString} {holiday !== "" ? `(${holiday})` : null} : </h1>
 
             {Object.keys(thisDateEvents).length === 0 ? (
                 
@@ -177,7 +179,10 @@ function OptionsFlag() {
 
         <div className="buttonrow">
 
-            <button className="buttonActive" onClick = {() => setCurrentDate(-1)}>Close</button>
+            <button className="buttonActive" onClick = {() => {
+                setCurrentDate(-1);
+                setHoliday("");
+            }}>Close</button>
 
         </div>
 

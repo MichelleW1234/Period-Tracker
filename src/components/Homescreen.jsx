@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
 import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
@@ -18,6 +18,8 @@ function Homescreen() {
 
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
+  const [holidays, setHolidays] = useState([]);
+  const [holiday, setHoliday] = useState("");
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -58,13 +60,36 @@ function Homescreen() {
 
   }
 
+  useEffect(() => {
+    async function getHolidays() {
+        const response = await fetch(
+            "https://date.nager.at/api/v3/PublicHolidays/2026/US"
+        );
+
+        const newHolidays = await response.json();
+        const cleanedHolidays = newHolidays.map(holiday => ({
+                                    date: new Date(holiday.date + "T00:00:00"),
+                                    name: holiday.name
+                                }));
+
+        setHolidays(cleanedHolidays);
+
+    }
+
+    getHolidays();
+
+}, []);
+
   
   return (
 
     <>
 
       {CurrentDate !== -1 && 
-        <OptionsFlag/>
+        <OptionsFlag
+          holiday = {holiday}
+          setHoliday = {setHoliday}
+        />
       }
 
       <div className="screen">
@@ -91,12 +116,14 @@ function Homescreen() {
               Array.from({ length: 7 }, (_, col) => {
 
                 const blanks = new Date(year, month, 1).getDay();
-                const date = new Date(year, month, row*7 + col + 1).getTime();
+                const date = new Date(year, month, row*7 + col + 1 - blanks).getTime();
                 const events = Object.entries(PeriodData).filter(([id, event]) =>
                                 new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
                                 && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
                                 && Date.now() <= event["endDate"]
                               ).length;
+
+                const holiday = holidays.find(holiday => holiday.date.getTime() === date);
 
                 return (
 
@@ -123,9 +150,32 @@ function Homescreen() {
                                   "calendarCellCurrent"
                                   : "calendarCellOther"
                                 }
-                      onClick = {() => setCurrentDate(date)}
+                      onClick = {() => {
+                        setCurrentDate(date);
+                        setHoliday(holiday.name);
+                      }}
                     >
-                      <p className="calendarCellEventCount">[{events}]</p>
+
+                      {date >= todayDate ? (
+
+                        <p className={events > 0 ? "calendarCellEventCountYes" : "calendarCellEventCountNo"}>[{events}]</p>
+
+                      ) : (
+
+                        null
+
+                      )}
+
+                      {holiday !== undefined ? (
+
+                        <p className="calendarCellHoliday">{holiday.name.length > 10 ? holiday.name.slice(0, 10) : holiday.name}</p>
+
+                      ) : (
+
+                        null
+
+                      )}
+                      
                       <h1>{row*7 + col + 1 - blanks}</h1>
                     </div>
 

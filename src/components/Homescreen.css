@@ -133,7 +133,7 @@
 }
 
 
-.calendarCellEventCount{
+.calendarCellEventCountNo{
 
     position: absolute;
     top: 1rem;
@@ -141,7 +141,32 @@
 
     font-weight: bold;
 
-    color: rgb(125, 0, 0);
+    color: rgb(0, 0, 0);
+
+}
+
+.calendarCellEventCountYes{
+
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    font-weight: bold;
+
+    color: rgb(255, 0, 0);
+
+}
+
+.calendarCellHoliday{
+
+    position: absolute;
+    bottom: 1rem;
+
+    padding: 0rem 1rem;
+
+    font-weight: bold;
+
+    color: rgb(255, 0, 204);
 
 }
 
