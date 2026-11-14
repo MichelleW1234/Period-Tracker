@@ -98,6 +98,39 @@ function OptionsFlag() {
                                     <h3>Additional Notes: {item["details"]}</h3>
 
                                 </div>
+
+                                <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
+
+                                    {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
+
+                                        const now = Date.now();
+                                        const notStarted = item["startDate"] > now;
+
+                                        return(
+
+                                            notStarted ? (
+
+                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+
+                                            ) : (
+
+                                                num <= Math.min(100, Math.max(0, Math.floor(((now - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
+
+                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+
+                                                ) : (
+
+                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell"></div>
+
+                                                )
+
+                                            )
+
+                                        )
+                                
+                                    })}
+
+                                </div>
                                 
                                 <div className="eventButtonRow">
                                 

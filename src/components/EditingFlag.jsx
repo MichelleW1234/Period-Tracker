@@ -130,124 +130,139 @@ function EditingFlag() {
 
             <div className="eventCalendar">
 
-              <h1>{monthName} {year}</h1>
-
-              <div className="miniCalendarDates">
-                <h2 className="calendarDate">Sun</h2>
-                <h2 className="calendarDate">Mon</h2>
-                <h2 className="calendarDate">Tue</h2>
-                <h2 className="calendarDate">Wed</h2>
-                <h2 className="calendarDate">Thur</h2>
-                <h2 className="calendarDate">Fri</h2>
-                <h2 className="calendarDate">Sat</h2>
-              </div>
-
-              <div className = "miniCalendar">
-
-                {Array.from({ length: new Date(year, month, 1).getDay()}).map((_, num) => {
-
-                  const isSunday = (new Date(year, month, 1).getDay()) === 0;
-
-                  return(
-
-                    !isSunday  ? (
-
-                      <div
-                        key={num} 
-                        className="calendarCellBlank">
-                      </div>
-
-                    ) : (
-
-                      null
-
-                    )
-
-                  )
-                
-                })}
-
-                {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
-
-                  const currDate = new Date(year, month, num).getTime();
-
-                  return (
-
-                    currDate >= CurrentEvent["start"] ? (
-
-                      <div 
-                        key={num} 
-                        className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
-                          : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
-                          : "miniCalendarBoxInteractiveUnmarked"}
-                        onClick={() => addEventEndDate(currDate)}
-                      >
-                        <p>{num}</p>
-                      </div>
-
-                    ) : (
-
-                      <div 
-                        key={num} 
-                        className= "miniCalendarBoxNoninteractive"
-                      >
-                        <p>{num}</p>
-                      </div>
-
-                    )
-
-                  )
-
-                })}
-
-              </div>
-
               <div className="buttonrow">
-                <button className="buttonActive" onClick = {() => backMonth()}>Last</button>
-                <button className="buttonActive" onClick = {() => forwardMonth()}>Next</button>
+                <button className="buttonActive" onClick = {() => backMonth()}>&#11013;</button>
+                <div className="calendarOuter">
+                  <h1>{monthName} {year}</h1>
+
+                  <div className="miniCalendarDates">
+                    <h2 className="calendarDate">Sun</h2>
+                    <h2 className="calendarDate">Mon</h2>
+                    <h2 className="calendarDate">Tue</h2>
+                    <h2 className="calendarDate">Wed</h2>
+                    <h2 className="calendarDate">Thur</h2>
+                    <h2 className="calendarDate">Fri</h2>
+                    <h2 className="calendarDate">Sat</h2>
+                  </div>
+
+                  <div className = "miniCalendar">
+
+                    {Array.from({ length: 6 }, (_, row) => (
+                      Array.from({ length: 7 }, (_, col) => {
+
+                      const blanks = new Date(year, month, 1).getDay();
+                      const currDate = new Date(year, month, row*7 + col + 1).getTime();
+
+                      return (
+
+                        row*7 + col + 1 <= blanks ? (
+
+                          blanks !== 0 ? (
+
+                            <div
+                              key={row*7 + col + 1} 
+                              className="miniCalendarBoxNoninteractive">
+                            </div>
+
+                          ) : (
+
+                            null
+
+                          )
+
+                        ) : row*7 + col + 1 <= daysInMonth + blanks ? (
+
+                          currDate >= CurrentEvent["start"] ? (
+
+                            <div 
+                              key={row + "&" + col} 
+                              className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
+                                : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
+                                : "miniCalendarBoxInteractiveUnmarked"}
+                              onClick={() => addEventEndDate(currDate)}
+                            >
+                              <p>{row*7 + col + 1 - blanks}</p>
+                            </div>
+
+                          ) : (
+
+                            <div 
+                              key={row + "&" + col} 
+                              className= "miniCalendarBoxNoninteractive"
+                            >
+                              <p>{row*7 + col + 1 - blanks}</p>
+                            </div>
+
+                          )
+
+                        ) : (
+
+                          <div 
+                            key={row + "&" + col} 
+                            className= "miniCalendarBoxFiller"
+                          >
+                          </div>
+
+                        )
+                      
+                      )})
+                    ))}
+                </div>
+              </div>
+
+                <button className="buttonActive" onClick = {() => forwardMonth()}>&#11157;</button>
               </div>
 
             </div>
 
             <div className="eventCalendar">
 
-              <h1>
-                Starts: {new Date(CurrentEvent["start"]).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric"
-                })}  at: <input 
-                            className="input"
-                            type="time"
-                            value={CurrentEvent["startTime"] ?? ""}
-                            onChange={(e) => {
-                              setCurrentEvent((prev) => ({
-                                ...prev,
-                                "startTime": e.target.value
-                              }));
-                            }}
-                        />
-              </h1>
+              <div className="eventDetails">
+                <h1>
+                  Starts: {new Date(CurrentEvent["start"]).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                  })} at: 
+                </h1>
+                <input 
+                    className="input"
+                    type="time"
+                    value={CurrentEvent["startTime"] ?? ""}
+                    onChange={(e) => {
+                      setCurrentEvent((prev) => ({
+                        ...prev,
+                        "startTime": e.target.value
+                      }));
+                    }}
+                />
+              </div>
 
-              <h1>
-                Ends: {new Date(CurrentEvent["end"]).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric"
-                      })} at: <input 
-                          className="input"
-                          type="time"
-                          value={CurrentEvent["endTime"] ?? ""}
-                          onChange={(e) => {
-                            setCurrentEvent((prev) => ({
-                              ...prev,
-                              "endTime": e.target.value
-                            }));
-                          }}
-                      />
-              </h1>
+              <div className="eventDetails">
+                <h1>
+                  Ends: {new Date(CurrentEvent["end"]).toLocaleDateString("en-US", {
+                          month: "long",
+                          day: "numeric",
+                          year: "numeric"
+                        })} at: 
+                </h1>
 
-              <h1> Set a Reminder: <select 
+                <input 
+                  className="input"
+                  type="time"
+                  value={CurrentEvent["endTime"] ?? ""}
+                  onChange={(e) => {
+                    setCurrentEvent((prev) => ({
+                      ...prev,
+                      "endTime": e.target.value
+                    }));
+                  }}
+                />
+              </div>
+
+              <div className="eventDetails">
+              <h1> Set a Reminder: </h1>
+                <select 
                   className="input"
                   value = {CurrentEvent["remind"]} 
                   onChange = {(e) => setCurrentEvent((prev) => ({
@@ -261,8 +276,7 @@ function EditingFlag() {
                   <option value = {3600000} disabled = {Date.now() > newStart - 3600000}> 1 hour before </option>
                   <option value = {86400000} disabled = {Date.now() > newStart - 86400000}> 1 day before </option>
                 </select>
-
-              </h1>
+              </div>
 
             </div>
 
@@ -270,7 +284,7 @@ function EditingFlag() {
 
           <div className="eventTimingDetails">
 
-            <div>
+            <div className="eventDetailsText">
               <h1>Title: </h1>
               <textarea 
                 className="box"
@@ -286,7 +300,7 @@ function EditingFlag() {
               />
             </div>
 
-            <div>
+            <div className="eventDetailsText">
               <h1>Additional Details:</h1>
               <textarea
                 className="box"

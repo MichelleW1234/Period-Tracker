@@ -68,7 +68,11 @@ function Homescreen() {
       }
 
       <div className="screen">
+
+        <div className="buttonrow">
+          <button className="buttonActive" onClick = {() => backMonth()}>&#11013;</button>
         
+        <div className="calendarOuter">
         <h1>{monthName} {year}</h1>
 
           <div className="calendarDates">
@@ -83,60 +87,67 @@ function Homescreen() {
 
           <div className = "calendar">
 
-            {Array.from({ length: new Date(year, month, 1).getDay()}).map((_, num) => {
+            {Array.from({ length: 6 }, (_, row) => (
+              Array.from({ length: 7 }, (_, col) => {
 
-              const isSunday = (new Date(year, month, 1).getDay()) === 0;
+                const blanks = new Date(year, month, 1).getDay();
+                const date = new Date(year, month, row*7 + col + 1).getTime();
+                const events = Object.entries(PeriodData).filter(([id, event]) =>
+                                new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
+                                && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
+                                && Date.now() <= event["endDate"]
+                              ).length;
 
-              return(
+                return (
 
-                !isSunday  ? (
+                  row*7 + col + 1 <= blanks ? (
 
-                  <div
-                    key={num} 
-                    className="calendarCellBlank">
-                  </div>
+                    blanks !== 0 ? (
 
-                ) : (
+                      <div
+                        key={row + "&" + col} 
+                        className="calendarCellBlank">
+                      </div>
 
-                  null
+                    ) : (
+
+                      null
+
+                    )
+
+                  ) : row*7 + col + 1 <= daysInMonth + blanks ? (
+
+                    <div 
+                      key={row + "&" + col} 
+                      className={ date === todayDate ? 
+                                  "calendarCellCurrent"
+                                  : "calendarCellOther"
+                                }
+                      onClick = {() => setCurrentDate(date)}
+                    >
+                      <p className="calendarCellEventCount">[{events}]</p>
+                      <h1>{row*7 + col + 1 - blanks}</h1>
+                    </div>
+
+                  ) : (
+
+                    <div 
+                      key={row + "&" + col} 
+                      className= "calendarCellFiller"
+                    >
+                    </div>
+
+                  )
 
                 )
 
-              )
-            
-            })}
-
-            {Array.from({ length: daysInMonth }, (_, num) => num + 1).map((num) => {
-
-              const date = new Date(year, month, num).getTime();
-              const events = Object.entries(PeriodData).filter(([id, event]) =>
-                              new Date(date).toLocaleDateString() === new Date(event["startDate"]).toLocaleDateString()
-                              && Date.now() <= event["endDate"]
-                            ).length;
-
-              return (
-
-                <div 
-                  key={num}
-                  className={ date === todayDate ? 
-                              "calendarCellCurrent"
-                              : "calendarCellOther"
-                            }
-                  onClick = {() => setCurrentDate(date)}
-                >
-                  <p className="calendarCellEventCount">({events})</p>
-                  <h1>{num}</h1>
-                </div>
-
-              )
-
-            })}
+              })
+            ))}
 
           </div>
+        </div>
 
-        <div className="buttonrow">
-          <button className="buttonActive" onClick = {() => backMonth()}>Last</button>
-          <button className="buttonActive" onClick = {() => forwardMonth()}>Next</button>
+          <button className="buttonActive" onClick = {() => forwardMonth()}>&#11157;</button>
         </div>
         
       </div>
