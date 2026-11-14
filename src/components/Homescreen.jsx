@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import {useState, useEffect, useRef} from "react";
 
 import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
 import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
@@ -20,6 +20,7 @@ function Homescreen() {
   const [year, setYear] = useState(new Date().getFullYear());
   const [holidays, setHolidays] = useState([]);
   const [holiday, setHoliday] = useState("");
+  const [error, setError] = useState("");
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -29,9 +30,14 @@ function Homescreen() {
   const today = new Date();
   const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
 
+  const adoption_TimeoutRef= useRef(null);
 
+
+
+  
   const backMonth = () => {
 
+    errorMessageTimer();
     if (month === 0) {
 
       setMonth(11);
@@ -61,10 +67,16 @@ function Homescreen() {
   }
 
   useEffect(() => {
+    
     async function getHolidays() {
         const response = await fetch(
             "https://date.nager.at/api/v3/PublicHolidays/2026/US"
         );
+
+        if (!response.ok) {
+            errorMessageTimer();
+            throw new Error("Failed to retrieve holidays.");
+        }
 
         const newHolidays = await response.json();
         const cleanedHolidays = newHolidays.map(holiday => ({
@@ -78,7 +90,22 @@ function Homescreen() {
 
     getHolidays();
 
-}, []);
+  }, []);
+
+  const errorMessageTimer = () => {
+  
+    setError("ERROR: Failed to retrieve holidays.");
+
+    if (adoption_TimeoutRef.current) {
+        clearTimeout(adoption_TimeoutRef.current);
+    }
+
+    adoption_TimeoutRef.current = setTimeout(() => {
+        setError("");
+        adoption_TimeoutRef.current = null;
+    }, 5000); 
+    
+  }
 
   
   return (
@@ -255,6 +282,9 @@ function Homescreen() {
         ))}
           
       </div>
+
+      <h2 className="error">Error message</h2>
+
     </>
   );
 }
