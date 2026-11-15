@@ -196,7 +196,7 @@
 
 .todoList {
 
-    max-height: 75vh;
+    height: 75vh;
     position: absolute;
     top: 5rem;
     right: 5rem;

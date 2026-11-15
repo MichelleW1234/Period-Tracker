@@ -42,26 +42,71 @@
 
 .eventDescription{
 
-    display: flex;
-    flex-direction: column;
-    align-items: start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  gap: 1rem;
 
 }
 
 .eventButtonRow{
 
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  flex-direction: row;
 
-    gap: 2rem;
+  gap: 2rem;
 
 }
 
 
 
 
+.progressContainer{
+
+  position: relative;
+  height: fit-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 0.5rem;
+
+}
+
+.progressDates {
+
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+}
+
+.progressStart{
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+}
+
+.progressEnd{
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+
+}
+
 .ProgressBar_ComponentContainer-Template--Progressionbar {
 
+  bottom: 1rem;
+  top: 50%;
   width: 100%;
   height: 1rem;
 
@@ -83,13 +128,13 @@
 
 .ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done {
 
-  background-color: rgb(255, 0, 247);
+  background-color: rgb(255, 36, 248);
 
 }
 
 
 .ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted {
 
-  background-color: rgb(130, 130, 130);
+  background-color: rgb(255, 215, 253);
 
 }

@@ -46,6 +46,26 @@ function OptionsFlag({holiday, setHoliday}) {
 
     }
 
+    const clearEvents = () => {
+
+        const idsToDelete = Object.keys(thisDateEvents);
+
+        setPeriodData(prev => {
+            let copy = { ...prev };
+
+            idsToDelete.forEach(id => {
+                delete copy[id];
+            });
+
+            return copy;
+        });
+
+        setEventInformer(prev =>
+            prev.filter(item => !idsToDelete.includes(item["id"]))
+        );
+
+    }
+
   return (
 
     <div className="screenFloatingFlag">
@@ -79,58 +99,80 @@ function OptionsFlag({holiday, setHoliday}) {
 
                                     )}
 
-                                    <h3>
-                                        Start: {new Date(item["startDate"]).toLocaleString("en-US", {
-                                            month: "long",
-                                            day: "numeric",
-                                            year: "numeric",
-                                            hour: "numeric",
-                                            minute: "2-digit"
-                                        })}
-                                    </h3>
-                                    <h3>
-                                        End: {new Date(item["endDate"]).toLocaleString("en-US", {
-                                            month: "long",
-                                            day: "numeric",
-                                            year: "numeric",
-                                            hour: "numeric",
-                                            minute: "2-digit"
-                                        })}
-                                    </h3>
-                                    <h3>Additional Notes: {item["details"]}</h3>
+                                    <div className="progressContainer"> 
 
-                                </div>
+                                        <div className="progressDates">
+                                            <div className = "progressStart">
+                                                <h3>
+                                                    {new Date(item["startDate"]).toLocaleString("en-US", {
+                                                        month: "long",
+                                                        day: "numeric",
+                                                        year: "numeric"
+                                                    })}
+                                                </h3>
+                                                <h3>
+                                                    {new Date(item["startDate"]).toLocaleString("en-US", {
+                                                        hour: "numeric",
+                                                        minute: "2-digit"
+                                                    })}
+                                                </h3>
+                                            </div>
 
-                                <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
+                                            <div className = "progressEnd">
+                                                <h3>
+                                                    {new Date(item["endDate"]).toLocaleString("en-US", {
+                                                        month: "long",
+                                                        day: "numeric",
+                                                        year: "numeric"
+                                                    })}
+                                                </h3>
+                                                <h3>
+                                                    {new Date(item["endDate"]).toLocaleString("en-US", {
+                                                        hour: "numeric",
+                                                        minute: "2-digit"
+                                                    })}
+                                                </h3>
+                                            </div>
 
-                                    {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
+                                        </div>
 
-                                        const now = Date.now();
-                                        const notStarted = item["startDate"] > now;
 
-                                        return(
+                                        <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
 
-                                            notStarted ? (
+                                            {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
 
-                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                const now = Date.now();
+                                                const notStarted = item["startDate"] > now;
 
-                                            ) : (
+                                                return(
 
-                                                num <= Math.min(100, Math.max(0, Math.floor(((now - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
+                                                    notStarted ? (
 
-                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+                                                        <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
 
-                                                ) : (
+                                                    ) : (
 
-                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell"></div>
+                                                        num <= Math.min(100, Math.max(0, Math.floor(((now - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
+
+                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+
+                                                        ) : (
+
+                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+
+                                                        )
+
+                                                    )
 
                                                 )
+                                        
+                                            })}
 
-                                            )
+                                        </div>
 
-                                        )
-                                
-                                    })}
+                                    </div>
+
+                                    <h3>Additional Notes: {item["details"]}</h3>
 
                                 </div>
                                 
@@ -173,7 +215,20 @@ function OptionsFlag({holiday, setHoliday}) {
 
             )}
 
-            <Link to = "/event" className="buttonActive" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "details": ""})}>Add New Event</Link>
+            <div className="buttonrow">
+                
+                {Object.keys(thisDateEvents).length > 0 ? (
+
+                    <button className="buttonActive" onClick = {() => clearEvents()}>Clear Events</button>
+
+                ) : (
+
+                    <button className="buttonInactive">Clear Events</button>
+
+                )}
+
+                <Link to = "/event" className="buttonActive" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "details": ""})}>Add New Event</Link>
+            </div>
 
         </div>
 

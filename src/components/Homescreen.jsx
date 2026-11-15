@@ -37,7 +37,6 @@ function Homescreen() {
   
   const backMonth = () => {
 
-    errorMessageTimer();
     if (month === 0) {
 
       setMonth(11);
@@ -70,7 +69,7 @@ function Homescreen() {
     
     async function getHolidays() {
         const response = await fetch(
-            "https://date.nager.at/api/v3/PublicHolidays/2026/US"
+            `https://date.nager.at/api/v3/PublicHolidays/${year}/US`
         );
 
         if (!response.ok) {
@@ -90,7 +89,7 @@ function Homescreen() {
 
     getHolidays();
 
-  }, []);
+  }, [year]);
 
   const errorMessageTimer = () => {
   
@@ -195,7 +194,7 @@ function Homescreen() {
 
                       {holiday !== undefined ? (
 
-                        <p className="calendarCellHoliday">{holiday.name.length > 10 ? holiday.name.slice(0, 10) : holiday.name}</p>
+                        <p className="calendarCellHoliday">{holiday.name.length > 7 ? holiday.name.slice(0, 7) + "..." : holiday.name}</p>
 
                       ) : (
 
@@ -229,12 +228,14 @@ function Homescreen() {
         
       </div>
 
-      <div className="todoList">
-        <h1> Your Reminders: </h1>
+      {EventInformer.length > 0 ? (
 
-        {EventInformer.map((id, index) => (
+        <div className="todoList">
 
-          <div key = {index}>
+          <h1> Your Reminders: </h1>
+
+          {EventInformer.map((id, index) => (
+
             <div key = {index} className="todoListCard">
 
               <h1> {PeriodData[id]["title"]}</h1>
@@ -277,13 +278,18 @@ function Homescreen() {
 
               })}> X </button>
             </div>
-          </div>
 
-        ))}
-          
-      </div>
+          ))}
+            
+        </div>
 
-      <h2 className="error">Error message</h2>
+      ) : (
+
+        null
+
+      )}
+
+      <h2 className="error">{error}</h2>
 
     </>
   );

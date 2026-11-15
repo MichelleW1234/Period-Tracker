@@ -151,7 +151,7 @@ function EditingFlag() {
                       Array.from({ length: 7 }, (_, col) => {
 
                       const blanks = new Date(year, month, 1).getDay();
-                      const currDate = new Date(year, month, row*7 + col + 1).getTime();
+                      const currDate = new Date(year, month, row*7 + col + 1 - blanks).getTime();
 
                       return (
 
