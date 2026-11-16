@@ -8,6 +8,7 @@ import OptionsFlag from "./OptionsFlag.jsx";
 import "./Homescreen.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
 import { useTask } from "../providers/TaskProvider.jsx";
+import { useTaskInformer } from "../providers/TaskInformerProvider.jsx";
 
 
 
@@ -17,6 +18,7 @@ function Homescreen() {
   const {CurrentDate, setCurrentDate} = useCurrentDate();
   const {EventInformer, setEventInformer} = useEventInformer();
   const {Task, setTask} = useTask();
+  const {TaskInformer, setTaskInformer} = useTaskInformer();
 
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
@@ -33,8 +35,6 @@ function Homescreen() {
   const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
 
   const adoption_TimeoutRef= useRef(null);
-
-
 
   
   const backMonth = () => {
@@ -154,7 +154,7 @@ function Homescreen() {
                                 new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
                               ).length;
 
-                const holiday = holidays.find(holiday => holiday.date.getTime() === date);
+                const todayHoliday = holidays.some(holiday => holiday.date.getTime() === date) !== undefined ? holidays.find(holiday => holiday.date.getTime() === date) : "";
 
                 return (
 
@@ -183,7 +183,7 @@ function Homescreen() {
                                 }
                       onClick = {() => {
                         setCurrentDate(date);
-                        setHoliday(holiday.name);
+                        setHoliday(todayHoliday.name);
                       }}
                     >
 
@@ -197,9 +197,9 @@ function Homescreen() {
 
                       )}
 
-                      {holiday !== undefined ? (
+                      {todayHoliday !== undefined ? (
 
-                        <p className="calendarCellHoliday">{holiday.name.length > 7 ? holiday.name.slice(0, 7) + "..." : holiday.name}</p>
+                        <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
 
                       ) : (
 
@@ -235,13 +235,13 @@ function Homescreen() {
 
       {EventInformer.length > 0 ? (
 
-        <div className="todoList">
+        <div className="eventList">
 
           <h1> Your Reminders: </h1>
 
           {EventInformer.map((id, index) => (
 
-            <div key = {index} className="todoListCard">
+            <div key = {index} className="eventListCard">
 
               <h1> {PeriodData[id]["title"]}</h1>
                 
@@ -275,7 +275,7 @@ function Homescreen() {
               
               <h2> Details: {PeriodData[id]["details"]} </h2>
 
-                <button className="buttonActive" onClick = {() => setEventInformer(prev => {
+              <button className="deleteButton" onClick = {() => setEventInformer(prev => {
 
                 let copy = [...prev];
                 copy.splice(index, 1);
@@ -293,6 +293,39 @@ function Homescreen() {
         null
 
       )}
+
+
+      {TaskInformer.length > 0 ? (
+
+        <div className="todoList">
+
+          <h1> Your Tasks: </h1>
+
+          {TaskInformer.map((id, index) => (
+
+            <div key = {index} className="todoListCard">
+
+              <h2> {Task[id]["title"]}</h2>
+
+              <button className="deleteButton" onClick = {() => setTaskInformer(prev => {
+
+                let copy = [...prev];
+                copy.splice(index, 1);
+                return copy;
+
+              })}> X </button>
+            </div>
+
+          ))}
+            
+        </div>
+
+      ) : (
+
+        null
+
+      )}
+
 
       <h2 className="error">{error}</h2>
 

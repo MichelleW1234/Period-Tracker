@@ -191,11 +191,51 @@
 
 }
 
-.todoList {
 
-    height: 75vh;
+
+.eventList {
+
+    max-height: 40vh;
     position: absolute;
     top: 5rem;
+    right: 5rem;
+
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    gap: 1rem;
+
+}
+
+.eventListCard{
+
+    width: 35rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    padding: 5rem;
+    border-radius: 25px;
+
+    border: 0.25rem solid rgb(125, 0, 127);
+    background-color: rgb(241, 203, 255);
+
+    button{
+
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+
+    }
+
+}
+
+.todoList {
+
+    max-height: 40vh;
+    position: absolute;
+    bottom: 5rem;
     right: 5rem;
 
     display: flex;
@@ -213,7 +253,7 @@
     display: flex;
     flex-direction: column;
 
-    padding: 5rem;
+    padding: 3rem 3rem;
     border-radius: 25px;
 
     border: 0.25rem solid rgb(125, 0, 127);
