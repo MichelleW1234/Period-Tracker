@@ -7,6 +7,7 @@ import OptionsFlag from "./OptionsFlag.jsx";
 
 import "./Homescreen.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
+import { useTask } from "../providers/TaskProvider.jsx";
 
 
 
@@ -15,6 +16,7 @@ function Homescreen() {
   const {PeriodData, setPeriodData} = usePeriodData();
   const {CurrentDate, setCurrentDate} = useCurrentDate();
   const {EventInformer, setEventInformer} = useEventInformer();
+  const {Task, setTask} = useTask();
 
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
@@ -148,6 +150,9 @@ function Homescreen() {
                                 && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
                                 && Date.now() <= event["endDate"]
                               ).length;
+                const tasks = Object.entries(Task).filter(([id, task]) =>
+                                new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
+                              ).length;
 
                 const holiday = holidays.find(holiday => holiday.date.getTime() === date);
 
@@ -184,7 +189,7 @@ function Homescreen() {
 
                       {date >= todayDate ? (
 
-                        <p className={events > 0 ? "calendarCellEventCountYes" : "calendarCellEventCountNo"}>[{events}]</p>
+                        <p className={events > 0 || tasks > 0 ? "calendarCellEventCountYes" : "calendarCellEventCountNo"}>E:{events} T:{tasks}</p>
 
                       ) : (
 

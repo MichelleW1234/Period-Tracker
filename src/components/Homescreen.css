@@ -137,7 +137,6 @@
 
     position: absolute;
     top: 1rem;
-    right: 1rem;
 
     font-weight: bold;
 
@@ -149,7 +148,6 @@
 
     position: absolute;
     top: 1rem;
-    right: 1rem;
 
     font-weight: bold;
 
@@ -179,7 +177,6 @@
     flex-wrap: wrap;
 
     gap: 5rem;
-
 
 }
 

@@ -37,8 +37,8 @@
     padding: 4rem;
     border-radius: 25px;
 
-    border: 0.25rem solid rgb(130, 0, 127);
-
+    background-color: rgb(192, 197, 255);
+    
 }
 
 
@@ -150,6 +150,10 @@
     align-items: start;
     justify-content: center;
 
+    background-color: rgb(192, 197, 255);
+
+    border-radius: 25px;
+    padding: 3rem;
     gap: 3rem;
 
 }
@@ -204,7 +208,6 @@
         
         border: 0.25rem solid rgb(111, 0, 121);
         background-color: rgb(255, 203, 250);
-
 
     }
 

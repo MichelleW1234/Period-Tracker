@@ -10,7 +10,7 @@ export function CurrentDateProvider({ children }) {
 
   const [CurrentDate, setCurrentDate] = useState(() => {
     try {
-      const bound_Sequence_CurrentDateStored = JSON.parse(localStorage.getItem("CurrentDate"));
+      const bound_Sequence_CurrentDateStored = JSON.parse(sessionStorage.getItem("CurrentDate"));
       return bound_Sequence_CurrentDateStored ? bound_Sequence_CurrentDateStored : -1;
     } catch {
       return  -1;
@@ -19,7 +19,7 @@ export function CurrentDateProvider({ children }) {
 
 
   useEffect(() => {
-    localStorage.setItem("CurrentDate", JSON.stringify(CurrentDate));
+    sessionStorage.setItem("CurrentDate", JSON.stringify(CurrentDate));
   }, [CurrentDate]);
 
   return (

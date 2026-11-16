@@ -10,7 +10,7 @@ export function CurrentEventProvider({ children }) {
 
   const [CurrentEvent, setCurrentEvent] = useState(() => {
     try {
-      const bound_Sequence_CurrentEventStored = JSON.parse(localStorage.getItem("CurrentEvent"));
+      const bound_Sequence_CurrentEventStored = JSON.parse(sessionStorage.getItem("CurrentEvent"));
       return bound_Sequence_CurrentEventStored ? bound_Sequence_CurrentEventStored : {};
     } catch {
       return {};
@@ -19,7 +19,7 @@ export function CurrentEventProvider({ children }) {
 
 
   useEffect(() => {
-    localStorage.setItem("CurrentEvent", JSON.stringify(CurrentEvent));
+    sessionStorage.setItem("CurrentEvent", JSON.stringify(CurrentEvent));
   }, [CurrentEvent]);
 
   return (
