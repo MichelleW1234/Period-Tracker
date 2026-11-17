@@ -8,7 +8,6 @@ import {useTask} from "../providers/TaskProvider.jsx";
 
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
-import { useTaskInformer } from "../providers/TaskInformerProvider.jsx";
 
 function OptionsFlag({holiday, setHoliday}) {
 
@@ -17,7 +16,6 @@ function OptionsFlag({holiday, setHoliday}) {
     const {CurrentDate, setCurrentDate} = useCurrentDate();
     const {EventInformer, setEventInformer} = useEventInformer();
     const {Task, setTask} = useTask();
-    const {TaskInformer, setTaskInformer} = useTaskInformer();
 
     const [eventsOrTasks, setEventsOrTasks] = useState(false);
     const [newTask, setNewTask] = useState("");
@@ -71,51 +69,17 @@ function OptionsFlag({holiday, setHoliday}) {
 
         });
 
-        const today = new Date();
-        const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
-
-        if (CurrentDate === todayDate){
-
-            setTaskInformer(prev => {
-
-                const copy = [...prev];
-                const newArray = copy.filter(item => item !== id);
-                return newArray;
-
-            });
-
-        }
-
-
-
     }
 
     const addTask = () => {
 
-        const id = crypto.randomUUID();
-
         setTask(prev => ({
             ...prev,
-            [id]: {
+            [crypto.randomUUID()]: {
                 "date": CurrentDate,
                 "title": newTask
             }
         }));
-
-        const today = new Date();
-        const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
-
-        if (CurrentDate === todayDate){
-
-            setTaskInformer(prev => {
-
-                const copy = [...prev];
-                copy.push(id);
-                return copy;
-
-            });
-
-        }
 
         setNewTask("");
 

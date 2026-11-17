@@ -10,9 +10,9 @@ export function TaskInformerProvider ({ children }) {
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
         const bound_Sequence_TaskInformerStored = JSON.parse(localStorage.getItem("TaskInformer"));
-        return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : [];
+        return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : {"date": new Date(new Date().setHours(0, 0, 0, 0)).getTime(), "cleared": false};
         } catch {
-        return [];
+        return {"date": new Date(new Date().setHours(0, 0, 0, 0)).getTime(), "cleared": false};
         }
     });
 
@@ -21,19 +21,19 @@ export function TaskInformerProvider ({ children }) {
 
         const TaskInformer_Interval = setInterval(() => {
 
-            const today = new Date();
-            const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
+            const today = new Date(new Date().setHours(0, 0, 0, 0)).getTime();
+            
+            if (today !== TaskInformer["date"]) {
 
-            setTaskInformer(Object.entries(Task).filter(([id, task]) =>
-                                        task["date"] === todayDate
-                                    ).map(([id, task]) => id)
-                            );
+                setTaskInformer({"date": today, "cleared": false});
 
-        }, 6000);
+            }
+
+        }, 60000);
 
         return () => clearInterval(TaskInformer_Interval);
 
-    }, [Task]);
+    }, []);
 
     useEffect(() => {
         localStorage.setItem("TaskInformer", JSON.stringify(TaskInformer));

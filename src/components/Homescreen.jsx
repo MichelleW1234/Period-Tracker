@@ -33,6 +33,7 @@ function Homescreen() {
 
   const today = new Date();
   const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
+  const tasksToday = Object.entries(Task).filter(([id, task]) => task["date"] === todayDate).length;
 
   const adoption_TimeoutRef= useRef(null);
 
@@ -154,7 +155,7 @@ function Homescreen() {
                                 new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
                               ).length;
 
-                const todayHoliday = holidays.some(holiday => holiday.date.getTime() === date) !== undefined ? holidays.find(holiday => holiday.date.getTime() === date) : "";
+                const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
                 return (
 
@@ -183,13 +184,19 @@ function Homescreen() {
                                 }
                       onClick = {() => {
                         setCurrentDate(date);
-                        setHoliday(todayHoliday.name);
+                        setHoliday(
+                          
+                          todayHoliday !== undefined ? 
+                          todayDate.name
+                          : ""
+
+                        );
                       }}
                     >
 
-                      {date >= todayDate ? (
+                      {date >= todayDate && (events > 0 || tasks > 0) ? (
 
-                        <p className={events > 0 || tasks > 0 ? "calendarCellEventCountYes" : "calendarCellEventCountNo"}>E:{events} T:{tasks}</p>
+                        <div className="calendarCellEventsAvailable"></div>
 
                       ) : (
 
@@ -243,23 +250,23 @@ function Homescreen() {
 
             <div key = {index} className="eventListCard">
 
-              <h1> {PeriodData[id]["title"]}</h1>
+              <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
                 
               {PeriodData[id]["remind"] === 0 ? (
                 
-                <h2> Scheduled: right now</h2>
+                <h2> Reminder Scheduled: right now</h2>
               
               ) : PeriodData[id]["remind"] === 1800000 ? (
 
-                <h2> Scheduled: in 30 minutes</h2>
+                <h2> Reminder Scheduled: in 30 minutes</h2>
                 
               ) : PeriodData[id]["remind"] === 3600000 ? (
 
-                <h2> Scheduled: in 1 hour</h2>
+                <h2> Reminder Scheduled: in 1 hour</h2>
 
               ) : (
 
-                <h2> Scheduled: in 1 day</h2>
+                <h2> Reminder Scheduled: in 1 day</h2>
 
               )}
               
@@ -275,13 +282,23 @@ function Homescreen() {
               
               <h2> Details: {PeriodData[id]["details"]} </h2>
 
-              <button className="deleteButton" onClick = {() => setEventInformer(prev => {
+              <button className="deleteButton" onClick={() => {
 
-                let copy = [...prev];
-                copy.splice(index, 1);
-                return copy;
+                setEventInformer(prev => {
+                    let copy = [...prev];
+                    copy.splice(index, 1);
+                    return copy;
+                });
 
-              })}> X </button>
+                setPeriodData(prev => ({
+                    ...prev,
+                    [id]: {
+                        ...prev[id],
+                        ["remind"]: -1
+                    }
+                }));
+                
+              }}> X </button>
             </div>
 
           ))}
@@ -295,29 +312,19 @@ function Homescreen() {
       )}
 
 
-      {TaskInformer.length > 0 ? (
+      {TaskInformer["cleared"] === false ? (
 
-        <div className="todoList">
+        <div className="todoListCard">
+        
+          <h1> You have {tasksToday} tasks for today. </h1>
 
-          <h1> Your Tasks: </h1>
+          <button className="deleteButton" onClick = {() => setTaskInformer(prev => ({
 
-          {TaskInformer.map((id, index) => (
+            ...prev,
+            ["cleared"]: true
 
-            <div key = {index} className="todoListCard">
+          }))}> X </button>
 
-              <h2> {Task[id]["title"]}</h2>
-
-              <button className="deleteButton" onClick = {() => setTaskInformer(prev => {
-
-                let copy = [...prev];
-                copy.splice(index, 1);
-                return copy;
-
-              })}> X </button>
-            </div>
-
-          ))}
-            
         </div>
 
       ) : (

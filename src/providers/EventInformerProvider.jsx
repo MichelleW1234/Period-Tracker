@@ -31,7 +31,7 @@ export function EventInformerProvider ({ children }) {
                                         Object.entries(PeriodData).filter(([id, event]) =>
                                             event["remind"] !== -1 &&
                                             event["startDate"] - event["remind"] <= now &&
-                                            event["startDate"] - event["remind"] > now - 6000 &&
+                                            event["startDate"] - event["remind"] > now - 60000 &&
                                             !copy.includes(id)
                                         )
                                     );
@@ -43,7 +43,7 @@ export function EventInformerProvider ({ children }) {
                 return copy;
             });
 
-        }, 6000);
+        }, 60000);
 
         return () => clearInterval(EventInformer_Interval);
 
