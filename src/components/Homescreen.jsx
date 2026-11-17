@@ -1,15 +1,15 @@
 import {useState, useEffect, useRef} from "react";
 
-import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
-import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
+import { usePeriodData } from "../providers/UsePeriodData.jsx";
+import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
 
 import OptionsFlag from "./OptionsFlag.jsx";
 
 import "./Homescreen.css";
-import { useEventInformer } from "../providers/EventInformerProvider.jsx";
-import { useTask } from "../providers/TaskProvider.jsx";
-import { useTaskInformer } from "../providers/TaskInformerProvider.jsx";
-import { useTime } from "../providers/TimeProvider.jsx";
+import { useEventInformer } from "../providers/UseEventInformer.jsx";
+import { useTask } from "../providers/UseTask.jsx";
+import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
+import { useTime } from "../providers/UseTime.jsx";
 
 
 
@@ -18,7 +18,7 @@ function Homescreen() {
   const {PeriodData, setPeriodData} = usePeriodData();
   const {CurrentDate, setCurrentDate} = useCurrentDate();
   const {EventInformer, setEventInformer} = useEventInformer();
-  const {Task, setTask} = useTask();
+  const {Task} = useTask();
   const {TaskInformer, setTaskInformer} = useTaskInformer();
   const {dayNow} = useTime();
 
@@ -33,7 +33,7 @@ function Homescreen() {
     month: "long"
   });
 
-  const tasksToday = Object.entries(Task).filter(([id, task]) => task["date"] === dayNow).length;
+  const tasksToday = Object.entries(Task).filter(([, task]) => task["date"] === dayNow).length;
 
   const adoption_TimeoutRef= useRef(null);
 
@@ -68,6 +68,21 @@ function Homescreen() {
 
   }
 
+  const errorMessageTimer = () => {
+  
+    setError("ERROR: Failed to retrieve holidays.");
+
+    if (adoption_TimeoutRef.current) {
+        clearTimeout(adoption_TimeoutRef.current);
+    }
+
+    adoption_TimeoutRef.current = setTimeout(() => {
+        setError("");
+        adoption_TimeoutRef.current = null;
+    }, 5000); 
+    
+  }
+
   useEffect(() => {
     
     async function getHolidays() {
@@ -94,20 +109,7 @@ function Homescreen() {
 
   }, [year]);
 
-  const errorMessageTimer = () => {
   
-    setError("ERROR: Failed to retrieve holidays.");
-
-    if (adoption_TimeoutRef.current) {
-        clearTimeout(adoption_TimeoutRef.current);
-    }
-
-    adoption_TimeoutRef.current = setTimeout(() => {
-        setError("");
-        adoption_TimeoutRef.current = null;
-    }, 5000); 
-    
-  }
 
   
   return (
@@ -146,12 +148,12 @@ function Homescreen() {
 
                 const blanks = new Date(year, month, 1).getDay();
                 const date = new Date(year, month, row*7 + col + 1 - blanks).getTime();
-                const events = Object.entries(PeriodData).filter(([id, event]) =>
+                const events = Object.entries(PeriodData).filter(([, event]) =>
                                 new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
                                 && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
                                 && Date.now() <= event["endDate"]
                               ).length;
-                const tasks = Object.entries(Task).filter(([id, task]) =>
+                const tasks = Object.entries(Task).filter(([, task]) =>
                                 new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
                               ).length;
                 const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);

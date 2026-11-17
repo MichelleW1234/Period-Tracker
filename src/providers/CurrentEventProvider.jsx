@@ -2,9 +2,9 @@
   {event start date, event end date, event title}
 */
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
-const CurrentEvent_Context = createContext();
+import { CurrentEvent_Context } from "./CurrentEventContext.jsx";
 
 export function CurrentEventProvider({ children }) {
 
@@ -29,8 +29,3 @@ export function CurrentEventProvider({ children }) {
   );
   
 }
-
-export function useCurrentEvent() {
-  return useContext(CurrentEvent_Context);
-}
-

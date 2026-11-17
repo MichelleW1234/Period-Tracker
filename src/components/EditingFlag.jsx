@@ -1,18 +1,18 @@
 import {useState} from "react";
 import {Link } from "react-router-dom";
 
-import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
-import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
+import { usePeriodData } from "../providers/UsePeriodData.jsx";
+import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
 
 import "./EditingFlag.css";
-import { useEventInformer } from "../providers/EventInformerProvider.jsx";
-import { useTime } from "../providers/TimeProvider.jsx";
+import { useEventInformer } from "../providers/UseEventInformer.jsx";
+import { useTime } from "../providers/UseTime.jsx";
 
 function EditingFlag() {
 
-  const {PeriodData, setPeriodData} = usePeriodData();
+  const {setPeriodData} = usePeriodData();
   const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
-  const {EventInformer, setEventInformer} = useEventInformer();
+  const {setEventInformer} = useEventInformer();
   const {Time} = useTime();
 
   const [month, setMonth] = useState(new Date(CurrentEvent["start"]).getMonth());

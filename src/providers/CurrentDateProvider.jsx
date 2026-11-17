@@ -1,10 +1,8 @@
 /*
   Date number
 */
-
-import { createContext, useContext, useState, useEffect } from "react";
-
-const CurrentDate_Context = createContext();
+import { useState, useEffect } from "react";
+import { CurrentDate_Context } from "./CurrentDateContext.jsx";
 
 export function CurrentDateProvider({ children }) {
 
@@ -17,7 +15,6 @@ export function CurrentDateProvider({ children }) {
     }
   });
 
-
   useEffect(() => {
     sessionStorage.setItem("CurrentDate", JSON.stringify(CurrentDate));
   }, [CurrentDate]);
@@ -28,9 +25,5 @@ export function CurrentDateProvider({ children }) {
     </CurrentDate_Context.Provider>
   );
   
-}
-
-export function useCurrentDate() {
-  return useContext(CurrentDate_Context);
 }
 

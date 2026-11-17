@@ -1,11 +1,12 @@
-import { createContext, useContext, useState, useEffect } from "react";
-import { useTime } from "./TimeProvider.jsx";
+import { useState, useEffect } from "react";
+import { useTime } from "./UseTime.jsx";
 
-export const TaskInformer_Context = createContext();
+import { TaskInformer_Context } from "./TaskInformerContext.jsx";
+
 
 export function TaskInformerProvider ({ children }) {
 
-    const {dayNow, Time} = useTime();
+    const {dayNow} = useTime();
 
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
@@ -17,15 +18,14 @@ export function TaskInformerProvider ({ children }) {
     });
 
 
-    useEffect(() => {
-            
-        if (dayNow !== TaskInformer["date"]) {
 
-            setTaskInformer({"date": dayNow, "cleared": false});
+    if (dayNow !== TaskInformer["date"]) {
 
-        }
+        setTaskInformer({"date": dayNow, "cleared": false});
 
-    }, [dayNow, TaskInformer, Math.floor(Time / 60000)]);
+    }
+
+
 
     useEffect(() => {
         localStorage.setItem("TaskInformer", JSON.stringify(TaskInformer));
@@ -38,7 +38,3 @@ export function TaskInformerProvider ({ children }) {
     );
 
 };
-
-export function useTaskInformer() {
-  return useContext(TaskInformer_Context);
-}

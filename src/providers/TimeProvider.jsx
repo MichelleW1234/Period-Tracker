@@ -1,10 +1,10 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { Time_Context } from "./TimeContext.jsx";
 
-export const Time_Context = createContext();
 
 export function TimeProvider ({ children }) {
 
-    const [Time, setTime] = useState(Date.now());
+    const [Time, setTime] = useState(() => Date.now());
     const exactDateNow = new Date(Time);
     const dayNow = new Date(exactDateNow.getFullYear(), exactDateNow.getMonth(), exactDateNow.getDate()).getTime();
 
@@ -25,7 +25,3 @@ export function TimeProvider ({ children }) {
     );
 
 };
-
-export function useTime() {
-  return useContext(Time_Context);
-}

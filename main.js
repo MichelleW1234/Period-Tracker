@@ -1,6 +1,7 @@
 import { app, BrowserWindow, screen, Menu} from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import process from 'node:process';
 
 if (process.arch === 'x64') {
   app.commandLine.appendSwitch('disable-gpu-compositing');

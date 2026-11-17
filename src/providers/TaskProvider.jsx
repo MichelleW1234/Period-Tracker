@@ -2,9 +2,9 @@
   [{event start date, event end date, event title}]
 */
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { Task_Context } from "./TaskContext.jsx";
 
-const Task_Context = createContext();
 
 export function TaskProvider({ children }) {
 
@@ -29,8 +29,3 @@ export function TaskProvider({ children }) {
   );
   
 }
-
-export function useTask() {
-  return useContext(Task_Context);
-}
-

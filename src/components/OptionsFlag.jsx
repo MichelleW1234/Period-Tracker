@@ -1,21 +1,21 @@
 import { Link } from "react-router-dom";
 import {useState} from "react";
 
-import { usePeriodData } from "../providers/PeriodDataProvider.jsx";
-import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
-import { useCurrentDate } from "../providers/CurrentDateProvider.jsx";
+import { usePeriodData } from "../providers/UsePeriodData.jsx";
+import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
+import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
 import {useTask} from "../providers/TaskProvider.jsx";
 
 import "./OptionsFlag.css";
-import { useEventInformer } from "../providers/EventInformerProvider.jsx";
-import { useTime } from "../providers/TimeProvider.jsx";
+import { useEventInformer } from "../providers/UseEventInformer.jsx";
+import { useTime } from "../providers/UseTime.jsx";
 
 function OptionsFlag({holiday, setHoliday}) {
 
     const {PeriodData, setPeriodData} = usePeriodData();
-    const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
+    const {setCurrentEvent} = useCurrentEvent();
     const {CurrentDate, setCurrentDate} = useCurrentDate();
-    const {EventInformer, setEventInformer} = useEventInformer();
+    const {setEventInformer} = useEventInformer();
     const {Task, setTask} = useTask();
     const {Time} = useTime();
 
@@ -24,14 +24,14 @@ function OptionsFlag({holiday, setHoliday}) {
 
 
     const thisDateEvents = Object.fromEntries(
-        Object.entries(PeriodData).filter(([id, event]) =>
+        Object.entries(PeriodData).filter(([, event]) =>
             CurrentDate <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
             CurrentDate >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
         )
     );
 
     const thisDateTasks = Object.fromEntries(
-        Object.entries(Task).filter(([id, task]) =>
+        Object.entries(Task).filter(([, task]) =>
             CurrentDate === new Date(new Date(task["date"]).getFullYear(), new Date(task["date"]).getMonth(), new Date(task["date"]).getDate()).getTime()
         )
     );
