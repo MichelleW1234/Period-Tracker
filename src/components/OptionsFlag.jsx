@@ -8,6 +8,7 @@ import {useTask} from "../providers/TaskProvider.jsx";
 
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
+import { useTime } from "../providers/TimeProvider.jsx";
 
 function OptionsFlag({holiday, setHoliday}) {
 
@@ -16,6 +17,7 @@ function OptionsFlag({holiday, setHoliday}) {
     const {CurrentDate, setCurrentDate} = useCurrentDate();
     const {EventInformer, setEventInformer} = useEventInformer();
     const {Task, setTask} = useTask();
+    const {Time} = useTime();
 
     const [eventsOrTasks, setEventsOrTasks] = useState(false);
     const [newTask, setNewTask] = useState("");
@@ -169,8 +171,7 @@ function OptionsFlag({holiday, setHoliday}) {
 
                                                             {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
 
-                                                                const now = Date.now();
-                                                                const notStarted = item["startDate"] > now;
+                                                                const notStarted = item["startDate"] > Time;
 
                                                                 return(
 
@@ -180,7 +181,7 @@ function OptionsFlag({holiday, setHoliday}) {
 
                                                                     ) : (
 
-                                                                        num <= Math.min(100, Math.max(0, Math.floor(((now - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
+                                                                        num <= Math.min(100, Math.max(0, Math.floor(((Time - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
 
                                                                             <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
 

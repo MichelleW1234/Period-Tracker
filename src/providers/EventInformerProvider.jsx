@@ -1,18 +1,21 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { usePeriodData } from "./PeriodDataProvider";
+import { useTime } from "./TimeProvider";
 
 export const EventInformer_Context = createContext();
 
 export function EventInformerProvider ({ children }) {
 
+    const {Time} = useTime();
+
     const {PeriodData, setPeriodData} = usePeriodData();
 
     const [EventInformer, setEventInformer] = useState(() => {
         try {
-        const bound_Sequence_EventInformerStored = JSON.parse(localStorage.getItem("EventInformer"));
-        return bound_Sequence_EventInformerStored ? bound_Sequence_EventInformerStored : [];
+            const bound_Sequence_EventInformerStored = JSON.parse(localStorage.getItem("EventInformer"));
+            return bound_Sequence_EventInformerStored ? bound_Sequence_EventInformerStored : [];
         } catch {
-        return [];
+            return [];
         }
     });
 
@@ -21,8 +24,6 @@ export function EventInformerProvider ({ children }) {
 
         const EventInformer_Interval = setInterval(() => {
 
-            const now = Date.now();
-
             setEventInformer(prev => {
 
                 let copy = [...prev];
@@ -30,8 +31,8 @@ export function EventInformerProvider ({ children }) {
                 const newAdditions = Object.fromEntries(
                                         Object.entries(PeriodData).filter(([id, event]) =>
                                             event["remind"] !== -1 &&
-                                            event["startDate"] - event["remind"] <= now &&
-                                            event["startDate"] - event["remind"] > now - 60000 &&
+                                            event["startDate"] - event["remind"] <= Time &&
+                                            event["startDate"] - event["remind"] > Time - 60000 &&
                                             !copy.includes(id)
                                         )
                                     );
@@ -47,7 +48,7 @@ export function EventInformerProvider ({ children }) {
 
         return () => clearInterval(EventInformer_Interval);
 
-    }, [PeriodData]);
+    }, [PeriodData, Time]);
 
     useEffect(() => {
         localStorage.setItem("EventInformer", JSON.stringify(EventInformer));

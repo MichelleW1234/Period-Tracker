@@ -6,12 +6,14 @@ import { useCurrentEvent } from "../providers/CurrentEventProvider.jsx";
 
 import "./EditingFlag.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
+import { useTime } from "../providers/TimeProvider.jsx";
 
 function EditingFlag() {
 
   const {PeriodData, setPeriodData} = usePeriodData();
   const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
   const {EventInformer, setEventInformer} = useEventInformer();
+  const {Time} = useTime();
 
   const [month, setMonth] = useState(new Date(CurrentEvent["start"]).getMonth());
   const [year, setYear] = useState(new Date(CurrentEvent["start"]).getFullYear());
@@ -70,7 +72,7 @@ function EditingFlag() {
           }
       }));
 
-      if (newStart - CurrentEvent["remind"] > Date.now()){
+      if (newStart - CurrentEvent["remind"] > Time){
 
         setEventInformer(prev => {
 
@@ -270,11 +272,11 @@ function EditingFlag() {
                                       "remind": Number(e.target.value)
                                     }))}
                 >
-                  <option value = {-1} disabled = {Date.now() > newStart}> No reminder </option>
-                  <option value = {0} disabled = {Date.now() > newStart}> At time of event </option>
-                  <option value = {1800000} disabled = {Date.now() > newStart - 1800000}> 30 minutes before </option>
-                  <option value = {3600000} disabled = {Date.now() > newStart - 3600000}> 1 hour before </option>
-                  <option value = {86400000} disabled = {Date.now() > newStart - 86400000}> 1 day before </option>
+                  <option value = {-1} disabled = {Time > newStart}> No reminder </option>
+                  <option value = {0} disabled = {Time > newStart}> At time of event </option>
+                  <option value = {1800000} disabled = {Time > newStart - 1800000}> 30 minutes before </option>
+                  <option value = {3600000} disabled = {Time > newStart - 3600000}> 1 hour before </option>
+                  <option value = {86400000} disabled = {Time > newStart - 86400000}> 1 day before </option>
                 </select>
               </div>
 
@@ -318,7 +320,6 @@ function EditingFlag() {
           </div>
       
       </div>
-
       
       <div className="buttonrow">
         <Link to = "/home" className="buttonActive" onClick = {() => setCurrentEvent({})}>Cancel</Link>

@@ -13,7 +13,7 @@ export function CurrentDateProvider({ children }) {
       const bound_Sequence_CurrentDateStored = JSON.parse(sessionStorage.getItem("CurrentDate"));
       return bound_Sequence_CurrentDateStored ? bound_Sequence_CurrentDateStored : -1;
     } catch {
-      return  -1;
+      return -1;
     }
   });
 

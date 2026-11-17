@@ -1,18 +1,18 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { useTask } from "./TaskProvider.jsx";
+import { useTime } from "./TimeProvider.jsx";
 
 export const TaskInformer_Context = createContext();
 
 export function TaskInformerProvider ({ children }) {
 
-    const {Task, setTask} = useTask();
+    const {dayNow} = useTime();
 
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
-        const bound_Sequence_TaskInformerStored = JSON.parse(localStorage.getItem("TaskInformer"));
-        return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : {"date": new Date(new Date().setHours(0, 0, 0, 0)).getTime(), "cleared": false};
+            const bound_Sequence_TaskInformerStored = JSON.parse(localStorage.getItem("TaskInformer"));
+            return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : {"date": dayNow, "cleared": false};
         } catch {
-        return {"date": new Date(new Date().setHours(0, 0, 0, 0)).getTime(), "cleared": false};
+        return {"date": dayNow, "cleared": false};
         }
     });
 
@@ -20,12 +20,10 @@ export function TaskInformerProvider ({ children }) {
     useEffect(() => {
 
         const TaskInformer_Interval = setInterval(() => {
-
-            const today = new Date(new Date().setHours(0, 0, 0, 0)).getTime();
             
-            if (today !== TaskInformer["date"]) {
+            if (dayNow !== TaskInformer["date"]) {
 
-                setTaskInformer({"date": today, "cleared": false});
+                setTaskInformer({"date": dayNow, "cleared": false});
 
             }
 
@@ -33,7 +31,7 @@ export function TaskInformerProvider ({ children }) {
 
         return () => clearInterval(TaskInformer_Interval);
 
-    }, []);
+    }, [dayNow, TaskInformer]);
 
     useEffect(() => {
         localStorage.setItem("TaskInformer", JSON.stringify(TaskInformer));

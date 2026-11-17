@@ -9,6 +9,7 @@ import "./Homescreen.css";
 import { useEventInformer } from "../providers/EventInformerProvider.jsx";
 import { useTask } from "../providers/TaskProvider.jsx";
 import { useTaskInformer } from "../providers/TaskInformerProvider.jsx";
+import { useTime } from "../providers/TimeProvider.jsx";
 
 
 
@@ -19,6 +20,7 @@ function Homescreen() {
   const {EventInformer, setEventInformer} = useEventInformer();
   const {Task, setTask} = useTask();
   const {TaskInformer, setTaskInformer} = useTaskInformer();
+  const {dayNow} = useTime();
 
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
@@ -31,9 +33,7 @@ function Homescreen() {
     month: "long"
   });
 
-  const today = new Date();
-  const todayDate = new Date(today.getFullYear(),today.getMonth(), today.getDate()).getTime();
-  const tasksToday = Object.entries(Task).filter(([id, task]) => task["date"] === todayDate).length;
+  const tasksToday = Object.entries(Task).filter(([id, task]) => task["date"] === dayNow).length;
 
   const adoption_TimeoutRef= useRef(null);
 
@@ -154,7 +154,6 @@ function Homescreen() {
                 const tasks = Object.entries(Task).filter(([id, task]) =>
                                 new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
                               ).length;
-
                 const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
                 return (
@@ -178,23 +177,17 @@ function Homescreen() {
 
                     <div 
                       key={row + "&" + col} 
-                      className={ date === todayDate ? 
+                      className={ date === dayNow ? 
                                   "calendarCellCurrent"
                                   : "calendarCellOther"
                                 }
                       onClick = {() => {
                         setCurrentDate(date);
-                        setHoliday(
-                          
-                          todayHoliday !== undefined ? 
-                          todayDate.name
-                          : ""
-
-                        );
+                        setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
                       }}
                     >
 
-                      {date >= todayDate && (events > 0 || tasks > 0) ? (
+                      {date >= dayNow && (events > 0 || tasks > 0) ? (
 
                         <div className="calendarCellEventsAvailable"></div>
 
