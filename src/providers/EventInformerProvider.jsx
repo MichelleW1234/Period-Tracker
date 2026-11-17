@@ -22,33 +22,28 @@ export function EventInformerProvider ({ children }) {
 
     useEffect(() => {
 
-        const EventInformer_Interval = setInterval(() => {
+        setEventInformer(prev => {
 
-            setEventInformer(prev => {
+            let copy = [...prev];
 
-                let copy = [...prev];
+            const newAdditions = Object.fromEntries(
+                                    Object.entries(PeriodData).filter(([id, event]) =>
+                                        event["remind"] !== -1 &&
+                                        event["startDate"] - event["remind"] <= Time &&
+                                        event["startDate"] - event["remind"] > Time - 60000 &&
+                                        !copy.includes(id)
+                                    )
+                                );
 
-                const newAdditions = Object.fromEntries(
-                                        Object.entries(PeriodData).filter(([id, event]) =>
-                                            event["remind"] !== -1 &&
-                                            event["startDate"] - event["remind"] <= Time &&
-                                            event["startDate"] - event["remind"] > Time - 60000 &&
-                                            !copy.includes(id)
-                                        )
-                                    );
+            for (let id of Object.keys(newAdditions)) {
+                copy.push(id);
+            }
 
-                for (let id of Object.keys(newAdditions)) {
-                    copy.push(id);
-                }
+            return copy;
 
-                return copy;
-            });
+        });
 
-        }, 60000);
-
-        return () => clearInterval(EventInformer_Interval);
-
-    }, [PeriodData, Time]);
+    }, [PeriodData, Math.floor(Time / 60000)]);
 
     useEffect(() => {
         localStorage.setItem("EventInformer", JSON.stringify(EventInformer));

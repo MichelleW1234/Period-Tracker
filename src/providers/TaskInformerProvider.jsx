@@ -5,7 +5,7 @@ export const TaskInformer_Context = createContext();
 
 export function TaskInformerProvider ({ children }) {
 
-    const {dayNow} = useTime();
+    const {dayNow, Time} = useTime();
 
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
@@ -18,20 +18,14 @@ export function TaskInformerProvider ({ children }) {
 
 
     useEffect(() => {
-
-        const TaskInformer_Interval = setInterval(() => {
             
-            if (dayNow !== TaskInformer["date"]) {
+        if (dayNow !== TaskInformer["date"]) {
 
-                setTaskInformer({"date": dayNow, "cleared": false});
+            setTaskInformer({"date": dayNow, "cleared": false});
 
-            }
+        }
 
-        }, 60000);
-
-        return () => clearInterval(TaskInformer_Interval);
-
-    }, [dayNow, TaskInformer]);
+    }, [dayNow, TaskInformer, Math.floor(Time / 60000)]);
 
     useEffect(() => {
         localStorage.setItem("TaskInformer", JSON.stringify(TaskInformer));
