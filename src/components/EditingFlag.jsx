@@ -55,6 +55,7 @@ function EditingFlag() {
             "endDate": newEnd,
             "title": CurrentEvent["title"] === "" ? "Untitled" : CurrentEvent["title"],
             "remind": CurrentEvent["remind"],
+            "reminderTriggered": CurrentEvent["reminderTriggered"],
             "details" : CurrentEvent["details"]
         }
       }));
@@ -68,6 +69,7 @@ function EditingFlag() {
             "endDate": newEnd,
             "title": CurrentEvent["title"] === "" ? "Untitled" : CurrentEvent["title"],
             "remind": CurrentEvent["remind"],
+            "reminderTriggered": CurrentEvent["reminderTriggered"],
             "details" : CurrentEvent["details"]
           }
       }));
@@ -234,7 +236,8 @@ function EditingFlag() {
                     onChange={(e) => {
                       setCurrentEvent((prev) => ({
                         ...prev,
-                        "startTime": e.target.value
+                        "startTime": e.target.value,
+                        "reminderTriggered": false
                       }));
                     }}
                 />
@@ -267,10 +270,16 @@ function EditingFlag() {
                 <select 
                   className="input"
                   value = {CurrentEvent["remind"]} 
-                  onChange = {(e) => setCurrentEvent((prev) => ({
+                  onChange = {(e) => 
+                    
+                    setCurrentEvent((prev) => ({
                                       ...prev,
-                                      "remind": Number(e.target.value)
-                                    }))}
+                                      "remind": Number(e.target.value),
+                                      "reminderTriggered": false
+                                    }))
+
+                  }
+
                 >
                   <option value = {-1} disabled = {Time > newStart}> No reminder </option>
                   <option value = {0} disabled = {Time > newStart}> At time of event </option>

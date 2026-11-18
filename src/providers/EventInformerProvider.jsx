@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import { EventInformer_Context } from "./EventInformerContext.jsx";
 
@@ -9,7 +9,7 @@ import { useTime } from "./UseTime.jsx";
 export function EventInformerProvider ({ children }) {
 
     const {Time} = useTime();
-    const {PeriodData} = usePeriodData();
+    const {PeriodData, setPeriodData} = usePeriodData();
 
     const [EventInformer, setEventInformer] = useState(() => {
         try {
@@ -22,62 +22,49 @@ export function EventInformerProvider ({ children }) {
 
     const currentTime = Math.floor(Time / 60000);
     const PeriodDataRef = useRef(PeriodData);
-    const previousMinute = useRef(null);
 
     useEffect(() => {
         PeriodDataRef.current = PeriodData;
     }, [PeriodData]);
 
+    // Check for newly triggered reminders.
+    const CheckReminders = useCallback(() => { 
+
+        const newAdditions = Object.entries(PeriodDataRef.current)
+                        .filter(([, event]) =>
+                            event["remind"] !== -1 &&
+                            event["reminderTriggered"] === false &&
+                            Math.floor((event["startDate"] - event["remind"]) / 60000) <= currentTime &&
+                            Math.floor((event["startDate"] - event["remind"]) / 60000) > currentTime - 1
+                        )
+                        .map(([id]) => id);
+
+        setPeriodData(prev => {
+
+            let copy = structuredClone(prev);
+
+            Object.entries(copy).forEach(([id, event]) => {
+
+                if (newAdditions.includes(id)){
+
+                    event["reminderTriggered"] = true;
+
+                }
+                
+            });
+
+            return copy;
+
+        });
+
+        setEventInformer(prev => [...prev, ...newAdditions.filter(id => !prev.includes(id))]);
+
+    }, [currentTime, setPeriodData]);
+
+    // Run the reminder check when the minute changes.
     useEffect(() => {
-
-        if (previousMinute.current === currentTime) return;
-
-        previousMinute.current = currentTime;
-
-        const Reminder_Check = setTimeout(() => {
-
-            const newAdditions = Object.entries(PeriodDataRef.current)
-                .filter(([, event]) =>
-                    event["remind"] !== -1 &&
-                    event["startDate"] - event["remind"] <= currentTime &&
-                    event["startDate"] - event["remind"] > currentTime - 1
-                )
-                .map(([id]) => id);
-
-            if (newAdditions.length > 0) {
-                setEventInformer(prev => {
-                    const uniqueAdditions = newAdditions.filter(
-                        id => !prev.includes(id)
-                    );
-
-                    return uniqueAdditions.length > 0
-                        ? [...prev, ...uniqueAdditions]
-                        : prev;
-                });
-            }
-
-        }, 0);
-
-        return () => clearTimeout(Reminder_Check);
-
-    }, [currentTime]);
-
-    /*
-    useEffect(() => {
-
-        const newAdditions = Object.entries(PeriodData)
-                                .filter(([id, event]) =>
-                                    event["remind"] !== -1 &&
-                                    event["startDate"] - event["remind"] <= currentTime &&
-                                    event["startDate"] - event["remind"] > currentTime - 1 &&
-                                    !EventInformer.includes(id)
-                                )
-                                .map(([id]) => id);
-
-        setEventInformer(prev => [...prev, ...newAdditions]);
-
-    }, [PeriodData, currentTime, EventInformer]);
-    */
+        CheckReminders();
+    }, [CheckReminders]);
 
     useEffect(() => {
         localStorage.setItem("EventInformer", JSON.stringify(EventInformer));

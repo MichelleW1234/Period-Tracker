@@ -86,6 +86,7 @@ function Homescreen() {
   useEffect(() => {
     
     async function getHolidays() {
+
         const response = await fetch(
             `https://date.nager.at/api/v3/PublicHolidays/${year}/US`
         );
@@ -250,7 +251,7 @@ function Homescreen() {
               {PeriodData[id]["remind"] === 0 ? (
                 
                 <h2> Reminder Scheduled: right now</h2>
-              
+
               ) : PeriodData[id]["remind"] === 1800000 ? (
 
                 <h2> Reminder Scheduled: in 30 minutes</h2>
@@ -284,14 +285,6 @@ function Homescreen() {
                     copy.splice(index, 1);
                     return copy;
                 });
-
-                setPeriodData(prev => ({
-                    ...prev,
-                    [id]: {
-                        ...prev[id],
-                        ["remind"]: -1
-                    }
-                }));
                 
               }}> X </button>
             </div>

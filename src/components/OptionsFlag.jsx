@@ -4,7 +4,7 @@ import {useState} from "react";
 import { usePeriodData } from "../providers/UsePeriodData.jsx";
 import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
 import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
-import {useTask} from "../providers/TaskProvider.jsx";
+import {useTask} from "../providers/UseTask.jsx";
 
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
@@ -225,6 +225,7 @@ function OptionsFlag({holiday, setHoliday}) {
                                                                                             "title": item["title"],
                                                                                             "id": id,
                                                                                             "remind": item["remind"],
+                                                                                            "reminderTriggered": item["reminderTriggered"],
                                                                                             "details": ""
                                                                                 })}
                                                     >
@@ -244,7 +245,7 @@ function OptionsFlag({holiday, setHoliday}) {
 
                             )}
                             
-                            <Link to = "/event" className="longButton" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "details": ""})}>&#10010;</Link>
+                            <Link to = "/event" className="longButton" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "reminderTriggered": false, "details": ""})}>&#10010;</Link>
 
                         </>
 
