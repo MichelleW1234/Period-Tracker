@@ -5,6 +5,7 @@ html {
 
 }
 
+
 body{
 
   user-select: none;
@@ -50,6 +51,7 @@ button,
 input,
 textarea,
 select,
+label,
 p {
 
   font-size: calc(1rem*1.25);
@@ -123,19 +125,54 @@ a:active {
 
 
 
+.longCalendarButton{
+
+  padding: 1rem;
+
+  border-radius: 5px;
+  border-top: 2px solid black;
+  border-right: 2px solid black;
+  border-left: 4px solid black;
+  border-bottom: 4px solid black;
+  background-color: rgb(220, 194, 255);
+
+  color: black;
+
+  transition: transform 0.3s ease;
+
+}
+
+.longCalendarButton:hover{
+
+  transform: scale(1.1);
+    
+}
+
+
+
+
+.navigationalElement{
+
+  animation: flagAppear 1s ease;
+
+}
+
+
+
 .screen{
 
   width: 100%;
   height: 100vh;
+  min-width: 64rem;
+  min-height: 40rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
   overflow-y: auto;
+  align-items: center;
+  justify-content: center;
 
+  padding: 5rem;
   gap: 3rem;
-  padding: 6rem;
-
-  animation: flagAppear 0.5s ease;
 
 }
 
@@ -143,23 +180,39 @@ a:active {
 
   width: 100%;
   height: 100vh;
+  min-width: 64rem;
+  min-height: 40rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   position: absolute;
   z-index: 2;
   inset: 0;
   overflow-y: auto;
 
-  padding: 6rem;
+  padding: 5rem;
   gap: 3rem;
 
   background-color: rgba(2, 0, 113, 0.75);
 
 }
 
+.content{
 
-/*    animation: flagAppear 0.5s ease;   */
+  height: auto;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  flex: 0 1 auto;
+
+  padding: 5rem;
+  gap: 3rem;
+
+}
+
 
 
 @keyframes flagAppear {

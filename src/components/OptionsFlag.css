@@ -1,44 +1,77 @@
-.eventClipboard{
+.outermostContainer{
 
-  width: 75rem;
-  max-height: 75vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
-
-  background-color: aliceblue;
+  justify-content: center;
 
   gap: 3rem;
   padding: 4rem;
   border-radius: 25px;
 
+  background-color: aliceblue;
+
 }
+
+
+.row{
+
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: start;
+
+  gap: 5rem;
+
+}
+
+
+
+.eventDate{
+
+  color: white;
+
+}
+
+.eventClipboard{
+
+  width: 45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  gap: 3rem;
+
+}
+
 
 .eventsList{
 
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    align-items: start;
-
-    gap: 1rem;
-    padding: 2rem 6rem;
+  max-height: 45vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  align-items: center;
+ 
+  gap: 2rem;
+  padding: 2rem;
 
 }
 
 .event{
 
-    width: 50rem;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
 
-    padding: 2rem;
-    border-radius: 25px;
-    gap: 2rem;
+  padding: 2rem;
+  border-radius: 25px;
+  gap: 2rem;
 
-    background-color: rgb(192, 197, 255);
+  background-color: rgb(192, 197, 255);
 
 }
 
@@ -143,9 +176,51 @@
 
 
 
-.task{
+
+.taskClipboard{
 
   width: 35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  gap: 3rem;
+
+}
+
+
+.tasksList{
+
+  max-height: 20vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  align-items: center;
+ 
+  gap: 1rem;
+  padding: 2rem;
+
+}
+
+
+.taskRow{
+
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3rem;
+
+}
+
+
+.task{
+
+  width: 100%;
   display: flex;
   flex-direction: row;
   align-items: start;
@@ -154,25 +229,15 @@
   padding: 1rem;
   border-radius: 10px;
 
-   background-color: rgb(192, 197, 255);
+  background-color: rgb(192, 197, 255);
   border-bottom: 0.25rem solid lightblue;
 
 }
 
 
-.newTaskRow{
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-
-  gap: 5rem;
-
-}
-
 .taskBox {
 
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -186,7 +251,7 @@
   textarea{
 
     height: 8rem;
-    width: 45rem;
+    width: 100%;
 
     padding: 2rem;
     border-radius: 10px;
@@ -195,6 +260,13 @@
     background-color: rgb(255, 203, 250);
 
   }
+
+}
+
+
+.task:has(input:checked) {
+
+  text-decoration: line-through;
 
 }
 
@@ -217,7 +289,7 @@
 
 .deleteButton:hover{
 
-    transform: scale(1.15);
+  transform: scale(1.15);
     
 }
 
@@ -243,16 +315,10 @@
 
 .deleteButtonActive:hover{
 
-    transform: scale(1.15);
+  transform: scale(1.15);
     
 }
 
-
-.deleteButton:hover{
-
-    transform: scale(1.15);
-    
-}
 
 
 .longButton{
@@ -273,3 +339,26 @@
 
 }
 
+.longButton:hover{
+
+  transform: scale(1.1);
+  
+}
+
+
+
+
+
+.blankbox{
+
+  border: 0.25rem dashed rgb(126, 126, 255);
+  border-radius: 25px;
+
+  width: 90%;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+
+}

@@ -124,118 +124,133 @@ function Homescreen() {
         />
       }
 
-      <div className="screen">
+      <div className="navigationalElement screen">
 
-        <div className="buttonrow">
-          <button className="buttonActive" onClick = {() => backMonth()}>&#11013;</button>
-        
-        <div className="calendarOuter">
-        <h1>{monthName} {year}</h1>
+        <div className="content">
 
-          <div className="calendarDates">
-            <h2 className="calendarDate">Sunday</h2>
-            <h2 className="calendarDate">Monday</h2>
-            <h2 className="calendarDate">Tuesday</h2>
-            <h2 className="calendarDate">Wednesday</h2>
-            <h2 className="calendarDate">Thursday</h2>
-            <h2 className="calendarDate">Friday</h2>
-            <h2 className="calendarDate">Saturday</h2>
-          </div>
+        <div className="calendarRow">
 
-          <div className = "calendar">
+          <button className="longCalendarButton" onClick = {() => backMonth()}>&#11013;</button>
+          
+          <div key={month + "-" + year} className="navigationalElement calendarOuter">
 
-            {Array.from({ length: 6 }, (_, row) => (
-              Array.from({ length: 7 }, (_, col) => {
+            <h1>{monthName} {year}</h1>
 
-                const blanks = new Date(year, month, 1).getDay();
-                const date = new Date(year, month, row*7 + col + 1 - blanks).getTime();
-                const events = Object.entries(PeriodData).filter(([, event]) =>
-                                new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
-                                && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
-                                && Date.now() <= event["endDate"]
-                              ).length;
-                const tasks = Object.entries(Task).filter(([, task]) =>
-                                new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
-                              ).length;
-                const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
+            <div className="calendarDates">
+              <h2 className="calendarDate">Sunday</h2>
+              <h2 className="calendarDate">Monday</h2>
+              <h2 className="calendarDate">Tuesday</h2>
+              <h2 className="calendarDate">Wednesday</h2>
+              <h2 className="calendarDate">Thursday</h2>
+              <h2 className="calendarDate">Friday</h2>
+              <h2 className="calendarDate">Saturday</h2>
+            </div>
 
-                return (
+            <div className = "calendar">
 
-                  row*7 + col + 1 <= blanks ? (
+              {Array.from({ length: 6 }, (_, row) => (
+                Array.from({ length: 7 }, (_, col) => {
 
-                    blanks !== 0 ? (
+                  const blanks = new Date(year, month, 1).getDay();
+                  const date = new Date(year, month, row*7 + col + 1 - blanks).getTime();
+                  const events = Object.entries(PeriodData).filter(([, event]) =>
+                                  new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
+                                  && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
+                                ).length;
+                  const tasks = Object.entries(Task).filter(([, task]) =>
+                                  new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
+                                ).length;
+                  const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
-                      <div
+                  return (
+
+                    row*7 + col + 1 <= blanks ? (
+
+                      blanks !== 0 ? (
+
+                        <div
+                          key={row + "&" + col} 
+                          className="calendarCellBlank">
+                        </div>
+
+                      ) : (
+
+                        null
+
+                      )
+
+                    ) : row*7 + col + 1 <= daysInMonth + blanks ? (
+
+                      <div 
                         key={row + "&" + col} 
-                        className="calendarCellBlank">
+                        className={ date === dayNow ? 
+                                    "calendarCellCurrent"
+                                    : "calendarCellOther"
+                                  }
+                        onClick = {() => {
+                          setCurrentDate(date);
+                          setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
+                        }}
+                      >
+
+                        {events > 0 || tasks > 0 ? (
+
+                          date >= dayNow ? (
+
+                            <div className="calendarCellEventsAvailable"></div>
+
+                          ) : (
+
+                            <div className="calendarCellEventsAvailablePast"></div>
+
+                          )
+
+                        ) : (
+
+                          null
+
+                        )}
+
+                        {todayHoliday !== undefined ? (
+
+                          <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
+
+                        ) : (
+
+                          null
+
+                        )}
+                        
+                        <h1>{row*7 + col + 1 - blanks}</h1>
                       </div>
 
                     ) : (
 
-                      null
+                      <div 
+                        key={row + "&" + col} 
+                        className= "calendarCellFiller"
+                      >
+                      </div>
 
                     )
 
-                  ) : row*7 + col + 1 <= daysInMonth + blanks ? (
-
-                    <div 
-                      key={row + "&" + col} 
-                      className={ date === dayNow ? 
-                                  "calendarCellCurrent"
-                                  : "calendarCellOther"
-                                }
-                      onClick = {() => {
-                        setCurrentDate(date);
-                        setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
-                      }}
-                    >
-
-                      {date >= dayNow && (events > 0 || tasks > 0) ? (
-
-                        <div className="calendarCellEventsAvailable"></div>
-
-                      ) : (
-
-                        null
-
-                      )}
-
-                      {todayHoliday !== undefined ? (
-
-                        <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
-
-                      ) : (
-
-                        null
-
-                      )}
-                      
-                      <h1>{row*7 + col + 1 - blanks}</h1>
-                    </div>
-
-                  ) : (
-
-                    <div 
-                      key={row + "&" + col} 
-                      className= "calendarCellFiller"
-                    >
-                    </div>
-
                   )
 
-                )
+                })
+              ))}
 
-              })
-            ))}
+            </div>
 
           </div>
-        </div>
 
-          <button className="buttonActive" onClick = {() => forwardMonth()}>&#11157;</button>
-        </div>
+          <button className="longCalendarButton" onClick = {() => forwardMonth()}>&#11157;</button>
         
-      </div>
+        </div>
 
+        </div>
+      
+      </div>
+      
       {EventInformer.length > 0 ? (
 
         <div className="eventList">
@@ -244,7 +259,7 @@ function Homescreen() {
 
           {EventInformer.map((id, index) => (
 
-            <div key = {index} className="eventListCard">
+            <div key = {index} className="navigationalElement eventListCard">
 
               <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
                 
@@ -302,7 +317,7 @@ function Homescreen() {
 
       {TaskInformer["cleared"] === false ? (
 
-        <div className="todoListCard">
+        <div className="navigationalElement todoListCard">
         
           <h1> You have {tasksToday} tasks for today. </h1>
 

@@ -1,27 +1,26 @@
 .eventTimingStuff{
 
     display: flex;
-    flex-direction: row;
-    align-items: start;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
 
-    gap: 5rem;
-    padding: 5rem;
+    gap: 6rem;
+    padding: 6rem;
     border-radius: 25px;
 
-    background-color: aliceblue;
+    background-color: rgb(252, 203, 255)
 
 }
 
 .eventCheckList {
 
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
 
-    gap: 5rem;
-    padding: 2rem;
+    gap: 6rem;
 
 }
 
@@ -34,10 +33,6 @@
     justify-content: center;
 
     gap: 2rem;
-    padding: 4rem;
-    border-radius: 25px;
-
-    background-color: rgb(192, 197, 255);
     
 }
 
@@ -45,13 +40,23 @@
 .miniCalendar{
 
     height: auto;
-    width: 40rem;
+    width: 30rem;
 
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 4rem);
+    grid-template-columns: repeat(7, auto);
+    grid-template-rows: repeat(6, auto);
 
     gap: 1rem;
+
+}
+
+.miniCalendarRow {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    gap: 3rem;
 
 }
 
@@ -63,12 +68,13 @@
 
     gap: 1rem;
 
-    width: 40rem;
+    width: 30rem;
 
 }
 
 .miniCalendarBoxNoninteractive{
 
+    aspect-ratio: 1/1;
     height: 100%;
     width: 100%;
     display: flex;
@@ -76,7 +82,7 @@
     align-items: center;
     justify-content: center;
 
-    background-color: rgb(255, 204, 248);
+    background-color: rgb(204, 208, 255);
 
     transition: transform 0.3s ease;
 
@@ -86,6 +92,7 @@
 
 .miniCalendarBoxFiller{
 
+    aspect-ratio: 1/1;
     height: 100%;
     width: 100%;
     display: flex;
@@ -98,6 +105,7 @@
 
 .miniCalendarBoxInteractiveUnmarked{
 
+    aspect-ratio: 1/1;
     height: 100%;
     width: 100%;
     display: flex;
@@ -105,7 +113,7 @@
     align-items: center;
     justify-content: center;
 
-    background-color: rgb(255, 204, 248);
+    background-color: rgb(204, 208, 255);
     border: 0.5rem solid rgb(124, 0, 107);
 
     transition: transform 0.3s ease;
@@ -128,7 +136,7 @@
     align-items: center;
     justify-content: center;
 
-    background-color: rgb(255, 204, 248);
+    background-color: rgb(204, 208, 255);
     border: 0.5rem solid rgb(255, 0, 0);
 
     transition: transform 0.3s ease;
@@ -143,22 +151,6 @@
 
 
 
-.eventTimingDetails{
-
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: center;
-
-    background-color: rgb(192, 197, 255);
-
-    border-radius: 25px;
-    padding: 3rem;
-    gap: 3rem;
-
-}
-
-
 
 
 .input{
@@ -166,7 +158,7 @@
     padding: 2rem 4rem;
     border-radius: 10px;
 
-    background-color: rgb(255, 204, 248);
+    background-color: rgb(204, 208, 255);
     border: 0.2rem solid rgb(126, 0, 133);
 
     transition: transform 0.3s ease;
@@ -182,11 +174,23 @@
 .eventDetails{
 
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: start;
 
     gap: 2rem;
+
+}
+
+
+
+.eventTimingDetails{
+
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: center;
+
+    gap: 4rem;
 
 }
 
@@ -196,18 +200,18 @@
     flex-direction: column;
     align-items: start;
 
-    gap: 1rem;
+    gap: 2rem;
 
     textarea{
 
-        height: 20rem;
+        height: 10rem;
         width: 40rem;
 
         padding: 2rem;
         border-radius: 25px;
         
         border: 0.25rem solid rgb(111, 0, 121);
-        background-color: rgb(255, 203, 250);
+       background-color: rgb(204, 208, 255);
 
     }
 
