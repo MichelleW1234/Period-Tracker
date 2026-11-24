@@ -32,6 +32,7 @@ function Homescreen() {
   const monthName = new Date(2000, month).toLocaleString("en-US", {
     month: "long"
   });
+  const blanks = new Date(year, month, 1).getDay();
 
   const tasksToday = Object.entries(Task).filter(([, task]) => task["date"] === dayNow).length;
 
@@ -148,96 +149,97 @@ function Homescreen() {
 
             <div className = "calendar">
 
-              {Array.from({ length: 6 }, (_, row) => (
-                Array.from({ length: 7 }, (_, col) => {
+              {Array.from({ length: blanks }, (_, index) => {
 
-                  const blanks = new Date(year, month, 1).getDay();
-                  const date = new Date(year, month, row*7 + col + 1 - blanks).getTime();
-                  const events = Object.entries(PeriodData).filter(([, event]) =>
-                                  new Date(date).toLocaleDateString() >= new Date(event["startDate"]).toLocaleDateString()
-                                  && new Date(date).toLocaleDateString() <= new Date(event["endDate"]).toLocaleDateString()
+                return(
+
+                  blanks !== 0 ? (
+
+                    <div
+                      key={index} 
+                      className="calendarCellBlank">
+                    </div>
+
+                  ) : (
+
+                    null
+
+                  )
+
+                )
+
+              })}
+
+              {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
+
+                const date = new Date(year, month, index).getTime();
+                const events =  Object.entries(PeriodData).filter(([, event]) => 
+                                  date <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
+                                    date >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
                                 ).length;
-                  const tasks = Object.entries(Task).filter(([, task]) =>
-                                  new Date(date).toLocaleDateString() === new Date(task["date"]).toLocaleDateString()
-                                ).length;
-                  const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
+                const tasks = Object.entries(Task).filter(([, task]) => date === task["date"]).length;
+                const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
-                  return (
+                return(
 
-                    row*7 + col + 1 <= blanks ? (
+                  index <= daysInMonth ? (
 
-                      blanks !== 0 ? (
+                    <div 
+                      key={index} 
+                      className={date === dayNow ? 
+                                  "calendarCellCurrent"
+                                  : "calendarCellOther"
+                                }
+                      onClick = {() => {
+                        setCurrentDate(date);
+                        setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
+                      }}
+                    >
 
-                        <div
-                          key={row + "&" + col} 
-                          className="calendarCellBlank">
-                        </div>
+                      {events > 0 || tasks > 0 ? (
+
+                        date >= dayNow ? (
+
+                          <div className="calendarCellEventsAvailable"></div>
+
+                        ) : (
+
+                          <div className="calendarCellEventsAvailablePast"></div>
+
+                        )
 
                       ) : (
 
                         null
 
-                      )
+                      )}
 
-                    ) : row*7 + col + 1 <= daysInMonth + blanks ? (
+                      {todayHoliday !== undefined ? (
 
-                      <div 
-                        key={row + "&" + col} 
-                        className={ date === dayNow ? 
-                                    "calendarCellCurrent"
-                                    : "calendarCellOther"
-                                  }
-                        onClick = {() => {
-                          setCurrentDate(date);
-                          setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
-                        }}
-                      >
+                        <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
 
-                        {events > 0 || tasks > 0 ? (
+                      ) : (
 
-                          date >= dayNow ? (
+                        null
 
-                            <div className="calendarCellEventsAvailable"></div>
+                      )}
+                      
+                      <h1>{index}</h1>
+                    </div>
 
-                          ) : (
+                  ) : (
 
-                            <div className="calendarCellEventsAvailablePast"></div>
-
-                          )
-
-                        ) : (
-
-                          null
-
-                        )}
-
-                        {todayHoliday !== undefined ? (
-
-                          <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
-
-                        ) : (
-
-                          null
-
-                        )}
-                        
-                        <h1>{row*7 + col + 1 - blanks}</h1>
-                      </div>
-
-                    ) : (
-
-                      <div 
-                        key={row + "&" + col} 
-                        className= "calendarCellFiller"
-                      >
-                      </div>
-
-                    )
+                    <div 
+                      key={index} 
+                      className= "calendarCellFiller"
+                    >
+                    </div>
 
                   )
 
-                })
-              ))}
+                )
+
+              })}
 
             </div>
 
@@ -327,6 +329,7 @@ function Homescreen() {
             ["cleared"]: true
 
           }))}> X </button>
+
 
         </div>
 

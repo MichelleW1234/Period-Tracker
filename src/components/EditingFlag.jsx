@@ -22,6 +22,7 @@ function EditingFlag() {
   const monthName = new Date(2000, month).toLocaleString("en-US", {
     month: "long"
   });
+  const blanks = new Date(year, month, 1).getDay();
 
   const newStart = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["start"]).setHours(...CurrentEvent["startTime"].split(":").map(Number)) : -1;
   const newEnd = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["end"]).setHours(...CurrentEvent["endTime"].split(":").map(Number)) : -1;
@@ -154,50 +155,54 @@ function EditingFlag() {
 
                     <div className = "miniCalendar">
 
-                      {Array.from({ length: 6 }, (_, row) => (
-                        Array.from({ length: 7 }, (_, col) => {
+                      {Array.from({ length: blanks }, (_, index) => {
 
-                        const blanks = new Date(year, month, 1).getDay();
-                        const currDate = new Date(year, month, row*7 + col + 1 - blanks).getTime();
+                        return(
+
+                          blanks !== 0 ? (
+
+                            <div
+                              key={index} 
+                              className="miniCalendarBoxNoninteractive">
+                            </div>
+
+                          ) : (
+
+                            null
+
+                          )
+
+                        )
+
+                      })}
+
+                      {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
+
+                        const currDate = new Date(year, month, index).getTime();
 
                         return (
 
-                          row*7 + col + 1 <= blanks ? (
-
-                            blanks !== 0 ? (
-
-                              <div
-                                key={row*7 + col + 1} 
-                                className="miniCalendarBoxNoninteractive">
-                              </div>
-
-                            ) : (
-
-                              null
-
-                            )
-
-                          ) : row*7 + col + 1 <= daysInMonth + blanks ? (
+                          index <= daysInMonth ? (
 
                             currDate >= CurrentEvent["start"] ? (
 
                               <div 
-                                key={row + "&" + col} 
+                                key={index} 
                                 className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
                                   : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
                                   : "miniCalendarBoxInteractiveUnmarked"}
                                 onClick={() => addEventEndDate(currDate)}
                               >
-                                <p>{row*7 + col + 1 - blanks}</p>
+                                <p>{index}</p>
                               </div>
 
                             ) : (
 
                               <div 
-                                key={row + "&" + col} 
+                                key={index} 
                                 className= "miniCalendarBoxNoninteractive"
                               >
-                                <p>{row*7 + col + 1 - blanks}</p>
+                                <p>{index}</p>
                               </div>
 
                             )
@@ -205,15 +210,17 @@ function EditingFlag() {
                           ) : (
 
                             <div 
-                              key={row + "&" + col} 
+                              key={index} 
                               className= "miniCalendarBoxFiller"
                             >
                             </div>
 
                           )
-                        
-                        )})
-                      ))}
+
+                        )
+                      
+                      })}
+
                   </div>
                   
                 </div>

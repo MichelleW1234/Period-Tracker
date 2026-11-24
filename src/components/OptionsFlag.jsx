@@ -210,7 +210,7 @@ function OptionsFlag({holiday, setHoliday}) {
                                             <Link
                                                 className= "deleteButton"
                                                 to = "/event" 
-                                                onClick = {() => setCurrentEvent({"start": CurrentDate, 
+                                                onClick = {() => setCurrentEvent({"start": new Date(new Date(item["startDate"]).getFullYear(), new Date(item["startDate"]).getMonth(), new Date(item["startDate"]).getDate()).getTime(), 
                                                                                     "startTime": new Date(item["startDate"]).toLocaleTimeString("en-US", {
                                                                                         hour: "2-digit",
                                                                                         minute: "2-digit",
