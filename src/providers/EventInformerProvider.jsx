@@ -4,6 +4,8 @@ import { EventInformer_Context } from "./EventInformerContext.jsx";
 
 import { usePeriodData } from "./UsePeriodData.jsx";
 import { useTime } from "./UseTime.jsx";
+import { eventNotificationKey } from "../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 
 
 export function EventInformerProvider ({ children }) {
@@ -38,6 +40,12 @@ export function EventInformerProvider ({ children }) {
                             Math.floor((event["startDate"] - event["remind"]) / 60000) > currentTime - 1
                         )
                         .map(([id]) => id);
+
+        if (newAdditions.length > 0){
+
+            helpers_Player_UIIndicatorSounds(eventNotificationKey);
+
+        }
 
         setPeriodData(prev => {
 

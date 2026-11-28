@@ -7,6 +7,8 @@ import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
 import "./EditingFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
+import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
+import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
 
 function EditingFlag() {
 
@@ -33,6 +35,8 @@ function EditingFlag() {
   
   const addEventEndDate = (currDate) => {
 
+    helpers_Player_UIIndicatorSounds(selectKey);
+
     setCurrentEvent(prev => ({
 
       ...prev,
@@ -43,7 +47,10 @@ function EditingFlag() {
 
   }
 
+
   const confirm = () => {
+
+    helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
     if (CurrentEvent["id"] === -1) {
 
@@ -95,6 +102,8 @@ function EditingFlag() {
 
    const backMonth = () => {
 
+    helpers_Player_UIIndicatorSounds(swipeKey);
+
     if (month === 0) {
 
       setMonth(11);
@@ -109,6 +118,8 @@ function EditingFlag() {
   }
 
   const forwardMonth = () => {
+
+    helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 11) {
 
@@ -241,11 +252,14 @@ function EditingFlag() {
                       type="time"
                       value={CurrentEvent["startTime"] ?? ""}
                       onChange={(e) => {
+
+                        helpers_Player_UIIndicatorSounds(selectKey);
                         setCurrentEvent((prev) => ({
                           ...prev,
                           "startTime": e.target.value,
                           "reminderTriggered": false
                         }));
+
                       }}
                   />
                 </div>
@@ -264,10 +278,13 @@ function EditingFlag() {
                     type="time"
                     value={CurrentEvent["endTime"] ?? ""}
                     onChange={(e) => {
+                      
+                      helpers_Player_UIIndicatorSounds(selectKey);
                       setCurrentEvent((prev) => ({
                         ...prev,
                         "endTime": e.target.value
                       }));
+
                     }}
                   />
                 </div>
@@ -277,15 +294,16 @@ function EditingFlag() {
                   <select 
                     className="input"
                     value = {CurrentEvent["remind"]} 
-                    onChange = {(e) => 
+                    onChange = {(e) => {
                       
+                      helpers_Player_UIIndicatorSounds(selectKey);
                       setCurrentEvent((prev) => ({
                                         ...prev,
                                         "remind": Number(e.target.value),
                                         "reminderTriggered": false
                                       }))
 
-                    }
+                    }}
 
                   >
                     <option value = {-1} disabled = {Time > newStart}> No reminder </option>
@@ -340,7 +358,12 @@ function EditingFlag() {
       </div>
       
       <div className="buttonrow">
-        <Link to = "/home" className="buttonActive" onClick = {() => setCurrentEvent({})}>Cancel</Link>
+        <Link to = "/home" className="buttonActive" onClick = {() => {
+          
+          helpers_Player_UIIndicatorSounds(cancelKey);
+          setCurrentEvent({});
+        
+        }}>Cancel</Link>
         <Link to = "/home" className="buttonActive" onClick = {() => confirm()}>Confirm and Save Event</Link>
       </div>
 

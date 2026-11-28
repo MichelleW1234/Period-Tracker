@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { useTime } from "./UseTime.jsx";
 
 import { TaskInformer_Context } from "./TaskInformerContext.jsx";
+import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
+import { taskNotificationKey } from "../constants.js";
 
 
 export function TaskInformerProvider ({ children }) {
@@ -26,6 +28,14 @@ export function TaskInformerProvider ({ children }) {
         )
         
     }, [TaskInformer, dayNow]);
+
+    useEffect(() => {
+
+        if (currentTaskInformer["cleared"] === false) {
+            helpers_Player_UIIndicatorSounds(taskNotificationKey);
+        }
+
+    }, [currentTaskInformer]);
 
     useEffect(() => {
         localStorage.setItem("TaskInformer", JSON.stringify(currentTaskInformer));

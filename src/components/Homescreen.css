@@ -245,33 +245,32 @@
 
 .eventListCard{
 
-    width: 40rem;
-    position: relative;
+    width: 100%;
     display: flex;
     flex-direction: column;
 
-    padding: 5rem;
+    padding: 4rem;
     border-radius: 25px;
 
     background-color: rgb(241, 203, 255);
 
-    button{
+}
 
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
 
-    }
+
+
+.tasks {
+
+    max-height: 20vh;
+    position: absolute;
+    bottom: 5rem;
+    right: 5rem;
 
 }
 
 .todoListCard{
 
-    max-height: 20vh;
-    width: 50rem;
-    position: absolute;
-    bottom: 5rem;
-    right: 5rem;
+    width: 100%;
     display: flex;
     flex-direction: column;
 
@@ -280,13 +279,6 @@
     border-radius: 25px;
 
     background-color: rgb(241, 203, 255);
-
-    button{
-
-        position: absolute;
-        top: 2rem;
-        right: 2rem;
-    }
 
 }
 
@@ -312,3 +304,21 @@
 
 }
 
+
+
+.outerShell {
+
+    width: 50rem;
+    position: relative;
+
+    padding: 0rem 5rem;
+
+    button{
+
+        position: absolute;
+        top: 0rem;
+        right: 1rem;
+
+    }
+
+}

@@ -10,6 +10,8 @@ import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
+import { buttonClickKey, cancelKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 
 function OptionsFlag({holiday, setHoliday}) {
 
@@ -47,6 +49,8 @@ function OptionsFlag({holiday, setHoliday}) {
 
     const deleteEvent = (id) => {
 
+        helpers_Player_UIIndicatorSounds(deleteEntryKey);
+
         setPeriodData(prev => {
 
             let copy = { ...prev };
@@ -64,6 +68,8 @@ function OptionsFlag({holiday, setHoliday}) {
 
     const deleteTask = (id) => {
 
+        helpers_Player_UIIndicatorSounds(deleteEntryKey);
+
         setTask(prev => {
 
             let copy = { ...prev };
@@ -75,6 +81,8 @@ function OptionsFlag({holiday, setHoliday}) {
     }
 
     const addTask = () => {
+
+        helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
         setTask(prev => ({
             ...prev,
@@ -96,6 +104,8 @@ function OptionsFlag({holiday, setHoliday}) {
 
 
     const handleCheckboxChange = (id) => {
+
+        helpers_Player_UIIndicatorSounds(selectKey);
 
         setTask(prev => {
             let copy = { ...prev };
@@ -235,7 +245,11 @@ function OptionsFlag({holiday, setHoliday}) {
                                             <Link
                                                 className= "deleteButton"
                                                 to = "/event" 
-                                                onClick = {() => setCurrentEvent({"start": new Date(new Date(item["startDate"]).getFullYear(), new Date(item["startDate"]).getMonth(), new Date(item["startDate"]).getDate()).getTime(), 
+                                                onClick = {() => {
+
+                                                    helpers_Player_UIIndicatorSounds(buttonClickKey);
+                                                    
+                                                    setCurrentEvent({"start": new Date(new Date(item["startDate"]).getFullYear(), new Date(item["startDate"]).getMonth(), new Date(item["startDate"]).getDate()).getTime(), 
                                                                                     "startTime": new Date(item["startDate"]).toLocaleTimeString("en-US", {
                                                                                         hour: "2-digit",
                                                                                         minute: "2-digit",
@@ -252,11 +266,19 @@ function OptionsFlag({holiday, setHoliday}) {
                                                                                     "remind": item["remind"],
                                                                                     "reminderTriggered": item["reminderTriggered"],
                                                                                     "details": ""
-                                                                        })}
+                                                                        });
+                                                                    
+                                                }}
                                             >
                                                 &#9776;
                                             </Link>  
-                                            <button className="deleteButton" onClick = {() => deleteEvent(id)}>&times;</button>
+                                            <button className="deleteButton" onClick = {() => {
+
+                                                helpers_Player_UIIndicatorSounds(deleteEntryKey);
+                                                
+                                                deleteEvent(id);
+                                            
+                                            }}>&times;</button>
 
                                         </div>
 
@@ -270,7 +292,14 @@ function OptionsFlag({holiday, setHoliday}) {
 
                     )}
                     
-                    <Link to = "/event" className="longButton" onClick = {() => setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "reminderTriggered": false, "details": ""})}>&#10010;</Link>
+                    <Link to = "/event" className="longButton" onClick = {() => {
+                        
+                        helpers_Player_UIIndicatorSounds(buttonClickKey);
+
+                        setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "reminderTriggered": false, "details": ""})
+                    
+                    
+                    }}>&#10010;</Link>
 
                 </div>
 
@@ -335,6 +364,7 @@ function OptionsFlag({holiday, setHoliday}) {
         <div className="buttonrow">
 
             <button className="buttonActive" onClick = {() => {
+                helpers_Player_UIIndicatorSounds(buttonClickKey);
                 setCurrentDate(-1);
                 setHoliday("");
             }}>Close</button>

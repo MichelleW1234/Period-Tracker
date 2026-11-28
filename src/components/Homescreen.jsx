@@ -10,6 +10,10 @@ import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTask } from "../providers/UseTask.jsx";
 import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
+import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
+import { deleteEntryKey, selectKey, swipeKey } from "../constants.js";
+
+import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 
 
 
@@ -41,8 +45,17 @@ function Homescreen() {
 
   const adoption_TimeoutRef= useRef(null);
 
+  useKeyboardShortcut("v", () => {
+  
+
+  },
+      ".Volume"
+  );
+
   
   const backMonth = () => {
+
+    helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 0) {
 
@@ -58,6 +71,8 @@ function Homescreen() {
   }
 
   const forwardMonth = () => {
+
+    helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 11) {
 
@@ -194,6 +209,7 @@ function Homescreen() {
                                   : "calendarCellOther"
                                 }
                       onClick = {() => {
+                        helpers_Player_UIIndicatorSounds(selectKey);
                         setCurrentDate(date);
                         setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
                       }}
@@ -264,41 +280,47 @@ function Homescreen() {
 
           {EventInformer.map((id, index) => (
 
-            <div key = {index} className="navigationalElement eventListCard">
+            <div key = {index} className="navigationalElement outerShell">
 
-              <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
+              <div className="eventListCard">
+
+                <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
+                  
+                {PeriodData[id]["remind"] === 0 ? (
+                  
+                  <h2> Reminder Scheduled: right now</h2>
+
+                ) : PeriodData[id]["remind"] === 1800000 ? (
+
+                  <h2> Reminder Scheduled: in 30 minutes</h2>
+                  
+                ) : PeriodData[id]["remind"] === 3600000 ? (
+
+                  <h2> Reminder Scheduled: in 1 hour</h2>
+
+                ) : (
+
+                  <h2> Reminder Scheduled: in 1 day</h2>
+
+                )}
                 
-              {PeriodData[id]["remind"] === 0 ? (
+                <h2> 
+                  Starts: {new Date(PeriodData[id]["startDate"]).toLocaleString("en-US", {
+                                              month: "long",
+                                              day: "numeric",
+                                              year: "numeric",
+                                              hour: "numeric",
+                                              minute: "2-digit"
+                                          })}
+                </h2>
                 
-                <h2> Reminder Scheduled: right now</h2>
+                <h2> Details: {PeriodData[id]["details"]} </h2>
 
-              ) : PeriodData[id]["remind"] === 1800000 ? (
-
-                <h2> Reminder Scheduled: in 30 minutes</h2>
-                
-              ) : PeriodData[id]["remind"] === 3600000 ? (
-
-                <h2> Reminder Scheduled: in 1 hour</h2>
-
-              ) : (
-
-                <h2> Reminder Scheduled: in 1 day</h2>
-
-              )}
-              
-              <h2> 
-                Starts: {new Date(PeriodData[id]["startDate"]).toLocaleString("en-US", {
-                                            month: "long",
-                                            day: "numeric",
-                                            year: "numeric",
-                                            hour: "numeric",
-                                            minute: "2-digit"
-                                        })}
-              </h2>
-              
-              <h2> Details: {PeriodData[id]["details"]} </h2>
+              </div>
 
               <button className="deleteButton" onClick={() => {
+
+                helpers_Player_UIIndicatorSounds(deleteEntryKey);
 
                 setEventInformer(prev => {
                     let copy = [...prev];
@@ -307,10 +329,11 @@ function Homescreen() {
                 });
                 
               }}> X </button>
+                
             </div>
 
           ))}
-            
+
         </div>
 
       ) : (
@@ -322,41 +345,54 @@ function Homescreen() {
 
       {TaskInformer["cleared"] === false ? (
 
-        <div className="todoListCard">
+        <div className="tasks">
 
-          {tasksToday.length === 0 ? (
+          <div className="outerShell">
 
-            <h1 key = {tasksToday} className="navigationalElement"> You have no pending tasks. </h1>
-          
-          ) : (
+            <div className="todoListCard">
 
-            <>
-              <h1> You have: </h1>
+              {tasksToday.length === 0 ? (
 
-              <div className="todoTaskList">
-                {tasksToday.map((item, index) => (
-                  <h2 key={index} className="navigationalElement">
-                    &bull; {item["length"]} pending task(s) for {new Date(item["date"]).toLocaleDateString("en-US", {
-                                                                      month: "long",
-                                                                      day: "numeric",
-                                                                      year: "numeric"
-                                                                  })}.
-                  </h2>
-                ))}
-              </div>
+                <h1 key = {tasksToday} className="navigationalElement"> You have no pending tasks. </h1>
               
-            </>
+              ) : (
+                  
+                  <>
+
+                    <h1> You have: </h1>
+
+                    <div className="todoTaskList">
+                      {tasksToday.map((item, index) => (
+                        <h2 key={index} className="navigationalElement">
+                          &bull; {item["length"]} pending task(s) for {new Date(item["date"]).toLocaleDateString("en-US", {
+                                                                            month: "long",
+                                                                            day: "numeric",
+                                                                            year: "numeric"
+                                                                        })}.
+                        </h2>
+                      ))}
+                    </div>
+                  
+                </>
+            
+              )}
+
+            </div>
+
+            <button className="deleteButton" onClick = {() => {
         
-          )}
-         
+              helpers_Player_UIIndicatorSounds(deleteEntryKey);
+            
+              setTaskInformer(prev => ({
 
-          <button className="deleteButton" onClick = {() => setTaskInformer(prev => ({
+                ...prev,
+                ["cleared"]: true
 
-            ...prev,
-            ["cleared"]: true
+              }));
+            
+            }}> X </button>
 
-          }))}> X </button>
-
+          </div>
 
         </div>
 
