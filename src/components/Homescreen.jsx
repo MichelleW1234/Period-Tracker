@@ -15,7 +15,7 @@ import { useTime } from "../providers/UseTime.jsx";
 
 function Homescreen() {
 
-  const {PeriodData, setPeriodData} = usePeriodData();
+  const {PeriodData} = usePeriodData();
   const {CurrentDate, setCurrentDate} = useCurrentDate();
   const {EventInformer, setEventInformer} = useEventInformer();
   const {Task} = useTask();
@@ -33,8 +33,11 @@ function Homescreen() {
     month: "long"
   });
   const blanks = new Date(year, month, 1).getDay();
-
-  const tasksToday = Object.entries(Task).filter(([, task]) => task["date"] === dayNow).length;
+  const tasksToday = [...new Set(Object.values(Task).filter(task => task["date"] <= dayNow && task["status"] === false).map(task => task["date"]))]
+                        .map(date => ({
+                          date: date,
+                          length: Object.values(Task).filter(task => task["date"] === date && task["status"] === false).length
+                        }));
 
   const adoption_TimeoutRef= useRef(null);
 
@@ -131,7 +134,7 @@ function Homescreen() {
 
         <div className="calendarRow">
 
-          <button className="longCalendarButton" onClick = {() => backMonth()}>&#11013;</button>
+          <button className="buttonActive" onClick = {() => backMonth()}>&#11013;</button>
           
           <div key={month + "-" + year} className="navigationalElement calendarOuter">
 
@@ -177,7 +180,7 @@ function Homescreen() {
                                   date <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
                                     date >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
                                 ).length;
-                const tasks = Object.entries(Task).filter(([, task]) => date === task["date"]).length;
+                const tasks = Object.entries(Task).filter(([, task]) => date === task["date"] && task["status"] === false).length;
                 const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
                 return(
@@ -245,7 +248,7 @@ function Homescreen() {
 
           </div>
 
-          <button className="longCalendarButton" onClick = {() => forwardMonth()}>&#11157;</button>
+          <button className="buttonActive" onClick = {() => forwardMonth()}>&#11157;</button>
         
         </div>
 
@@ -319,9 +322,33 @@ function Homescreen() {
 
       {TaskInformer["cleared"] === false ? (
 
-        <div className="navigationalElement todoListCard">
+        <div className="todoListCard">
+
+          {tasksToday.length === 0 ? (
+
+            <h1 key = {tasksToday} className="navigationalElement"> You have no pending tasks. </h1>
+          
+          ) : (
+
+            <>
+              <h1> You have: </h1>
+
+              <div className="todoTaskList">
+                {tasksToday.map((item, index) => (
+                  <h2 key={index} className="navigationalElement">
+                    &bull; {item["length"]} pending task(s) for {new Date(item["date"]).toLocaleDateString("en-US", {
+                                                                      month: "long",
+                                                                      day: "numeric",
+                                                                      year: "numeric"
+                                                                  })}.
+                  </h2>
+                ))}
+              </div>
+              
+            </>
         
-          <h1> You have {tasksToday} tasks for today. </h1>
+          )}
+         
 
           <button className="deleteButton" onClick = {() => setTaskInformer(prev => ({
 

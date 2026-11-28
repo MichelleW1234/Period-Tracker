@@ -135,99 +135,95 @@ function EditingFlag() {
 
             <div className="eventCheckList">
 
-              <div className="eventCalendar">
+              <div className="miniCalendarRow">
 
-                <div className="miniCalendarRow">
+                <button className="longCalendarButton" onClick = {() => backMonth()}>&#11013;</button>
+                <div className="miniCalendarOuter">
+                  <h1>{monthName} {year}</h1>
 
-                  <button className="longCalendarButton" onClick = {() => backMonth()}>&#11013;</button>
-                  <div className="calendarOuter">
-                    <h1>{monthName} {year}</h1>
+                  <div className="miniCalendarDates">
+                    <h2 className="calendarDate">Su</h2>
+                    <h2 className="calendarDate">Mo</h2>
+                    <h2 className="calendarDate">Tu</h2>
+                    <h2 className="calendarDate">We</h2>
+                    <h2 className="calendarDate">Th</h2>
+                    <h2 className="calendarDate">Fr</h2>
+                    <h2 className="calendarDate">Sat</h2>
+                  </div>
 
-                    <div className="miniCalendarDates">
-                      <h2 className="calendarDate">Su</h2>
-                      <h2 className="calendarDate">Mo</h2>
-                      <h2 className="calendarDate">Tu</h2>
-                      <h2 className="calendarDate">We</h2>
-                      <h2 className="calendarDate">Th</h2>
-                      <h2 className="calendarDate">Fr</h2>
-                      <h2 className="calendarDate">Sat</h2>
-                    </div>
+                  <div className = "miniCalendar">
 
-                    <div className = "miniCalendar">
+                    {Array.from({ length: blanks }, (_, index) => {
 
-                      {Array.from({ length: blanks }, (_, index) => {
+                      return(
 
-                        return(
+                        blanks !== 0 ? (
 
-                          blanks !== 0 ? (
+                          <div
+                            key={index} 
+                            className="miniCalendarBoxFiller">
+                          </div>
 
-                            <div
-                              key={index} 
-                              className="miniCalendarBoxNoninteractive">
-                            </div>
+                        ) : (
 
-                          ) : (
-
-                            null
-
-                          )
+                          null
 
                         )
 
-                      })}
+                      )
 
-                      {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
+                    })}
 
-                        const currDate = new Date(year, month, index).getTime();
+                    {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
 
-                        return (
+                      const currDate = new Date(year, month, index).getTime();
 
-                          index <= daysInMonth ? (
+                      return (
 
-                            currDate >= CurrentEvent["start"] ? (
+                        index <= daysInMonth ? (
 
-                              <div 
-                                key={index} 
-                                className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
-                                  : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
-                                  : "miniCalendarBoxInteractiveUnmarked"}
-                                onClick={() => addEventEndDate(currDate)}
-                              >
-                                <p>{index}</p>
-                              </div>
+                          currDate >= CurrentEvent["start"] ? (
 
-                            ) : (
-
-                              <div 
-                                key={index} 
-                                className= "miniCalendarBoxNoninteractive"
-                              >
-                                <p>{index}</p>
-                              </div>
-
-                            )
+                            <div 
+                              key={index} 
+                              className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
+                                : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
+                                : "miniCalendarBoxInteractiveUnmarked"}
+                              onClick={() => addEventEndDate(currDate)}
+                            >
+                              <p>{index}</p>
+                            </div>
 
                           ) : (
 
                             <div 
                               key={index} 
-                              className= "miniCalendarBoxFiller"
+                              className= "miniCalendarBoxNoninteractive"
                             >
+                              <p>{index}</p>
                             </div>
 
                           )
 
+                        ) : (
+
+                          <div 
+                            key={index} 
+                            className= "miniCalendarBoxFiller"
+                          >
+                          </div>
+
                         )
-                      
-                      })}
+
+                      )
+                    
+                    })}
 
                   </div>
                   
                 </div>
 
-                  <button className="longCalendarButton" onClick = {() => forwardMonth()}>&#11157;</button>
-                </div>
-
+                <button className="longCalendarButton" onClick = {() => forwardMonth()}>&#11157;</button>
               </div>
 
               <div className="eventCalendar">

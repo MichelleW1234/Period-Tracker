@@ -9,6 +9,7 @@ import {useTask} from "../providers/UseTask.jsx";
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
+import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
 
 function OptionsFlag({holiday, setHoliday}) {
 
@@ -17,6 +18,7 @@ function OptionsFlag({holiday, setHoliday}) {
     const {CurrentDate, setCurrentDate} = useCurrentDate();
     const {setEventInformer} = useEventInformer();
     const {Task, setTask} = useTask();
+    const {setTaskInformer} = useTaskInformer();
     const {Time} = useTime();
 
     const [newTask, setNewTask] = useState("");
@@ -78,13 +80,36 @@ function OptionsFlag({holiday, setHoliday}) {
             ...prev,
             [crypto.randomUUID()]: {
                 "date": CurrentDate,
-                "title": newTask
+                "title": newTask,
+                "status": false
             }
+        }));
+
+        setTaskInformer(prev => ({
+            ...prev,
+            ["cleared"]: false
         }));
 
         setNewTask("");
 
     }
+
+
+    const handleCheckboxChange = (id) => {
+
+        setTask(prev => {
+            let copy = { ...prev };
+
+            copy[id] = {
+                ...prev[id],
+                status: !prev[id].status
+            };
+
+            return copy;
+        });
+
+    };
+
 
   return (
 
@@ -104,7 +129,7 @@ function OptionsFlag({holiday, setHoliday}) {
                         
                         <div className="blankbox">
                             <h2>
-                                Your events will appear here.
+                                Your events appear here.
                             </h2>
                         </div>
                     
@@ -255,7 +280,7 @@ function OptionsFlag({holiday, setHoliday}) {
                         
                         <div className="blankbox">
                             <h2>
-                                Your tasks will appear here.
+                                Your tasks appear here.
                             </h2>
                         </div>
                     
@@ -270,7 +295,7 @@ function OptionsFlag({holiday, setHoliday}) {
                                     <div key = {index} className="navigationalElement taskRow">
 
                                         <label className="task">
-                                            <input type="checkbox" />
+                                            <input type="checkbox" checked = {item["status"]} onChange={() => handleCheckboxChange(id)} />
                                             {item["title"]}
                                         </label>
 

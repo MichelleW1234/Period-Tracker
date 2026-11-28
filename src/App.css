@@ -11,7 +11,7 @@ body{
   user-select: none;
 
   /*For fallback:*/
-  background-color: rgb(255, 134, 251);
+  background-color: rgb(255, 192, 253);
   
 }
 
@@ -46,6 +46,7 @@ h2 {
 }
 
 
+h3,
 a,
 button,
 input,
