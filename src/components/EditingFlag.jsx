@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Link } from "react-router-dom";
+import {useNavigate, Link } from "react-router-dom";
 
 import { usePeriodData } from "../providers/UsePeriodData.jsx";
 import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
@@ -8,7 +8,9 @@ import "./EditingFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
+import { cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
+
+import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 
 function EditingFlag() {
 
@@ -29,8 +31,47 @@ function EditingFlag() {
   const newStart = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["start"]).setHours(...CurrentEvent["startTime"].split(":").map(Number)) : -1;
   const newEnd = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["end"]).setHours(...CurrentEvent["endTime"].split(":").map(Number)) : -1;
 
+  const navigate = useNavigate();
 
 
+
+  useKeyboardShortcut("ArrowLeft", () => {
+  
+    backMonth();
+
+  },
+      ".backward"
+  );
+
+  useKeyboardShortcut("ArrowRight", () => {
+  
+    forwardMonth();
+
+  },
+      ".forward"
+  );
+  
+  useKeyboardShortcut("Escape", () => {
+  
+    helpers_Player_UIIndicatorSounds(cancelKey);
+    setCurrentEvent({});
+    navigate("/home");
+        
+  },
+      ".cancel"
+  );
+
+
+  useKeyboardShortcut("Enter", () => {
+  
+    confirm();
+    navigate("/home");
+        
+  },
+    ".ConfirmAndSaveEvent"
+  );
+  
+  
 
   
   const addEventEndDate = (currDate) => {
@@ -100,7 +141,7 @@ function EditingFlag() {
 
   }
 
-   const backMonth = () => {
+  const backMonth = () => {
 
     helpers_Player_UIIndicatorSounds(swipeKey);
 
@@ -148,7 +189,7 @@ function EditingFlag() {
 
               <div className="miniCalendarRow">
 
-                <button className="longCalendarButton" onClick = {() => backMonth()}>&#11013;</button>
+                <button className="longCalendarButton backward" onClick = {() => backMonth()}>&#11013;</button>
                 <div className="miniCalendarOuter">
                   <h1>{monthName} {year}</h1>
 
@@ -162,7 +203,7 @@ function EditingFlag() {
                     <h2 className="calendarDate">Sat</h2>
                   </div>
 
-                  <div className = "miniCalendar">
+                  <div key={month + "-" + year} className = "navigationalElement miniCalendar">
 
                     {Array.from({ length: blanks }, (_, index) => {
 
@@ -234,7 +275,7 @@ function EditingFlag() {
                   
                 </div>
 
-                <button className="longCalendarButton" onClick = {() => forwardMonth()}>&#11157;</button>
+                <button className="longCalendarButton forward" onClick = {() => forwardMonth()}>&#11157;</button>
               </div>
 
               <div className="eventCalendar">
@@ -358,13 +399,13 @@ function EditingFlag() {
       </div>
       
       <div className="buttonrow">
-        <Link to = "/home" className="buttonActive" onClick = {() => {
+        <Link to = "/home" className="buttonActive cancel" onClick = {() => {
           
           helpers_Player_UIIndicatorSounds(cancelKey);
           setCurrentEvent({});
         
         }}>Cancel</Link>
-        <Link to = "/home" className="buttonActive" onClick = {() => confirm()}>Confirm and Save Event</Link>
+        <Link to = "/home" className="buttonActive ConfirmAndSaveEvent" onClick = {() => confirm()}>Confirm and Save Event</Link>
       </div>
 
     </div>

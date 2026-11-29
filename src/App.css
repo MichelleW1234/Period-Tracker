@@ -90,10 +90,10 @@ a:active {
   padding: 2rem 4rem;
 
   border-radius: 10px;
-  border-top: 2px solid black;
-  border-right: 2px solid black;
-  border-left: 4px solid black;
-  border-bottom: 4px solid black;
+  border-top: 0px solid black;
+  border-right: 0px solid black;
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
   background-color: rgb(220, 194, 255);
 
   color: black;
@@ -112,12 +112,12 @@ a:active {
 .buttonInactive{
 
   padding: 2rem 4rem;
-
   border-radius: 10px;
-  border-top: 2px solid black;
-  border-right: 2px solid black;
-  border-left: 4px solid black;
-  border-bottom: 4px solid black;
+  
+  border-top: 0px solid black;
+  border-right: 0px solid black;
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
 
   color: white;
   background-color: rgb(123, 108, 142);
@@ -131,10 +131,10 @@ a:active {
   padding: 1rem;
 
   border-radius: 5px;
-  border-top: 2px solid black;
-  border-right: 2px solid black;
-  border-left: 4px solid black;
-  border-bottom: 4px solid black;
+  border-top: 0px solid black;
+  border-right: 0px solid black;
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
   background-color: rgb(220, 194, 255);
 
   color: black;
@@ -229,7 +229,9 @@ a:active {
  
 ::-webkit-scrollbar-track {
 
-  background: rgb(255, 255, 255, 0.25);  
+  background: rgb(255, 255, 255, 0.25); 
+  border-left: 0.1rem solid black;
+  border-bottom: 0.1rem solid black; 
 
 }
 
@@ -238,6 +240,8 @@ a:active {
   border-radius: 10000px;
 
   background-color: rgb(255, 255, 255, 0.75);
+  border-left: 0.25rem solid black;
+  border-bottom: 0.25rem solid black;
 
 }
 

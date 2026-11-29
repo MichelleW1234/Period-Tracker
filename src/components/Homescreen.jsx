@@ -45,11 +45,28 @@ function Homescreen() {
 
   const adoption_TimeoutRef= useRef(null);
 
-  useKeyboardShortcut("v", () => {
+  useKeyboardShortcut("ArrowLeft", () => {
   
+    if(CurrentDate === -1) {
+
+      backMonth();
+      
+    }
 
   },
-      ".Volume"
+      ".backward"
+  );
+
+  useKeyboardShortcut("ArrowRight", () => {
+  
+    if(CurrentDate === -1) {
+
+      forwardMonth();
+
+    }
+
+  },
+      ".forward"
   );
 
   
@@ -147,126 +164,126 @@ function Homescreen() {
 
         <div className="content">
 
-        <div className="calendarRow">
+          <div className="calendarRow">
 
-          <button className="buttonActive" onClick = {() => backMonth()}>&#11013;</button>
-          
-          <div key={month + "-" + year} className="navigationalElement calendarOuter">
+            <button className="buttonActive backward" onClick = {() => backMonth()}>&#11013;</button>
+            
+            <div key={month + "-" + year} className="navigationalElement calendarOuter">
 
-            <h1>{monthName} {year}</h1>
+              <h1>{monthName} {year}</h1>
 
-            <div className="calendarDates">
-              <h2 className="calendarDate">Sunday</h2>
-              <h2 className="calendarDate">Monday</h2>
-              <h2 className="calendarDate">Tuesday</h2>
-              <h2 className="calendarDate">Wednesday</h2>
-              <h2 className="calendarDate">Thursday</h2>
-              <h2 className="calendarDate">Friday</h2>
-              <h2 className="calendarDate">Saturday</h2>
-            </div>
+              <div className="calendarDates">
+                <h2 className="calendarDate">Sunday</h2>
+                <h2 className="calendarDate">Monday</h2>
+                <h2 className="calendarDate">Tuesday</h2>
+                <h2 className="calendarDate">Wednesday</h2>
+                <h2 className="calendarDate">Thursday</h2>
+                <h2 className="calendarDate">Friday</h2>
+                <h2 className="calendarDate">Saturday</h2>
+              </div>
 
-            <div className = "calendar">
+              <div className = "calendar">
 
-              {Array.from({ length: blanks }, (_, index) => {
+                {Array.from({ length: blanks }, (_, index) => {
 
-                return(
+                  return(
 
-                  blanks !== 0 ? (
+                    blanks !== 0 ? (
 
-                    <div
-                      key={index} 
-                      className="calendarCellBlank">
-                    </div>
+                      <div
+                        key={index} 
+                        className="calendarCellBlank">
+                      </div>
 
-                  ) : (
+                    ) : (
 
-                    null
+                      null
+
+                    )
 
                   )
 
-                )
+                })}
 
-              })}
+                {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
 
-              {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
+                  const date = new Date(year, month, index).getTime();
+                  const events =  Object.entries(PeriodData).filter(([, event]) => 
+                                    date <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
+                                      date >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
+                                  ).length;
+                  const tasks = Object.entries(Task).filter(([, task]) => date === task["date"] && task["status"] === false).length;
+                  const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
 
-                const date = new Date(year, month, index).getTime();
-                const events =  Object.entries(PeriodData).filter(([, event]) => 
-                                  date <= new Date(new Date(event["endDate"]).getFullYear(), new Date(event["endDate"]).getMonth(), new Date(event["endDate"]).getDate()).getTime() &&
-                                    date >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
-                                ).length;
-                const tasks = Object.entries(Task).filter(([, task]) => date === task["date"] && task["status"] === false).length;
-                const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
+                  return(
 
-                return(
+                    index <= daysInMonth ? (
 
-                  index <= daysInMonth ? (
+                      <div 
+                        key={index} 
+                        className={date === dayNow ? 
+                                    "calendarCellCurrent"
+                                    : "calendarCellOther"
+                                  }
+                        onClick = {() => {
+                          helpers_Player_UIIndicatorSounds(selectKey);
+                          setCurrentDate(date);
+                          setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
+                        }}
+                      >
 
-                    <div 
-                      key={index} 
-                      className={date === dayNow ? 
-                                  "calendarCellCurrent"
-                                  : "calendarCellOther"
-                                }
-                      onClick = {() => {
-                        helpers_Player_UIIndicatorSounds(selectKey);
-                        setCurrentDate(date);
-                        setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
-                      }}
-                    >
+                        {events > 0 || tasks > 0 ? (
 
-                      {events > 0 || tasks > 0 ? (
+                          date >= dayNow ? (
 
-                        date >= dayNow ? (
+                            <div className="calendarCellEventsAvailable"></div>
 
-                          <div className="calendarCellEventsAvailable"></div>
+                          ) : (
+
+                            <div className="calendarCellEventsAvailablePast"></div>
+
+                          )
 
                         ) : (
 
-                          <div className="calendarCellEventsAvailablePast"></div>
+                          null
 
-                        )
+                        )}
 
-                      ) : (
+                        {todayHoliday !== undefined ? (
 
-                        null
+                          <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
 
-                      )}
+                        ) : (
 
-                      {todayHoliday !== undefined ? (
+                          null
 
-                        <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
+                        )}
+                        
+                        <h1>{index}</h1>
+                      </div>
 
-                      ) : (
+                    ) : (
 
-                        null
+                      <div 
+                        key={index} 
+                        className= "calendarCellFiller"
+                      >
+                      </div>
 
-                      )}
-                      
-                      <h1>{index}</h1>
-                    </div>
-
-                  ) : (
-
-                    <div 
-                      key={index} 
-                      className= "calendarCellFiller"
-                    >
-                    </div>
+                    )
 
                   )
 
-                )
+                })}
 
-              })}
+              </div>
 
             </div>
 
+            <button className="buttonActive forward" onClick = {() => forwardMonth()}>&#11157;</button>
+          
           </div>
-
-          <button className="buttonActive" onClick = {() => forwardMonth()}>&#11157;</button>
-        
-        </div>
 
         </div>
       

@@ -10,6 +10,8 @@
     border-radius: 50px;
 
     background-color: rgb(220, 221, 255);
+    border-left: 1rem solid rgb(124, 0, 126);
+    border-bottom: 1rem solid rgb(124, 0, 126);
 
 }
 
@@ -113,9 +115,7 @@
     gap: 1rem;
     border-radius: 10px;
 
-    background-color: rgb(220, 194, 255);
-    border-top: 0.25rem solid rgb(124, 0, 126);
-    border-right: 0.25rem solid rgb(124, 0, 126);
+    background-color: rgb(241, 203, 255);
     border-left: 0.5rem solid rgb(124, 0, 126);
     border-bottom: 0.5rem solid rgb(124, 0, 126);
 
@@ -144,12 +144,10 @@
     padding: 1rem;
     gap: 1rem;
     border-radius: 10px;
-
-    border-top: 0.25rem solid rgb(255, 0, 0);
-    border-right: 0.25rem solid rgb(255, 0, 0);
+    
     border-bottom: 0.5rem solid rgb(255, 0, 0);
     border-left: 0.5rem solid rgb(255, 0, 0);
-    background-color: rgb(220, 194, 255);
+    background-color: rgb(241, 203, 255);
 
     transition: transform 0.3s ease;
 
@@ -239,7 +237,13 @@
     flex-direction: column;
     overflow-y: auto;
 
-    gap: 1rem;
+    gap: 2rem;
+    padding: 3rem;
+    border-radius: 25px;
+
+    background-color: rgb(204, 203, 255);
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
 
 }
 
@@ -253,6 +257,8 @@
     border-radius: 25px;
 
     background-color: rgb(241, 203, 255);
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
 
 }
 
@@ -275,10 +281,12 @@
     flex-direction: column;
 
     gap: 2rem;
-    padding: 3rem 3rem;
+    padding: 3rem;
     border-radius: 25px;
 
-    background-color: rgb(241, 203, 255);
+    background-color: rgb(203, 203, 255);
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
 
 }
 

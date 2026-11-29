@@ -13,6 +13,9 @@ import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
 import { buttonClickKey, cancelKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../constants.js";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 
+import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
+
+
 function OptionsFlag({holiday, setHoliday}) {
 
     const {PeriodData, setPeriodData} = usePeriodData();
@@ -45,6 +48,17 @@ function OptionsFlag({holiday, setHoliday}) {
         year: "numeric"
     });
 
+
+
+    useKeyboardShortcut("Enter", () => {
+    
+        helpers_Player_UIIndicatorSounds(buttonClickKey);
+        setCurrentDate(-1);
+        setHoliday("");
+
+    },
+        ".close"
+    );
 
 
     const deleteEvent = (id) => {
@@ -363,7 +377,7 @@ function OptionsFlag({holiday, setHoliday}) {
 
         <div className="buttonrow">
 
-            <button className="buttonActive" onClick = {() => {
+            <button className="buttonActive close" onClick = {() => {
                 helpers_Player_UIIndicatorSounds(buttonClickKey);
                 setCurrentDate(-1);
                 setHoliday("");
