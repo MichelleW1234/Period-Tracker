@@ -185,6 +185,8 @@ function EditingFlag() {
 
         <div className="eventTimingStuff">
 
+          <h1>Creating a new Event:</h1>
+
             <div className="eventCheckList">
 
               <div className="miniCalendarRow">

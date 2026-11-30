@@ -1,5 +1,4 @@
 import {useState, useEffect, useRef} from "react";
-
 import { usePeriodData } from "../providers/UsePeriodData.jsx";
 import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
 
@@ -14,6 +13,7 @@ import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { deleteEntryKey, selectKey, swipeKey } from "../constants.js";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
+import HomescreenNavbar from "./HomescreenNavbar.jsx";
 
 
 
@@ -43,7 +43,7 @@ function Homescreen() {
                           length: Object.values(Task).filter(task => task["date"] === date && task["status"] === false).length
                         }));
 
-  const adoption_TimeoutRef= useRef(null);
+  const timeoutRef= useRef(null);
 
   useKeyboardShortcut("ArrowLeft", () => {
   
@@ -108,13 +108,13 @@ function Homescreen() {
   
     setError("ERROR: Failed to retrieve holidays.");
 
-    if (adoption_TimeoutRef.current) {
-        clearTimeout(adoption_TimeoutRef.current);
+    if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
     }
 
-    adoption_TimeoutRef.current = setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
         setError("");
-        adoption_TimeoutRef.current = null;
+        timeoutRef.current = null;
     }, 5000); 
     
   }
@@ -161,6 +161,8 @@ function Homescreen() {
       }
 
       <div className="navigationalElement screen">
+
+        <HomescreenNavbar/>
 
         <div className="content">
 
@@ -371,7 +373,7 @@ function Homescreen() {
               {tasksToday.length === 0 ? (
 
                 <h1 key = {tasksToday} className="navigationalElement"> You have no pending tasks. </h1>
-              
+
               ) : (
                   
                   <>

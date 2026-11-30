@@ -12,7 +12,8 @@
     background-color: rgb(220, 221, 255);
     border-left: 1rem solid rgb(124, 0, 126);
     border-bottom: 1rem solid rgb(124, 0, 126);
-
+    box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
+    
 }
 
 .calendarOuter{
@@ -118,6 +119,7 @@
     background-color: rgb(241, 203, 255);
     border-left: 0.5rem solid rgb(124, 0, 126);
     border-bottom: 0.5rem solid rgb(124, 0, 126);
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
     transition: transform 0.3s ease;
 
@@ -148,6 +150,7 @@
     border-bottom: 0.5rem solid rgb(255, 0, 0);
     border-left: 0.5rem solid rgb(255, 0, 0);
     background-color: rgb(241, 203, 255);
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
     transition: transform 0.3s ease;
 
@@ -244,6 +247,7 @@
     background-color: rgb(204, 203, 255);
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
+    box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -259,6 +263,7 @@
     background-color: rgb(241, 203, 255);
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -287,6 +292,7 @@
     background-color: rgb(203, 203, 255);
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -316,7 +322,7 @@
 
 .outerShell {
 
-    width: 50rem;
+    width: 60rem;
     position: relative;
 
     padding: 0rem 5rem;

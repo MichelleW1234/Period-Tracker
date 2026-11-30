@@ -53,7 +53,7 @@ function createWindow () {
   win.webContents.on('did-finish-load', () => {
     const display = screen.getPrimaryDisplay();
     const scaleFactor = display.scaleFactor;
-    const baseZoom = 1.15;
+    const baseZoom = 1;
     const normalizedZoom = baseZoom / scaleFactor;
     win.webContents.setZoomFactor(normalizedZoom);
   });
@@ -61,7 +61,7 @@ function createWindow () {
   win.on('focus', () => {
     const display = screen.getPrimaryDisplay();
     const scaleFactor = display.scaleFactor;
-    const baseZoom = 1.15;
+    const baseZoom = 1;
     const normalizedZoom = baseZoom / scaleFactor;
     win.webContents.setZoomFactor(normalizedZoom);
   });

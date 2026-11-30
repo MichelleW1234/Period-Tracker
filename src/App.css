@@ -1,3 +1,25 @@
+:root{
+
+  /*colors:*/
+
+
+
+
+  /*border widths:*/
+
+
+
+
+  /*border radii:*/
+
+
+
+
+  /*box shadows:*/
+  box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
+
+}
+
 
 html {
 
@@ -95,7 +117,7 @@ a:active {
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
   background-color: rgb(220, 194, 255);
-
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: black;
 
   transition: transform 0.3s ease;
@@ -118,7 +140,7 @@ a:active {
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: white;
   background-color: rgb(123, 108, 142);
 
@@ -136,7 +158,7 @@ a:active {
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
   background-color: rgb(220, 194, 255);
-
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: black;
 
   transition: transform 0.3s ease;
@@ -170,7 +192,6 @@ a:active {
   flex-direction: column;
   overflow-y: auto;
   align-items: center;
-  justify-content: center;
 
   padding: 5rem;
   gap: 3rem;
@@ -232,6 +253,7 @@ a:active {
   background: rgb(255, 255, 255, 0.25); 
   border-left: 0.1rem solid black;
   border-bottom: 0.1rem solid black; 
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -242,6 +264,7 @@ a:active {
   background-color: rgb(255, 255, 255, 0.75);
   border-left: 0.25rem solid black;
   border-bottom: 0.25rem solid black;
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 

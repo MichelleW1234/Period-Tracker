@@ -1,0 +1,21 @@
+.TrashEmptyMessage{
+
+    font-size: 1.5rem;
+
+}
+
+.TrashOptionsContainer{
+
+    width: 80vw;
+    height: 40vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow-y: auto;
+
+    gap: 8rem;
+    padding: 3rem;
+
+}

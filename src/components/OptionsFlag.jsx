@@ -5,12 +5,13 @@ import { usePeriodData } from "../providers/UsePeriodData.jsx";
 import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
 import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
 import {useTask} from "../providers/UseTask.jsx";
+import { useTrash } from "../providers/UseTrash.jsx";
 
 import "./OptionsFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
-import { buttonClickKey, cancelKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../constants.js";
+import { buttonClickKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../constants.js";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
@@ -25,8 +26,9 @@ function OptionsFlag({holiday, setHoliday}) {
     const {Task, setTask} = useTask();
     const {setTaskInformer} = useTaskInformer();
     const {Time} = useTime();
+    const {setTrash} = useTrash();
 
-    const [newTask, setNewTask] = useState("");
+    const [newTask, setNewTask] = useState("Untitled");
 
 
     const thisDateEvents = Object.fromEntries(
@@ -64,6 +66,13 @@ function OptionsFlag({holiday, setHoliday}) {
     const deleteEvent = (id) => {
 
         helpers_Player_UIIndicatorSounds(deleteEntryKey);
+
+        setTrash(prev => ({
+
+           ...prev,
+           [id]: PeriodData[id]
+            
+        }));
 
         setPeriodData(prev => {
 
@@ -112,7 +121,7 @@ function OptionsFlag({holiday, setHoliday}) {
             ["cleared"]: false
         }));
 
-        setNewTask("");
+        setNewTask("Untitled");
 
     }
 
@@ -312,7 +321,6 @@ function OptionsFlag({holiday, setHoliday}) {
 
                         setCurrentEvent({"start": CurrentDate, "startTime": "00:00", "end": CurrentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "reminderTriggered": false, "details": ""})
                     
-                    
                     }}>&#10010;</Link>
 
                 </div>
@@ -361,10 +369,11 @@ function OptionsFlag({holiday, setHoliday}) {
                             type="text"
                             value={newTask}
                             onChange={(e) => {setNewTask(e.target.value)}}
-                            placeholder="..."
+                            placeholder="Untitled"
                         />
 
                         <button className="longButton" onClick = {() => addTask()}>&#10010;</button>
+                       
                     </div>
 
                 </div>
