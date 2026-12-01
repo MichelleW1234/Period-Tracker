@@ -4,6 +4,7 @@ import {useEffect} from "react";
 import Homescreen from "./components/Homescreen.jsx";
 import EditingFlag from "./components/EditingFlag.jsx";
 import Trashscreen from "./components/Trashscreen.jsx";
+import Timerscreen from "./components/Timerscreen.jsx"
 
 import ScrollToTop from "./ScrollToTop.jsx";
 
@@ -44,6 +45,7 @@ function App() {
           <Route path="/home" element={<Homescreen />}/>
           <Route path="/event" element={<EditingFlag/>}/>
           <Route path="/trash" element={<Trashscreen/>}/>
+          <Route path="/timer" element={<Timerscreen/>}/>
         </Routes>
       </HashRouter>
     </>

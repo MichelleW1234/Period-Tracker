@@ -15,7 +15,6 @@ import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey, selectKey, swipeKey } from "../constants.js";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
-import TaskSearch from "./TaskSearch.jsx";
 import EventSearch from "./EventSearch.jsx";
 
 
@@ -35,7 +34,6 @@ function Homescreen() {
   const [holiday, setHoliday] = useState("");
   const [error, setError] = useState("");
   const [eventSearchActive, setEventSearchActive] = useState(false);
-  const [taskSearchActive, setTaskSearchActive] = useState(false);
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -162,15 +160,6 @@ function Homescreen() {
     setEventSearchActive(true);
 
   }
-
-
-  const openTaskSearchBar = () => {
-  
-    helpers_Player_UIIndicatorSounds(buttonClickKey);
-    setTaskSearchActive(true);
-
-  }
-
   
 
   
@@ -192,17 +181,12 @@ function Homescreen() {
         setEventSearchActive={setEventSearchActive}
       />}
 
-      {taskSearchActive &&
-      <TaskSearch
-        setTaskSearchActive={setTaskSearchActive}
-      />}
-
       <div className="navigationalElement screen">
 
         <div className = "NavBarContainer">
 
           <button className="buttonActive" onClick = {() => openEventSearchBar()}> Event Lookup </button>
-          <button className="buttonActive" onClick = {() => openTaskSearchBar()}> Task Lookup </button>
+          <Link to = "/timer" className="buttonActive" onClick = {() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Set a Timer </Link>
           <Link to="/trash" className="buttonActive" onClick={() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Go to Trash </Link>
 
         </div>
