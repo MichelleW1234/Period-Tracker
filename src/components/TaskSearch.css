@@ -1,0 +1,63 @@
+.HomeNavBarLookup{
+
+    width: 65%;
+
+    font-size: 1rem;
+    padding: 2rem 4rem;
+    border-radius: 10px;
+
+    border-left: 0.35rem solid black;
+    border-bottom: 0.35rem solid black;
+    border-right: 0.15rem solid black;
+    border-top: 0.15rem solid black;
+    background-color: rgb(252, 234, 255);
+    box-shadow: 0 0 1rem 0.5rem rgb(195, 112, 196);
+
+}
+
+.HomeNavBarSuggestionsContainer{
+
+    max-height: 75vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    overflow-y: auto;
+
+    gap: 5rem;
+    padding: 4rem 8rem;
+
+}
+
+
+.taskSlots{
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+
+    gap: 5rem;
+    padding: 4rem;
+
+}
+
+
+.taskSlot{
+
+    flex-shrink: 0;
+    width: 30rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 2rem;
+    gap: 2rem;
+    border-radius: 10px;
+    
+    background-color: rgb(234, 242, 255);
+    box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
+
+}

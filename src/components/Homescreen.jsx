@@ -2,6 +2,8 @@ import {useState, useEffect, useRef} from "react";
 import { usePeriodData } from "../providers/UsePeriodData.jsx";
 import { useCurrentDate } from "../providers/UseCurrentDate.jsx";
 
+import { Link } from "react-router-dom";
+
 import OptionsFlag from "./OptionsFlag.jsx";
 
 import "./Homescreen.css";
@@ -10,10 +12,11 @@ import { useTask } from "../providers/UseTask.jsx";
 import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { deleteEntryKey, selectKey, swipeKey } from "../constants.js";
+import { buttonClickKey, deleteEntryKey, selectKey, swipeKey } from "../constants.js";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
-import HomescreenNavbar from "./HomescreenNavbar.jsx";
+import TaskSearch from "./TaskSearch.jsx";
+import EventSearch from "./EventSearch.jsx";
 
 
 
@@ -31,6 +34,8 @@ function Homescreen() {
   const [holidays, setHolidays] = useState([]);
   const [holiday, setHoliday] = useState("");
   const [error, setError] = useState("");
+  const [eventSearchActive, setEventSearchActive] = useState(false);
+  const [taskSearchActive, setTaskSearchActive] = useState(false);
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -68,6 +73,8 @@ function Homescreen() {
   },
       ".forward"
   );
+
+
 
   
   const backMonth = () => {
@@ -146,6 +153,26 @@ function Homescreen() {
 
   }, [year]);
 
+
+
+
+  const openEventSearchBar = () => {
+  
+    helpers_Player_UIIndicatorSounds(buttonClickKey);
+    setEventSearchActive(true);
+
+  }
+
+
+  const openTaskSearchBar = () => {
+  
+    helpers_Player_UIIndicatorSounds(buttonClickKey);
+    setTaskSearchActive(true);
+
+  }
+
+  
+
   
 
   
@@ -160,9 +187,25 @@ function Homescreen() {
         />
       }
 
+      {eventSearchActive &&
+      <EventSearch
+        setEventSearchActive={setEventSearchActive}
+      />}
+
+      {taskSearchActive &&
+      <TaskSearch
+        setTaskSearchActive={setTaskSearchActive}
+      />}
+
       <div className="navigationalElement screen">
 
-        <HomescreenNavbar/>
+        <div className = "NavBarContainer">
+
+          <button className="buttonActive" onClick = {() => openEventSearchBar()}> Event Lookup </button>
+          <button className="buttonActive" onClick = {() => openTaskSearchBar()}> Task Lookup </button>
+          <Link to="/trash" className="buttonActive" onClick={() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Go to Trash </Link>
+
+        </div>
 
         <div className="content">
 

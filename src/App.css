@@ -192,6 +192,7 @@ a:active {
   flex-direction: column;
   overflow-y: auto;
   align-items: center;
+  justify-content: center;
 
   padding: 5rem;
   gap: 3rem;
@@ -239,6 +240,29 @@ a:active {
 
 
 
+
+.NavBarContainer{
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4rem;
+  padding: 3rem;
+  border-radius: 25px;
+
+  background-color: rgb(234, 242, 255);
+  border-bottom: 0.5rem solid black;
+  border-left: 0.5rem solid black;
+  box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
+    
+}
+
+
+
+
+
 /* Scrollbars */
 
 ::-webkit-scrollbar {
@@ -275,6 +299,8 @@ a:active {
 
 
 
+
+
 @keyframes flagAppear {
 
   from {
@@ -285,3 +311,5 @@ a:active {
   }
 
 }
+
+
