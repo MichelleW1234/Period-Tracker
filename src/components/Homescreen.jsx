@@ -13,6 +13,7 @@ import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey, selectKey, swipeKey } from "../constants.js";
+import { useTimer } from "../providers/UseTimer.jsx";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 import EventSearch from "./EventSearch.jsx";
@@ -27,6 +28,7 @@ function Homescreen() {
   const {Task} = useTask();
   const {TaskInformer, setTaskInformer} = useTaskInformer();
   const {dayNow} = useTime();
+  const {Timer} = useTimer();
 
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
@@ -451,8 +453,22 @@ function Homescreen() {
 
       <h2 className="error">{error}</h2>
 
+      {Object.keys(Timer).length !== 0 ? (
+
+        <div className="timerClock">
+          Timer!!!!!!
+        </div>
+        
+      ) : (
+
+        null
+
+      )}
+      
     </>
   );
+
+
 }
 
 export default Homescreen;

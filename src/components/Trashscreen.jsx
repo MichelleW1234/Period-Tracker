@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {useState} from "react";
 import { useTime } from "../providers/UseTime.jsx";
+import { useTimer } from "../providers/UseTimer.jsx";
 
 import { useTrash } from "../providers/UseTrash.jsx";
 
@@ -13,6 +14,7 @@ function Trashscreen (){
 
     const {Trash} = useTrash();
     const {Time} = useTime();
+    const {Timer, setTimer} = useTimer();
     
     const [selected, setSelected] = useState([]);
 
@@ -63,149 +65,165 @@ function Trashscreen (){
     
     return (    
 
-        <div className="navigationalElement screen">
+        <>
 
-            <div className = "NavBarContainer">
+            <div className="navigationalElement screen">
 
-                {selected.length > 0 ? (
+                <div className = "NavBarContainer">
 
-                    <>
-                        <button className = "buttonActive" onClick = {() => restore()}> Restore </button>
-                        <button className = "buttonActive"  onClick = {() => deletePermanently()}> Delete Permanently </button>
-                    </>
+                    {selected.length > 0 ? (
 
-                ) : (
+                        <>
+                            <button className = "buttonActive" onClick = {() => restore()}> Restore </button>
+                            <button className = "buttonActive"  onClick = {() => deletePermanently()}> Delete Permanently </button>
+                        </>
 
-                    <>
-                        <div className = "buttonInactive" > Restore </div>
-                        <div className = "buttonInactive" > Delete Permanently </div>
-                    </>
+                    ) : (
 
-                )}
+                        <>
+                            <div className = "buttonInactive" > Restore </div>
+                            <div className = "buttonInactive" > Delete Permanently </div>
+                        </>
 
-                <button className = {Object.entries(Trash).length > 0 ? "buttonActive" : "buttonInactive"}  onClick = {() => emptyTrash()}> Empty Trash </button>
+                    )}
 
-            </div>
+                    <button className = {Object.entries(Trash).length > 0 ? "buttonActive" : "buttonInactive"}  onClick = {() => emptyTrash()}> Empty Trash </button>
 
-            <div className = "TrashOptionsContainer">
+                </div>
 
-                {Object.entries(Trash).length === 0 ? (
+                <div className = "TrashOptionsContainer">
 
-                    <h1 className = "TrashEmptyMessage">Trash is empty.</h1>
-                
-                ) : (
+                    {Object.entries(Trash).length === 0 ? (
 
-                    Object.entries(Trash).map(([id, item], index) => {
+                        <h1 className = "TrashEmptyMessage">Trash is empty.</h1>
+                    
+                    ) : (
 
-                        return (
+                        Object.entries(Trash).map(([id, item], index) => {
 
-                            <label key = {index} className="task">
+                            return (
 
-                                <input type="checkbox" checked = {selected.includes(id)} onChange={() => editSelected(id)} />
+                                <label key = {index} className="task">
+
+                                    <input type="checkbox" checked = {selected.includes(id)} onChange={() => editSelected(id)} />
+                                            
+                                    <div className="eventDescription">
+
+                                        {item["title"].length >= 75 ? (
+            
+                                            <h2>{item["title"].slice(0, 75) + "..."}</h2>
                                         
-                                <div className="eventDescription">
+                                        ) : (
 
-                                    {item["title"].length >= 75 ? (
-        
-                                        <h2>{item["title"].slice(0, 75) + "..."}</h2>
-                                    
-                                    ) : (
+                                            <h2>{item["title"]}</h2>
 
-                                        <h2>{item["title"]}</h2>
+                                        )}
 
-                                    )}
+                                        <div className="progressContainer"> 
 
-                                    <div className="progressContainer"> 
+                                            <div className="progressDates">
+                                                <div className = "progressStart">
+                                                    <h3>
+                                                        {new Date(item["startDate"]).toLocaleString("en-US", {
+                                                            month: "long",
+                                                            day: "numeric",
+                                                            year: "numeric"
+                                                        })}
+                                                    </h3>
+                                                    <h3>
+                                                        {new Date(item["startDate"]).toLocaleString("en-US", {
+                                                            hour: "numeric",
+                                                            minute: "2-digit"
+                                                        })}
+                                                    </h3>
+                                                </div>
 
-                                        <div className="progressDates">
-                                            <div className = "progressStart">
-                                                <h3>
-                                                    {new Date(item["startDate"]).toLocaleString("en-US", {
-                                                        month: "long",
-                                                        day: "numeric",
-                                                        year: "numeric"
-                                                    })}
-                                                </h3>
-                                                <h3>
-                                                    {new Date(item["startDate"]).toLocaleString("en-US", {
-                                                        hour: "numeric",
-                                                        minute: "2-digit"
-                                                    })}
-                                                </h3>
+                                                <div className = "progressEnd">
+                                                    <h3>
+                                                        {new Date(item["endDate"]).toLocaleString("en-US", {
+                                                            month: "long",
+                                                            day: "numeric",
+                                                            year: "numeric"
+                                                        })}
+                                                    </h3>
+                                                    <h3>
+                                                        {new Date(item["endDate"]).toLocaleString("en-US", {
+                                                            hour: "numeric",
+                                                            minute: "2-digit"
+                                                        })}
+                                                    </h3>
+                                                </div>
+
                                             </div>
 
-                                            <div className = "progressEnd">
-                                                <h3>
-                                                    {new Date(item["endDate"]).toLocaleString("en-US", {
-                                                        month: "long",
-                                                        day: "numeric",
-                                                        year: "numeric"
-                                                    })}
-                                                </h3>
-                                                <h3>
-                                                    {new Date(item["endDate"]).toLocaleString("en-US", {
-                                                        hour: "numeric",
-                                                        minute: "2-digit"
-                                                    })}
-                                                </h3>
-                                            </div>
 
-                                        </div>
+                                            <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
 
+                                                {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
 
-                                        <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
+                                                    const notStarted = item["startDate"] > Time;
 
-                                            {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
+                                                    return(
 
-                                                const notStarted = item["startDate"] > Time;
+                                                        notStarted ? (
 
-                                                return(
-
-                                                    notStarted ? (
-
-                                                        <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
-
-                                                    ) : (
-
-                                                        num <= Math.min(100, Math.max(0, Math.floor(((Time - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
-
-                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
 
                                                         ) : (
 
-                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                            num <= Math.min(100, Math.max(0, Math.floor(((Time - item["startDate"]) / (item["endDate"] - item["startDate"])) * 100))) ? (
+
+                                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+
+                                                            ) : (
+
+                                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+
+                                                            )
 
                                                         )
 
                                                     )
+                                            
+                                                })}
 
-                                                )
-                                        
-                                            })}
+                                            </div>
 
                                         </div>
 
+                                        <h3>Additional Notes: {item["details"]}</h3>
+
                                     </div>
 
-                                    <h3>Additional Notes: {item["details"]}</h3>
+                                </label>
 
-                                </div>
+                            )
 
-                            </label>
+                        })
 
-                        )
+                    )}
 
-                    })
+                </div>
 
-                )}
+                <div className="GeneralButtonsContainer">
+                    <Link to = "/home" className="buttonActive" onClick={() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Back to Home </Link>
+                </div>
 
             </div>
+        
+            {Object.keys(Timer).length !== 0 ? (
 
-            <div className="GeneralButtonsContainer">
-                <Link to = "/home" className="buttonActive" onClick={() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Back to Home </Link>
-            </div>
+                <div className="timerClock">
+                Timer!!!!!!
+                </div>
+                
+            ) : (
 
-        </div>
+                null
+
+            )}
+        
+        </>
 
     );
 
