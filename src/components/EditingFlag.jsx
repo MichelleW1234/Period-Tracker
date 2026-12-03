@@ -1,28 +1,24 @@
 import {useState} from "react";
-import {useNavigate, Link } from "react-router-dom";
 
 import { usePeriodData } from "../providers/UsePeriodData.jsx";
-import { useCurrentEvent } from "../providers/UseCurrentEvent.jsx";
 
 import "./EditingFlag.css";
 import { useEventInformer } from "../providers/UseEventInformer.jsx";
 import { useTime } from "../providers/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
-import { useTimer } from "../providers/UseTimer.jsx";
+import { buttonClickKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
 
 import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 
-function EditingFlag() {
+
+function EditingFlag({event, setEvent, setTab}) {
 
   const {setPeriodData} = usePeriodData();
-  const {CurrentEvent, setCurrentEvent} = useCurrentEvent();
   const {setEventInformer} = useEventInformer();
   const {Time} = useTime();
-  const {Timer, setTimer} = useTimer();
 
-  const [month, setMonth] = useState(new Date(CurrentEvent["start"]).getMonth());
-  const [year, setYear] = useState(new Date(CurrentEvent["start"]).getFullYear());
+  const [month, setMonth] = useState(new Date(event["start"]).getMonth());
+  const [year, setYear] = useState(new Date(event["start"]).getFullYear());
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
@@ -30,10 +26,9 @@ function EditingFlag() {
   });
   const blanks = new Date(year, month, 1).getDay();
 
-  const newStart = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["start"]).setHours(...CurrentEvent["startTime"].split(":").map(Number)) : -1;
-  const newEnd = Object.keys(CurrentEvent).length > 0 ? new Date(CurrentEvent["end"]).setHours(...CurrentEvent["endTime"].split(":").map(Number)) : -1;
+  const newStart = Object.keys(event).length > 0 ? new Date(event["start"]).setHours(...event["startTime"].split(":").map(Number)) : -1;
+  const newEnd = Object.keys(event).length > 0 ? new Date(event["end"]).setHours(...event["endTime"].split(":").map(Number)) : -1;
 
-  const navigate = useNavigate();
 
 
 
@@ -53,34 +48,13 @@ function EditingFlag() {
       ".forward"
   );
   
-  useKeyboardShortcut("Escape", () => {
-  
-    helpers_Player_UIIndicatorSounds(cancelKey);
-    setCurrentEvent({});
-    navigate("/home");
-        
-  },
-      ".cancel"
-  );
-
-
-  useKeyboardShortcut("Enter", () => {
-  
-    confirm();
-    navigate("/home");
-        
-  },
-    ".ConfirmAndSaveEvent"
-  );
-  
-  
 
   
   const addEventEndDate = (currDate) => {
 
     helpers_Player_UIIndicatorSounds(selectKey);
 
-    setCurrentEvent(prev => ({
+    setEvent(prev => ({
 
       ...prev,
 
@@ -95,7 +69,7 @@ function EditingFlag() {
 
     helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
-    if (CurrentEvent["id"] === -1) {
+    if (event["id"] === -1) {
 
       const newId = crypto.randomUUID(); 
 
@@ -104,10 +78,10 @@ function EditingFlag() {
         [newId]: {
             "startDate": newStart,
             "endDate": newEnd,
-            "title": CurrentEvent["title"] === "" ? "Untitled" : CurrentEvent["title"],
-            "remind": CurrentEvent["remind"],
-            "reminderTriggered": CurrentEvent["reminderTriggered"],
-            "details" : CurrentEvent["details"]
+            "title": event["title"] === "" ? "Untitled" : event["title"],
+            "remind": event["remind"],
+            "reminderTriggered": event["reminderTriggered"],
+            "details" : event["details"]
         }
       }));
 
@@ -115,22 +89,22 @@ function EditingFlag() {
 
       setPeriodData(prev => ({
           ...prev,
-          [CurrentEvent["id"]]: {
+          [event["id"]]: {
             "startDate": newStart,
             "endDate": newEnd,
-            "title": CurrentEvent["title"] === "" ? "Untitled" : CurrentEvent["title"],
-            "remind": CurrentEvent["remind"],
-            "reminderTriggered": CurrentEvent["reminderTriggered"],
-            "details" : CurrentEvent["details"]
+            "title": event["title"] === "" ? "Untitled" : event["title"],
+            "remind": event["remind"],
+            "reminderTriggered": event["reminderTriggered"],
+            "details" : event["details"]
           }
       }));
 
-      if (newStart - CurrentEvent["remind"] > Time){
+      if (newStart - event["remind"] > Time){
 
         setEventInformer(prev => {
 
           const copy = [...prev];
-          const newArray = copy.filter(item => item !== CurrentEvent["id"]);
+          const newArray = copy.filter(item => item !== event["id"]);
           return newArray;
 
         });
@@ -139,7 +113,7 @@ function EditingFlag() {
 
     }
 
-    setCurrentEvent({});
+    setEvent({});
 
   }
 
@@ -181,12 +155,6 @@ function EditingFlag() {
   
   return (
 
-    <>
-
-      <div className="navigationalElement screen">
-
-        <div className="content">
-
           <div className="eventTimingStuff">
 
               <div className="eventCheckList">
@@ -207,7 +175,7 @@ function EditingFlag() {
                       <h2 className="calendarDate">Sat</h2>
                     </div>
 
-                    <div key={month + "-" + year} className = "navigationalElement miniCalendar">
+                    <div className = "miniCalendar">
 
                       {Array.from({ length: blanks }, (_, index) => {
 
@@ -238,12 +206,12 @@ function EditingFlag() {
 
                           index <= daysInMonth ? (
 
-                            currDate >= CurrentEvent["start"] ? (
+                            currDate >= event["start"] ? (
 
                               <div 
                                 key={index} 
-                                className= {currDate === CurrentEvent["start"] ?  "miniCalendarBoxInteractiveMarked"
-                                  : currDate > CurrentEvent["start"] && (CurrentEvent["end"] !== -1 && currDate <= CurrentEvent["end"]) ? "miniCalendarBoxInteractiveMarked" 
+                                className= {currDate === event["start"] ?  "miniCalendarBoxInteractiveMarked"
+                                  : currDate > event["start"] && (event["end"] !== -1 && currDate <= event["end"]) ? "miniCalendarBoxInteractiveMarked" 
                                   : "miniCalendarBoxInteractiveUnmarked"}
                                 onClick={() => addEventEndDate(currDate)}
                               >
@@ -286,7 +254,7 @@ function EditingFlag() {
 
                   <div className="eventDetails">
                     <h1>
-                      Starts: {new Date(CurrentEvent["start"]).toLocaleDateString("en-US", {
+                      Starts: {new Date(event["start"]).toLocaleDateString("en-US", {
                         month: "long",
                         day: "numeric",
                         year: "numeric"
@@ -295,11 +263,11 @@ function EditingFlag() {
                     <input 
                         className="input"
                         type="time"
-                        value={CurrentEvent["startTime"] ?? ""}
+                        value={event["startTime"] ?? ""}
                         onChange={(e) => {
 
                           helpers_Player_UIIndicatorSounds(selectKey);
-                          setCurrentEvent((prev) => ({
+                          setEvent((prev) => ({
                             ...prev,
                             "startTime": e.target.value,
                             "reminderTriggered": false
@@ -311,7 +279,7 @@ function EditingFlag() {
 
                   <div className="eventDetails">
                     <h1>
-                      Ends: {new Date(CurrentEvent["end"]).toLocaleDateString("en-US", {
+                      Ends: {new Date(event["end"]).toLocaleDateString("en-US", {
                               month: "long",
                               day: "numeric",
                               year: "numeric"
@@ -321,11 +289,11 @@ function EditingFlag() {
                     <input 
                       className="input"
                       type="time"
-                      value={CurrentEvent["endTime"] ?? ""}
+                      value={event["endTime"] ?? ""}
                       onChange={(e) => {
                         
                         helpers_Player_UIIndicatorSounds(selectKey);
-                        setCurrentEvent((prev) => ({
+                        setEvent((prev) => ({
                           ...prev,
                           "endTime": e.target.value
                         }));
@@ -338,11 +306,11 @@ function EditingFlag() {
                   <h1> Set a Reminder: </h1>
                     <select 
                       className="input"
-                      value = {CurrentEvent["remind"]} 
+                      value = {event["remind"]} 
                       onChange = {(e) => {
                         
                         helpers_Player_UIIndicatorSounds(selectKey);
-                        setCurrentEvent((prev) => ({
+                        setEvent((prev) => ({
                                           ...prev,
                                           "remind": Number(e.target.value),
                                           "reminderTriggered": false
@@ -370,9 +338,9 @@ function EditingFlag() {
                   <textarea 
                     className="box"
                     type="text"
-                    value={CurrentEvent["title"] ?? ""}
+                    value={event["title"] ?? ""}
                     onChange={(e) => {
-                      setCurrentEvent((prev) => ({
+                      setEvent((prev) => ({
                         ...prev,
                         "title": e.target.value
                       }));
@@ -386,9 +354,9 @@ function EditingFlag() {
                   <textarea
                     className="box"
                     type="text"
-                    value={CurrentEvent["details"] ?? ""}
+                    value={event["details"] ?? ""}
                     onChange={(e) => {
-                      setCurrentEvent((prev) => ({
+                      setEvent((prev) => ({
                         ...prev,
                         "details": e.target.value
                       }));
@@ -397,36 +365,31 @@ function EditingFlag() {
                   />
                 </div>
             </div>
+
+            <div className="buttonrow">
+
+              <div className="buttonrow">
+
+                <button className="buttonActive" onClick = {() => {
+
+                    helpers_Player_UIIndicatorSounds(buttonClickKey);
+                    setEvent({});
+                    setTab(0);
+
+                }}>Cancel</button>
+
+                <button className="buttonActive" onClick = {() => {
+                    
+                  confirm();
+                  setTab(0);
+                    
+                }}>Confirm and Save Task</button>
+
+              </div>
+    
+            </div>
           
           </div>
-        
-        </div>
-        
-        <div className="buttonrow">
-          <Link to = "/home" className="buttonActive cancel" onClick = {() => {
-            
-            helpers_Player_UIIndicatorSounds(cancelKey);
-            setCurrentEvent({});
-          
-          }}>Cancel</Link>
-          <Link to = "/home" className="buttonActive ConfirmAndSaveEvent" onClick = {() => confirm()}>Confirm and Save Event</Link>
-        </div>
-
-      </div>
-
-      {Object.keys(Timer).length !== 0 ? (
-
-        <div className="timerClock">
-          Timer!!!!!!
-        </div>
-        
-      ) : (
-
-        null
-
-      )}
-    
-    </>
 
   );
 

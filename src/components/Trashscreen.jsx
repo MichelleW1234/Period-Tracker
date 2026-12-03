@@ -67,29 +67,7 @@ function Trashscreen (){
 
         <>
 
-            <div className="navigationalElement screen">
-
-                <div className = "NavBarContainer">
-
-                    {selected.length > 0 ? (
-
-                        <>
-                            <button className = "buttonActive" onClick = {() => restore()}> Restore </button>
-                            <button className = "buttonActive"  onClick = {() => deletePermanently()}> Delete Permanently </button>
-                        </>
-
-                    ) : (
-
-                        <>
-                            <div className = "buttonInactive" > Restore </div>
-                            <div className = "buttonInactive" > Delete Permanently </div>
-                        </>
-
-                    )}
-
-                    <button className = {Object.entries(Trash).length > 0 ? "buttonActive" : "buttonInactive"}  onClick = {() => emptyTrash()}> Empty Trash </button>
-
-                </div>
+            <div className="content">
 
                 <div className = "TrashOptionsContainer">
 
@@ -205,24 +183,31 @@ function Trashscreen (){
 
                 </div>
 
-                <div className="GeneralButtonsContainer">
-                    <Link to = "/home" className="buttonActive" onClick={() => helpers_Player_UIIndicatorSounds(buttonClickKey)}> Back to Home </Link>
+                <div className="buttonrow">
+
+                    {selected.length > 0 ? (
+
+                        <>
+                            <button className = "buttonActive" onClick = {() => restore()}> Restore </button>
+                            <button className = "buttonActive"  onClick = {() => deletePermanently()}> Delete Permanently </button>
+                        </>
+
+                    ) : (
+
+                        <>
+                            <div className = "buttonInactive" > Restore </div>
+                            <div className = "buttonInactive" > Delete Permanently </div>
+                        </>
+
+                    )}
+
+                    <button className = {Object.entries(Trash).length > 0 ? "buttonActive" : "buttonInactive"}  onClick = {() => emptyTrash()}> Empty Trash </button>
+
                 </div>
 
             </div>
-        
-            {Object.keys(Timer).length !== 0 ? (
 
-                <div className="timerClock">
-                Timer!!!!!!
-                </div>
-                
-            ) : (
 
-                null
-
-            )}
-        
         </>
 
     );

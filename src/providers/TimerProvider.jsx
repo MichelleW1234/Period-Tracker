@@ -26,12 +26,13 @@ export function TimerProvider({ children }) {
 
     if (Object.keys(Timer).length !== 0) {
     
-      if (Timer["timeProgress"] < Timer["timerAmount"]) {
+      if (Timer["timeProgress"] < Timer["timerAmount"] && Timer["timerStatus"]) {
 
         setTimer(prevTimer => ({
 
           ...prevTimer,
-          "timeProgress": prevTimer["timeProgress"] + 1000
+          "timeProgress": prevTimer["timeProgress"] + 1000,
+          "timerStatus": prevTimer["timeProgress"] + 1000 >= prevTimer["timerAmount"] ? false : true
 
         }));
 

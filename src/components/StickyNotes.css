@@ -1,0 +1,31 @@
+
+.stickyNotesContainer{
+
+    max-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-y: auto;
+
+    gap: 5rem;
+
+}
+
+.stickyNote{
+
+    width: 40rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background-color: #ccedff;
+
+    padding: 2rem;
+    gap: 1rem;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+}
+

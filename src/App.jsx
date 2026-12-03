@@ -1,11 +1,7 @@
-import {HashRouter, Routes, Route} from "react-router-dom";
+import {HashRouter} from "react-router-dom";
 import {useEffect} from "react";
 
-import Homescreen from "./components/Homescreen.jsx";
-import EditingFlag from "./components/EditingFlag.jsx";
-import Trashscreen from "./components/Trashscreen.jsx";
-import Timerscreen from "./components/Timerscreen.jsx"
-
+import UniversalPage from "./components/UniversalPage.jsx";
 import ScrollToTop from "./ScrollToTop.jsx";
 
 import './App.css';
@@ -37,18 +33,12 @@ function App() {
 
 
   return (
-    <>
-      <HashRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route index element={<Homescreen/>}/>
-          <Route path="/home" element={<Homescreen />}/>
-          <Route path="/event" element={<EditingFlag/>}/>
-          <Route path="/trash" element={<Trashscreen/>}/>
-          <Route path="/timer" element={<Timerscreen/>}/>
-        </Routes>
-      </HashRouter>
-    </>
+
+    <HashRouter>
+      <UniversalPage/>
+      <ScrollToTop />
+    </HashRouter>
+
   )
 }
 

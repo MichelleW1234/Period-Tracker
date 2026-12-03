@@ -3,23 +3,22 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
 import { PeriodDataProvider } from './providers/PeriodDataProvider.jsx';
-import { CurrentDateProvider } from "./providers/CurrentDateProvider.jsx";
-import { CurrentEventProvider } from "./providers/CurrentEventProvider.jsx";
 import { EventInformerProvider } from './providers/EventInformerProvider.jsx';
 import { TaskProvider } from './providers/TaskProvider.jsx';
 import { TaskInformerProvider } from './providers/TaskInformerProvider.jsx';
 import { TimeProvider } from './providers/TimeProvider.jsx';
 import { TrashProvider } from './providers/TrashProvider.jsx';
 import { TimerProvider } from './providers/TimerProvider.jsx';
+import { StickyNotesProvider } from './providers/StickyNotesProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <TimeProvider>
-      <PeriodDataProvider><TaskProvider> <TimerProvider>
-        <EventInformerProvider><TaskInformerProvider><TrashProvider><CurrentEventProvider><CurrentDateProvider>
+      <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider>
+        <EventInformerProvider><TaskInformerProvider><TrashProvider>
           <App />
-        </CurrentDateProvider></CurrentEventProvider></TrashProvider></TaskInformerProvider></EventInformerProvider>
-      </TimerProvider></TaskProvider></PeriodDataProvider>
+        </TrashProvider></TaskInformerProvider></EventInformerProvider>
+      </TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
     </TimeProvider>
-  </StrictMode>,
+  </StrictMode>
 )
