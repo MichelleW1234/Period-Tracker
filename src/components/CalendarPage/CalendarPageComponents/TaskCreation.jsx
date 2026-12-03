@@ -1,8 +1,8 @@
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { confirmedCreationKey, buttonClickKey } from "../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
+import { confirmedCreationKey, buttonClickKey } from "../../../constants.js";
 
-import {useTask} from "./../providers/UseTask.jsx";
-import {useTaskInformer} from "./../providers/UseTaskInformer.jsx";
+import {useTask} from "../../../providers/Task/UseTask.jsx";
+import {useTaskInformer} from "../../../providers/TaskInformer/UseTaskInformer.jsx";
 
 
 function TaskCreation({ newTask, setNewTask, setTab, currentDate}) {

@@ -1,15 +1,16 @@
 import {useState} from "react";
-import Homescreen from "./Homescreen.jsx";
-import Timerscreen from "./Timerscreen.jsx";
-import Trashscreen from "./Trashscreen.jsx";
-import StickyNotes from "./StickyNotes.jsx";
 
-import { useTime } from "../providers/UseTime.jsx";
-import { useTimer } from "../providers/UseTimer.jsx";
-import { useEventInformer } from "../providers/UseEventInformer.jsx";
-import { useTaskInformer } from "../providers/UseTaskInformer.jsx";
-import { usePeriodData } from "../providers/UsePeriodData.jsx";
-import { useTask } from "../providers/UseTask.jsx";
+import Homescreen from "./CalendarPage/Homescreen.jsx";
+import Timerscreen from "./TimerPage/Timerscreen.jsx";
+import Trashscreen from "./TrashPage/Trashscreen.jsx";
+import StickyNotes from "./StickyNotesPage/StickyNotes.jsx";
+
+import { useTime } from "../providers/Time/UseTime.jsx";
+import { useTimer } from "../providers/Timer/UseTimer.jsx";
+import { useEventInformer } from "../providers/EventInformer/UseEventInformer.jsx";
+import { useTaskInformer } from "../providers/TaskInformer/UseTaskInformer.jsx";
+import { usePeriodData } from "../providers/PeriodData/UsePeriodData.jsx";
+import { useTask } from "../providers/Task/UseTask.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey } from "../constants.js";

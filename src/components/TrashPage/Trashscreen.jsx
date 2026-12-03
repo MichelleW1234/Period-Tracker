@@ -1,13 +1,14 @@
-import { Link } from "react-router-dom";
 import {useState} from "react";
-import { useTime } from "../providers/UseTime.jsx";
-import { useTimer } from "../providers/UseTimer.jsx";
 
-import { useTrash } from "../providers/UseTrash.jsx";
+import { useTime } from "../../providers/Time/UseTime.jsx";
+import { useTimer } from "../../providers/Timer/UseTimer.jsx";
+import { useTrash } from "../../providers/Trash/UseTrash.jsx";
+
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { buttonClickKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../../constants.js";
 
 import "./Trashscreen.css";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, confirmedCreationKey, deleteEntryKey, selectKey } from "../constants.js";
+
 
 
 function Trashscreen (){

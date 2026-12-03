@@ -1,11 +1,12 @@
 
-import { usePeriodData } from "../providers/UsePeriodData.jsx";
-import {useTask} from "../providers/UseTask.jsx";
-import { useTrash } from "../providers/UseTrash.jsx";
-import { useEventInformer } from "../providers/UseEventInformer.jsx";
-import { useTime } from "../providers/UseTime.jsx";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, deleteEntryKey, selectKey } from "../constants.js";
+import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
+import {useTask} from "../../../providers/Task/UseTask.jsx";
+import { useTrash } from "../../../providers/Trash/UseTrash.jsx";
+import { useEventInformer } from "../../../providers/EventInformer/UseEventInformer.jsx";
+import { useTime } from "../../../providers/Time/UseTime.jsx";
+
+import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
+import { buttonClickKey, deleteEntryKey, selectKey } from "../../../constants.js";
 
 
 function EventsAndTasks({currentDate, holiday, setTab, setEvent}) {

@@ -1,15 +1,17 @@
 import {useState, useEffect, useRef} from "react";
-import { usePeriodData } from "../providers/UsePeriodData.jsx";
 
-import OptionsFlag from "./OptionsFlag.jsx";
+import OptionsFlag from "./CalendarPageComponents/OptionsFlag.jsx";
+
+import { usePeriodData } from "../../providers/PeriodData/UsePeriodData.jsx";
+import { useTask } from "../../providers/Task/UseTask.jsx";
+import { useTime } from "../../providers/Time/UseTime.jsx";
+
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { selectKey, swipeKey } from "../../constants.js";
+
+import useKeyboardShortcut from "../../hooks/useKeyboardShortcut.js";
 
 import "./Homescreen.css";
-import { useTask } from "../providers/UseTask.jsx";
-import { useTime } from "../providers/UseTime.jsx";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { selectKey, swipeKey } from "../constants.js";
-
-import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 
 
 

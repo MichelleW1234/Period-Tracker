@@ -2,10 +2,11 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 import { EventInformer_Context } from "./EventInformerContext.jsx";
 
-import { usePeriodData } from "./UsePeriodData.jsx";
-import { useTime } from "./UseTime.jsx";
-import { eventNotificationKey } from "../constants.js";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
+import { usePeriodData } from "../PeriodData/UsePeriodData.jsx";
+import { useTime } from "../Time/UseTime.jsx";
+
+import { eventNotificationKey } from "../../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 
 
 export function EventInformerProvider ({ children }) {

@@ -1,13 +1,15 @@
 import {useState} from "react";
 
-import "./OptionsFlag.css";
-import { buttonClickKey} from "../constants.js";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
+import { buttonClickKey} from "../../../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 
-import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 import EditingFlag from "./EditingFlag.jsx";
 import TaskCreation from "./TaskCreation.jsx";
 import EventsAndTasks from "./EventsAndTasks.jsx";
+
+import useKeyboardShortcut from "../../../hooks/useKeyboardShortcut.js";
+
+import "./OptionsFlag.css";
 
 
 function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {

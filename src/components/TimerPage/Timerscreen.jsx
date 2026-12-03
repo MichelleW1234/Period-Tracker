@@ -1,11 +1,14 @@
 import {useState} from "react";
 import { Link } from "react-router-dom";
 
+import {useTime} from "../../providers/Time/UseTime.jsx";
+import {useTimer} from "../../providers/Timer/UseTimer.jsx";
+
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { buttonClickKey, selectKey } from "../../constants.js";
+
 import "./Timerscreen.css";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, selectKey } from "../constants.js";
-import {useTime} from "../providers/UseTime.jsx";
-import {useTimer} from "../providers/UseTimer.jsx"; 
+
 
 
 function Timerscreen (){

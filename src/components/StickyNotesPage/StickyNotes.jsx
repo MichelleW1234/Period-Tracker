@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { useStickyNotes } from "../providers/UseStickyNotes.jsx";
-import OpenNote from "./OpenNote.jsx";
+
+import { useStickyNotes } from "../../providers/StickyNotes/UseStickyNotes.jsx";
+
+import OpenNote from "./StickyNotesPageComponents/OpenNote.jsx";
 
 import "./StickyNotes.css";
+
 
 function StickyNotes (){
 

@@ -3,8 +3,9 @@
 */
 
 import { useState, useEffect } from "react";
+
 import { Timer_Context } from "./TimerContext.jsx";
-import { useTime } from "./UseTime.jsx";
+import { useTime } from "../Time/UseTime.jsx";
 
 
 export function TimerProvider({ children }) {

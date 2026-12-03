@@ -1,14 +1,15 @@
 import {useState} from "react";
 
-import { usePeriodData } from "../providers/UsePeriodData.jsx";
+import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
+import { useEventInformer } from "../../../providers/EventInformer/UseEventInformer.jsx";
+import { useTime } from "../../../providers/Time/UseTime.jsx";
+
+import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
+import { buttonClickKey, confirmedCreationKey, selectKey, swipeKey } from "../../../constants.js";
+
+import useKeyboardShortcut from "../../../hooks/useKeyboardShortcut.js";
 
 import "./EditingFlag.css";
-import { useEventInformer } from "../providers/UseEventInformer.jsx";
-import { useTime } from "../providers/UseTime.jsx";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, confirmedCreationKey, selectKey, swipeKey } from "../constants.js";
-
-import useKeyboardShortcut from "../hooks/useKeyboardShortcut.js";
 
 
 function EditingFlag({event, setEvent, setTab}) {

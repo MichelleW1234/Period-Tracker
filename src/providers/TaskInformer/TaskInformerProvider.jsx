@@ -1,9 +1,10 @@
 import { useState, useEffect, useMemo } from "react";
-import { useTime } from "./UseTime.jsx";
+import { useTime } from "../Time/UseTime.jsx";
 
 import { TaskInformer_Context } from "./TaskInformerContext.jsx";
-import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { taskNotificationKey } from "../constants.js";
+
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { taskNotificationKey } from "../../constants.js";
 
 
 export function TaskInformerProvider ({ children }) {

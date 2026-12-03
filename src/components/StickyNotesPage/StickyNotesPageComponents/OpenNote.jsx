@@ -1,5 +1,5 @@
 
-import { useStickyNotes } from "../providers/UseStickyNotes.jsx";
+import { useStickyNotes } from "../../../providers/StickyNotes/UseStickyNotes.jsx";
 
 function OpenNote({ noteOpened, setNoteOpened }) {
 
