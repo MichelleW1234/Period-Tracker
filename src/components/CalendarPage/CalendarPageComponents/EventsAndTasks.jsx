@@ -1,7 +1,6 @@
 
 import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
 import {useTask} from "../../../providers/Task/UseTask.jsx";
-import { useTrash } from "../../../providers/Trash/UseTrash.jsx";
 import { useEventInformer } from "../../../providers/EventInformer/UseEventInformer.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
 
@@ -15,7 +14,6 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent}) {
     const {setEventInformer} = useEventInformer();
     const {Task, setTask} = useTask();
     const {Time} = useTime();
-    const {setTrash} = useTrash();
 
 
     const thisDateEvents = Object.fromEntries(
@@ -43,13 +41,6 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent}) {
     const deleteEvent = (id) => {
 
         helpers_Player_UIIndicatorSounds(deleteEntryKey);
-
-        setTrash(prev => ({
-
-           ...prev,
-           [id]: PeriodData[id]
-            
-        }));
 
         setPeriodData(prev => {
 

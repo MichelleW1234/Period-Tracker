@@ -1,0 +1,19 @@
+.timer{
+
+    width: 30rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 2rem;
+    padding: 4rem;
+    border-radius: 10px;
+
+
+    border-left: 0.35rem solid black;
+    border-bottom: 0.35rem solid black;
+    background-color: rgb(252, 234, 255);
+    box-shadow: 0 0 1rem 0.5rem rgb(195, 112, 196);
+
+}

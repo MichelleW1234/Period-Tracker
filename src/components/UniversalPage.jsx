@@ -2,7 +2,6 @@ import {useState} from "react";
 
 import Homescreen from "./CalendarPage/Homescreen.jsx";
 import Timerscreen from "./TimerPage/Timerscreen.jsx";
-import Trashscreen from "./TrashPage/Trashscreen.jsx";
 import StickyNotes from "./StickyNotesPage/StickyNotes.jsx";
 
 import { useTime } from "../providers/Time/UseTime.jsx";
@@ -11,6 +10,7 @@ import { useEventInformer } from "../providers/EventInformer/UseEventInformer.js
 import { useTaskInformer } from "../providers/TaskInformer/UseTaskInformer.jsx";
 import { usePeriodData } from "../providers/PeriodData/UsePeriodData.jsx";
 import { useTask } from "../providers/Task/UseTask.jsx";
+import { useTimerInformer } from "../providers/TimerInformer/UseTimerInformer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey } from "../constants.js";
@@ -26,6 +26,7 @@ function UniversalPage() {
     const {TaskInformer, setTaskInformer} = useTaskInformer();
     const {PeriodData, setPeriodData} = usePeriodData();
     const {Timer, setTimer} = useTimer();
+    const {TimerInformer, setTimerInformer} = useTimerInformer();
 
 
     const tasksToday = [...new Set(Object.values(Task).filter(task => task["date"] <= dayNow && task["status"] === false).map(task => task["date"]))]
@@ -50,7 +51,7 @@ function UniversalPage() {
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(0);
                         
-                    }}> Main Calendar 
+                    }}> Calendar 
                     </button>
                     <button className={currentTab === 1 ? "buttonChosen" : "buttonActive"} onClick={() => {
                         
@@ -65,37 +66,22 @@ function UniversalPage() {
                         
                     }}> Timers
                     </button>
-                    <button className={currentTab === 3 ? "buttonChosen" : "buttonActive"} onClick={() => {
-                        
-                        helpers_Player_UIIndicatorSounds(buttonClickKey);
-                        setCurrentTab(3);
-                        
-                    }}> Trash 
-                    </button>
 
                 </div>
 
-                <div key = {currentTab} className="">
+                {currentTab === 0 ? (
 
-                    {currentTab === 0 ? (
+                    <Homescreen/>
 
-                        <Homescreen/>
+                ) : currentTab === 1 ? (
 
-                    ) : currentTab === 1 ? (
+                    <StickyNotes/>
 
-                        <StickyNotes/>
+                ) : (
 
-                    ) : currentTab === 2 ? (
+                    <Timerscreen/>
 
-                        <Timerscreen/>
-
-                    ) : (
-
-                        <Trashscreen/>
-
-                    )}
-
-                </div>
+                )}
 
             </div>
 
@@ -229,10 +215,33 @@ function UniversalPage() {
 
             )}
 
-            {Object.keys(Timer).length !== 0 ? (
+            {TimerInformer.length > 0 ? (
 
-                <div className="timerClock">
-                    Timer!!!!!!
+                <div className="timers">
+
+                    {TimerInformer.map((id) => (
+
+                        Timer[id]["timerStatus"] === true ? (
+
+                            <div key={id} className="timer">
+                                <h2>Timer Set For: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                                <h2>Amount Left: {new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h2>
+                                <button className = "deleteButton" onClick = {() => {
+                                
+                                    helpers_Player_UIIndicatorSounds(deleteEntryKey);
+                                    setTimerInformer(prev => prev.filter(item => item !== id));
+
+                                }}>X</button>
+                            </div>
+
+                        ) : (
+
+                            null
+
+                        )
+
+                    ))}
+
                 </div>
                 
             ) : (

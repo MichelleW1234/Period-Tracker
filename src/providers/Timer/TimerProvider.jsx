@@ -22,24 +22,30 @@ export function TimerProvider({ children }) {
   });
 
 
-
   useEffect(() => {
 
-    if (Object.keys(Timer).length !== 0) {
-    
-      if (Timer["timeProgress"] < Timer["timerAmount"] && Timer["timerStatus"]) {
+    Object.entries(Timer).forEach(([id, timer]) => {
 
-        setTimer(prevTimer => ({
+      if (Timer[id]["timerStatus"] === true){
+      
+        if (Timer[id]["timeProgress"] < Timer[id]["timerAmount"] && Timer[id]["timerStatus"]) {
 
-          ...prevTimer,
-          "timeProgress": prevTimer["timeProgress"] + 1000,
-          "timerStatus": prevTimer["timeProgress"] + 1000 >= prevTimer["timerAmount"] ? false : true
+          setTimer(prevTimer => ({
 
-        }));
+            ...prevTimer,
+            [id]: {
+              ...prevTimer[id],
+              "timeProgress": prevTimer[id]["timeProgress"] + 1000,
+              "timerStatus": prevTimer[id]["timeProgress"] + 1000 >= prevTimer[id]["timerAmount"] ? false : true
+            }
+
+          }));
+
+        }
 
       }
 
-    }
+    });
   
   }, [Time]);
 

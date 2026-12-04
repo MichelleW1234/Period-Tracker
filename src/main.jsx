@@ -7,17 +7,18 @@ import { EventInformerProvider } from './providers/EventInformer/EventInformerPr
 import { TaskProvider } from './providers/Task/TaskProvider.jsx';
 import { TaskInformerProvider } from './providers/TaskInformer/TaskInformerProvider.jsx';
 import { TimeProvider } from './providers/Time/TimeProvider.jsx';
-import { TrashProvider } from './providers/Trash/TrashProvider.jsx'
 import { TimerProvider } from './providers/Timer/TimerProvider.jsx';
 import { StickyNotesProvider } from './providers/StickyNotes/StickyNotesProvider.jsx';
+import { TimerInformerProvider } from './providers/TimerInformer/TimerInformerProvider.jsx';
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <TimeProvider>
       <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider>
-        <EventInformerProvider><TaskInformerProvider><TrashProvider>
+        <TimerInformerProvider><EventInformerProvider><TaskInformerProvider>
           <App />
-        </TrashProvider></TaskInformerProvider></EventInformerProvider>
+        </TaskInformerProvider></EventInformerProvider></TimerInformerProvider>
       </TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
     </TimeProvider>
   </StrictMode>

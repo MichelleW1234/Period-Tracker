@@ -172,15 +172,27 @@
     
 }
 
-.timerClock{
 
+
+.timers{
+
+  max-height: 40vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   position: absolute;
   bottom: 10rem;
   left: 5rem;
+  overflow-y: auto;
 
-  background-color: rgba(134, 156, 255, 0.75);
-  padding: 2rem;
+  gap: 3rem;
+  padding: 4rem;
+  border-radius: 25px;
+
+  background-color: rgb(234, 242, 255);
+  border-bottom: 0.5rem solid black;
+  border-left: 0.5rem solid black;
+  box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
 
 }
-
-

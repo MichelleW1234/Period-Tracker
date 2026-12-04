@@ -1,10 +1,36 @@
 
 import { useStickyNotes } from "../../../providers/StickyNotes/UseStickyNotes.jsx";
 
+import { useState } from "react";
+
+import "./OpenNote.css";
+
+
+
 function OpenNote({ noteOpened, setNoteOpened }) {
 
     const { StickyNotes, setStickyNotes } = useStickyNotes();
+
+    const [note, setNote] = useState(noteOpened in StickyNotes ? StickyNotes[noteOpened]["note"] : "");
+    const [title, setTitle] = useState(noteOpened in StickyNotes ? StickyNotes[noteOpened]["title"] : "Untitled");
     
+
+    const saveNote = () => {
+
+        setStickyNotes(prev => ({
+            ...prev,
+
+            [noteOpened]: {
+                "title": title,
+                "note": note,
+                "date": new Date().toLocaleString()
+            }
+
+        }));
+
+        setNoteOpened(-1);
+
+    }
 
     return (
 
@@ -12,44 +38,32 @@ function OpenNote({ noteOpened, setNoteOpened }) {
 
             <div className="content">
 
-                <textarea 
-                    type="text"
-                    value={StickyNotes[noteOpened]["title"]}
-                    onChange={(e) => {setStickyNotes(prev => ({
-                        ...prev,
-                        [noteOpened]: {
-                            ...prev[noteOpened],
-                            "title": e.target.value
-                        }
-                    }))}}
-                    placeholder="Type your note here..."
-                />
+                <div className="stickyNoteBox">
 
-                <textarea 
-                    type="text"
-                    value={StickyNotes[noteOpened]["note"]}
-                    onChange={(e) => {setStickyNotes(prev => ({
-                        ...prev,
-                        [noteOpened]: {
-                            ...prev[noteOpened],
-                            "note": e.target.value
-                        }
-                    }))}}
-                    placeholder="Type your note here..."
-                />
+                    <h2>Title: </h2>
+                    <textarea 
+                        className="title"
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        placeholder="Untitled"
+                    />
 
-                <button onClick={() => {
+                    <h2>Content: </h2>
+                    <textarea 
+                        className="note"
+                        type="text"
+                        value={note}
+                        onChange={(e) => setNote(e.target.value)}
+                        placeholder="Type your note here..."
+                    />
 
-                    setNoteOpened(-1);
-                    setStickyNotes(prev => ({
-                        ...prev,
-                        [noteOpened]: {
-                            ...prev[noteOpened],
-                            "date": new Date().toLocaleString()
-                        }
-                    }))
+                    <div className="buttonrow">
+                        <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit</button>
+                        <button className="buttonActive" onClick={() => saveNote()}>Save</button>
+                    </div>
 
-                }}>Close</button>
+                </div>
 
             </div>
 

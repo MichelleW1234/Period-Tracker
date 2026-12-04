@@ -5,6 +5,8 @@ import { useStickyNotes } from "../../providers/StickyNotes/UseStickyNotes.jsx";
 import OpenNote from "./StickyNotesPageComponents/OpenNote.jsx";
 
 import "./StickyNotes.css";
+import { buttonClickKey, deleteEntryKey } from "../../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 
 
 function StickyNotes (){
@@ -12,29 +14,11 @@ function StickyNotes (){
     const {StickyNotes, setStickyNotes} = useStickyNotes();
 
     const [noteOpened, setNoteOpened] = useState(-1);
-    const [note, setNote] = useState("");
-    const [title, setTitle] = useState("Untitled");
-
-    const createNewNote = () => {
-
-        setStickyNotes(prev => ({
-            ...prev,
-
-            [crypto.randomUUID()]: {
-                "title": title,
-                "note": note,
-                "date": new Date().toLocaleString()
-            }
-
-        }));
-
-        setNote("");
-        setTitle("Untitled");
-
-    };
 
 
     const deleteNote = (id) => {
+
+        helpers_Player_UIIndicatorSounds(deleteEntryKey);
 
         setStickyNotes(prev => {
 
@@ -57,47 +41,44 @@ function StickyNotes (){
 
             <div className="content">
 
-                <div className="stickyNotesContainer">
-    
-                    {Object.entries(StickyNotes).map(([id, note]) => (
+                {Object.keys(StickyNotes).length === 0 ? (
+                        
+                    <div className="blankbox">
+                        <h2>
+                            Your notes appear here.
+                        </h2>
+                    </div>
+                
+                ) : (
 
-                        <div key={id} className="stickyNote">
+                    <div className="stickyNotesContainer">
+        
+                        {Object.entries(StickyNotes).sort((a, b) => new Date(b[1]["date"]) - new Date(a[1]["date"])).map(([id, note]) => (
 
-                            <h2>{note["title"]}</h2>
-                            <h3>Last opened: {note["date"]}</h3>
+                            <div key={id} className="stickyNote">
 
-                            <div className="buttonrow">
-                                <button className = "deleteButton" onClick={() => setNoteOpened(id)}> View </button>
-                                <button className = "deleteButton" onClick = {() => deleteNote(id)}>X</button>
+                                <h2>{note["title"]}</h2>
+                                <h3>Last saved: {note["date"]}</h3>
+                                <p>{note["note"].slice(0, 20)}...</p>
+
+                                <div className="buttonrow">
+                                    <button className = "deleteButton" onClick={() => setNoteOpened(id)}> View </button>
+                                    <button className = "deleteButton" onClick = {() => deleteNote(id)}>X</button>
+                                </div>
+
                             </div>
+                        ))}
 
-                        </div>
-                    ))}
+                    </div>
 
-                </div>
+                )}
 
-                <div className="taskBox">
-                    <h2>Title: </h2>
-
-                    <textarea 
-                        type="text"
-                        value={title}
-                        onChange={(e) => {setTitle(e.target.value)}}
-                        placeholder="Untitled"
-                    />
-
-                    <h2>Content: </h2>
-
-                    <textarea 
-                        type="text"
-                        value={note}
-                        onChange={(e) => {setNote(e.target.value)}}
-                        placeholder="Type your note here..."
-                    />
-
+                <button className="buttonActive" onClick = {() => {
                     
-                    <button className = "buttonActive" onClick = {() => createNewNote()}>Create New Note</button>
-                </div>
+                    helpers_Player_UIIndicatorSounds(buttonClickKey);
+                    setNoteOpened(crypto.randomUUID());
+                
+                }}>+</button>
 
             </div>
 
