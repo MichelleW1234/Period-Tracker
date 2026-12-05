@@ -50,9 +50,21 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent}) {
 
         });
 
-        setEventInformer(prev => 
-            prev.filter(item => item["id"] !== id)
-        );
+        setEventInformer(prev => {
+
+            const copy = [...prev];
+
+            if (copy.includes(id)){
+
+                return copy.filter(item => item !== id);
+
+            } else {
+
+                return copy;
+
+            }
+            
+        });
 
     }
 
@@ -85,6 +97,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent}) {
             };
 
             return copy;
+
         });
 
     };

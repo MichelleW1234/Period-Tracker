@@ -100,17 +100,22 @@ function EditingFlag({event, setEvent, setTab}) {
           }
       }));
 
-      if (newStart - event["remind"] > Time){
 
-        setEventInformer(prev => {
+      setEventInformer(prev => {
 
-          const copy = [...prev];
-          const newArray = copy.filter(item => item !== event["id"]);
-          return newArray;
+        const copy = [...prev];
 
-        });
+        if (copy.includes(event["id"]) && (newStart - event["remind"] > Time)){
 
-      }
+          return copy.filter(item => item !== event["id"]);
+
+        } else {
+
+          return copy;
+
+        }
+
+      });
 
     }
 
