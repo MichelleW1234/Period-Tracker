@@ -1,5 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useRef} from "react";
+
 import { useTime } from "../Time/UseTime.jsx";
+import { useTask } from "../Task/UseTask.jsx";
 
 import { TaskInformer_Context } from "./TaskInformerContext.jsx";
 
@@ -10,40 +12,72 @@ import { taskNotificationKey } from "../../constants.js";
 export function TaskInformerProvider ({ children }) {
 
     const {dayNow} = useTime();
+    const {Task, setTask} = useTask();
 
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
             const bound_Sequence_TaskInformerStored = JSON.parse(localStorage.getItem("TaskInformer"));
-            return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : {"date": dayNow, "cleared": false};
+            return bound_Sequence_TaskInformerStored ? bound_Sequence_TaskInformerStored : [];
         } catch {
-            return {"date": dayNow, "cleared": false};
+            return [];
         }
     });
 
-    const currentTaskInformer = useMemo(() => {
 
-        return (
-            TaskInformer["date"] !== dayNow
-                ? { "date": dayNow, "cleared": false }
-                : TaskInformer
-        )
-        
-    }, [TaskInformer, dayNow]);
+    const TaskRef = useRef(Task);
+
+    useEffect(() => {
+        TaskRef.current = Task;
+    }, [Task]);
+
 
     useEffect(() => {
 
-        if (currentTaskInformer["cleared"] === false) {
+        //TODO!!!!
+
+        const newAdditions = Object.entries(TaskRef.current)
+                        .filter(([, task]) =>
+                            task["remind"] === true &&
+                            task["reminderTriggered"] === false &&
+                            task["date"] === dayNow
+                        )
+                        .map(([id]) => id);
+
+        if (newAdditions.length > 0){
+
             helpers_Player_UIIndicatorSounds(taskNotificationKey);
+
         }
 
-    }, [currentTaskInformer]);
+        setTask(prev => {
+
+            let copy = structuredClone(prev);
+
+            Object.entries(copy).forEach(([id, task]) => {
+
+                if (newAdditions.includes(id)){
+
+                    task["reminderTriggered"] = true;
+
+                }
+                
+            });
+
+            return copy;
+
+        });
+
+        setTaskInformer(prev => [...prev, ...newAdditions.filter(id => !prev.includes(id))]);
+
+    }, [dayNow, setTask]);
+
 
     useEffect(() => {
-        localStorage.setItem("TaskInformer", JSON.stringify(currentTaskInformer));
-    }, [currentTaskInformer]);
+        localStorage.setItem("TaskInformer", JSON.stringify(TaskInformer));
+    }, [TaskInformer]);
 
     return (
-        <TaskInformer_Context.Provider value={{ TaskInformer: currentTaskInformer, setTaskInformer }}>
+        <TaskInformer_Context.Provider value={{ TaskInformer, setTaskInformer }}>
             {children}
         </TaskInformer_Context.Provider>
     );

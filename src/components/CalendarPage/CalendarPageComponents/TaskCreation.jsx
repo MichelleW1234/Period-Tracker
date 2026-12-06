@@ -2,13 +2,16 @@ import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 import { confirmedCreationKey, buttonClickKey } from "../../../constants.js";
 
 import {useTask} from "../../../providers/Task/UseTask.jsx";
-import {useTaskInformer} from "../../../providers/TaskInformer/UseTaskInformer.jsx";
+import { useTime } from "../../../providers/Time/UseTime.jsx";
+import { useTaskInformer } from "../../../providers/TaskInformer/UseTaskInformer.jsx";
 
 
-function TaskCreation({ newTask, setNewTask, setTab, currentDate}) {
+
+function TaskCreation({ newTask, setNewTask, setTab}) {
 
     const {Task, setTask} = useTask();
     const {TaskInformer, setTaskInformer} = useTaskInformer();
+    const {dayNow} = useTime();
 
 
     const addTask = () => {
@@ -17,19 +20,32 @@ function TaskCreation({ newTask, setNewTask, setTab, currentDate}) {
 
         setTask(prev => ({
             ...prev,
-            [crypto.randomUUID()]: {
-                "date": currentDate,
-                "title": newTask,
-                "status": false
+            [newTask["id"] === -1 ? crypto.randomUUID() : newTask["id"]]: {
+                "date": newTask["date"],
+                "title": newTask["title"] !== "" ? newTask["title"] : "Untitled",
+                "remind": newTask["remind"],
+                "reminderTriggered": newTask["date"] > dayNow ? false : newTask["remind"],
+                "status": newTask["status"]
             }
         }));
 
-        setTaskInformer(prev => ({
-            ...prev,
-            ["cleared"]: false
-        }));
+        setTaskInformer(prev => {
 
-        setNewTask("Untitled");
+            const copy = [...prev];
+
+            if (copy.includes(newTask["id"]) && (newTask["date"] > dayNow)){
+
+                return copy.filter(item => item !== newTask["id"]);
+
+            } else {
+
+                return copy;
+
+            }
+
+        });
+
+        setNewTask({});
 
     }
 
@@ -43,16 +59,21 @@ function TaskCreation({ newTask, setNewTask, setTab, currentDate}) {
 
             <textarea 
                 type="text"
-                value={newTask}
-                onChange={(e) => {setNewTask(e.target.value)}}
+                value={newTask.title}
+                onChange={(e) => {setNewTask({...newTask, "title": e.target.value})}}
                 placeholder="Untitled"
             />
+
+            <label>
+                <input type="checkbox" checked = {newTask["remind"]} onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} />
+                Remind me on the day
+            </label>
 
             <div className="buttonrow">
                 <button className="buttonActive" onClick = {() => {
 
                     helpers_Player_UIIndicatorSounds(buttonClickKey);
-                    setNewTask("Untitled");
+                    setNewTask({});
                     setTab(0);
 
                 }}>Cancel</button>
@@ -60,7 +81,6 @@ function TaskCreation({ newTask, setNewTask, setTab, currentDate}) {
                 <button className="buttonActive" onClick = {() => {
                     
                     addTask();
-                    setNewTask("Untitled");
                     setTab(0);
                     
                 }}>Confirm and Save Task</button>

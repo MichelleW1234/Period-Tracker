@@ -24,15 +24,14 @@ function Timerscreen (){
 
         helpers_Player_UIIndicatorSounds(buttonClickKey);
 
-        const oldTimerStatus = Timer[id]["timerStatus"];
-
         setTimer(prev =>({
 
             ...prev,
             [id] : {
                 ...prev[id], 
                 "timeProgress": 0, 
-                "timerStatus": false
+                "timerStatus": false,
+                "alarmTriggered" : false
             }
         
         }));
@@ -41,7 +40,7 @@ function Timerscreen (){
 
             const copy = [...prev];
             
-            if (oldTimerStatus === true) {
+            if (copy.includes(id)) {
                 return copy.filter(item => item !== id);
             } else {
                 return copy;
@@ -56,14 +55,12 @@ function Timerscreen (){
 
         helpers_Player_UIIndicatorSounds(buttonClickKey);
 
-        const oldTimerStatus = Timer[id]["timerStatus"];
-
         setTimer(prevTimer => ({
 
           ...prevTimer,
             [id]: {
                 ...prevTimer[id],
-                "timerStatus": !oldTimerStatus
+                "timerStatus": !prevTimer[id]["timerStatus"]
             }
 
         }));
@@ -72,7 +69,7 @@ function Timerscreen (){
 
             const copy = [...prev];
             
-            if (oldTimerStatus === true) {
+            if (copy.includes(id)) {
                 return copy.filter(item => item !== id);
             } else {
                 return [...prev, id];
@@ -141,8 +138,28 @@ function Timerscreen (){
                                 <h3>Time Left:</h3>
                                 <h3>{new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h3>
                                 <div className="buttonrow">
-                                    <button className = "deleteButton" onClick = {() => resetTimer(id)}> &#x21BB; </button>
-                                    <button className = "deleteButton" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
+
+                                    {Timer[id]["timeProgress"] > 0 ? (
+
+                                        <button className = "deleteButton" onClick = {() => resetTimer(id)}> &#x21BB; </button>
+
+                                    ) : (
+
+                                        <button className = "deleteButtonInactive"> &#x21BB; </button>
+
+                                    )}
+                                    
+
+                                    {Timer[id]["timeProgress"] < Timer[id]["timeAmount"] ? (
+
+                                        <button className = "deleteButton" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
+
+                                    ) : (
+
+                                        <button className = "deleteButtonInactive">  {"\u25B6"} </button>
+
+                                    )}
+
                                     <button className = "deleteButton" onClick = {() => deleteTimer(id)}> X </button>
                                 </div>
                             </div>

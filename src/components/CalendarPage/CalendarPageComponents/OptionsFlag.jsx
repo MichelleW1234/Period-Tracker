@@ -15,7 +15,7 @@ import "./OptionsFlag.css";
 function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
 
     const [tab, setTab] = useState(0);
-    const [newTask, setNewTask] = useState("Untitled");
+    const [newTask, setNewTask] = useState({});
     const [event, setEvent] = useState({});
 
 
@@ -45,6 +45,7 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
                         holiday={holiday}
                         setTab={setTab}
                         setEvent={setEvent}
+                        setNewTask = {setNewTask}
                     />
 
                 ) : tab === 1 ? (
@@ -61,7 +62,6 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
                         newTask={newTask}
                         setNewTask={setNewTask}
                         setTab={setTab}
-                        currentDate={currentDate}
                     />
 
                 )}

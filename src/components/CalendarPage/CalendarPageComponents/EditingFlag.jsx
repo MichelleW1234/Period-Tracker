@@ -81,7 +81,7 @@ function EditingFlag({event, setEvent, setTab}) {
             "endDate": newEnd,
             "title": event["title"] === "" ? "Untitled" : event["title"],
             "remind": event["remind"],
-            "reminderTriggered": event["reminderTriggered"],
+            "reminderTriggered": false,
             "details" : event["details"]
         }
       }));
@@ -95,7 +95,7 @@ function EditingFlag({event, setEvent, setTab}) {
             "endDate": newEnd,
             "title": event["title"] === "" ? "Untitled" : event["title"],
             "remind": event["remind"],
-            "reminderTriggered": event["reminderTriggered"],
+            "reminderTriggered": newStart - event["remind"] > Time ? false : event["reminderTriggered"],
             "details" : event["details"]
           }
       }));

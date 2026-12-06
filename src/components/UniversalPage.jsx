@@ -28,13 +28,6 @@ function UniversalPage() {
     const {Timer, setTimer} = useTimer();
     const {TimerInformer, setTimerInformer} = useTimerInformer();
 
-
-    const tasksToday = [...new Set(Object.values(Task).filter(task => task["date"] <= dayNow && task["status"] === false).map(task => task["date"]))]
-                    .map(date => ({
-                        date: date,
-                        length: Object.values(Task).filter(task => task["date"] === date && task["status"] === false).length
-                    }));
-
     const [currentTab, setCurrentTab] = useState(0);
 
     
@@ -95,53 +88,53 @@ function UniversalPage() {
 
                         <div key = {index} className="navigationalElement outerShell">
 
-                        <div className="eventListCard">
+                            <div className="eventListCard">
 
-                            <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
-                            
-                            {PeriodData[id]["remind"] === 0 ? (
-                            
-                                <h2> Reminder Scheduled: right now</h2>
+                                <h1> {PeriodData[id]["title"].length > 50 ? PeriodData[id]["title"].slice(0, 50) + "..." : PeriodData[id]["title"]}</h1>
+                                
+                                {PeriodData[id]["remind"] === 0 ? (
+                                
+                                    <h2> Reminder Scheduled: right now</h2>
 
-                            ) : PeriodData[id]["remind"] === 1800000 ? (
+                                ) : PeriodData[id]["remind"] === 1800000 ? (
 
-                                <h2> Reminder Scheduled: in 30 minutes</h2>
-                            
-                            ) : PeriodData[id]["remind"] === 3600000 ? (
+                                    <h2> Reminder Scheduled: in 30 minutes</h2>
+                                
+                                ) : PeriodData[id]["remind"] === 3600000 ? (
 
-                                <h2> Reminder Scheduled: in 1 hour</h2>
+                                    <h2> Reminder Scheduled: in 1 hour</h2>
 
-                            ) : (
+                                ) : (
 
-                                <h2> Reminder Scheduled: in 1 day</h2>
+                                    <h2> Reminder Scheduled: in 1 day</h2>
 
-                            )}
-                            
-                            <h2> 
-                            Starts: {new Date(PeriodData[id]["startDate"]).toLocaleString("en-US", {
-                                                        month: "long",
-                                                        day: "numeric",
-                                                        year: "numeric",
-                                                        hour: "numeric",
-                                                        minute: "2-digit"
-                                                    })}
-                            </h2>
-                            
-                            <h2> Details: {PeriodData[id]["details"]} </h2>
+                                )}
+                                
+                                <h2> 
+                                Starts: {new Date(PeriodData[id]["startDate"]).toLocaleString("en-US", {
+                                                            month: "long",
+                                                            day: "numeric",
+                                                            year: "numeric",
+                                                            hour: "numeric",
+                                                            minute: "2-digit"
+                                                        })}
+                                </h2>
+                                
+                                <h2> Details: {PeriodData[id]["details"]} </h2>
 
-                        </div>
+                            </div>
 
-                        <button className="deleteButton" onClick={() => {
+                            <button className="deleteButton" onClick={() => {
 
-                            helpers_Player_UIIndicatorSounds(deleteEntryKey);
+                                helpers_Player_UIIndicatorSounds(deleteEntryKey);
 
-                            setEventInformer(prev => {
-                                let copy = [...prev];
-                                copy.splice(index, 1);
-                                return copy;
-                            });
-                            
-                        }}> X </button>
+                                setEventInformer(prev => {
+                                    let copy = [...prev];
+                                    copy.splice(index, 1);
+                                    return copy;
+                                });
+                                
+                            }}> X </button>
                             
                         </div>
 
@@ -156,56 +149,40 @@ function UniversalPage() {
             )}
 
 
-            {TaskInformer["cleared"] === false ? (
+            {TaskInformer.length > 0 ? (
 
                 <div className="tasks">
 
-                    <div className="outerShell">
+                    <h1>Your Tasks:</h1>
 
-                        <div className="todoListCard">
+                    {TaskInformer.map((id, index) => (
 
-                            {tasksToday.length === 0 ? (
+                        <div key = {index}>
 
-                                <h1 key = {tasksToday} className="navigationalElement"> You have no pending tasks. </h1>
+                            <h1> {Task[id]["title"].length > 50 ? Task[id]["title"].slice(0, 50) + "..." : Task[id]["title"]}</h1>
+                            <h2> Task for: {new Date(Task[id]["date"]).toLocaleString("en-US", {
+                                                month: "long",
+                                                day: "numeric",
+                                                year: "numeric"
+                                            })}</h2>
 
-                            ) : (
+                            <button className="deleteButton" onClick = {() => {
+                        
+                                helpers_Player_UIIndicatorSounds(deleteEntryKey);
                                 
-                                <>
+                                setTaskInformer(prev => {
 
-                                    <h1> You have: </h1>
+                                    let copy = [...prev];
+                                    copy.splice(index, 1);
+                                    return copy;
 
-                                    <div className="todoTaskList">
-                                    {tasksToday.map((item, index) => (
-                                        <h2 key={index} className="navigationalElement">
-                                        &bull; {item["length"]} pending task(s) for {new Date(item["date"]).toLocaleDateString("en-US", {
-                                                                                            month: "long",
-                                                                                            day: "numeric",
-                                                                                            year: "numeric"
-                                                                                        })}.
-                                        </h2>
-                                    ))}
-                                    </div>
+                                });
                                 
-                                </>
-                            
-                            )}
+                            }}> X </button>
 
                         </div>
 
-                        <button className="deleteButton" onClick = {() => {
-                    
-                            helpers_Player_UIIndicatorSounds(deleteEntryKey);
-                            
-                            setTaskInformer(prev => ({
-
-                                ...prev,
-                                ["cleared"]: true
-
-                            }));
-                            
-                        }}> X </button>
-
-                    </div>
+                    ))}
 
                 </div>
 
@@ -221,24 +198,24 @@ function UniversalPage() {
 
                     {TimerInformer.map((id) => (
 
-                        Timer[id]["timerStatus"] === true ? (
+                        <div key={id} className="timer">
+                            <h1>Time is up!!!</h1>
+                            <h2>Timer Set For: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                            <h2>Time Since Done: {new Date(Timer[id]["timeProgress"] - Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                            <button className = "deleteButton" onClick = {() => {
+                            
+                                helpers_Player_UIIndicatorSounds(deleteEntryKey);
 
-                            <div key={id} className="timer">
-                                <h2>Timer Set For: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
-                                <h2>Amount Left: {new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h2>
-                                <button className = "deleteButton" onClick = {() => {
-                                
-                                    helpers_Player_UIIndicatorSounds(deleteEntryKey);
-                                    setTimerInformer(prev => prev.filter(item => item !== id));
+                                setTimerInformer(prev => {
 
-                                }}>X</button>
-                            </div>
+                                    let copy = [...prev];
+                                    copy.splice(index, 1);
+                                    return copy;
 
-                        ) : (
+                                });
 
-                            null
-
-                        )
+                            }}>X</button>
+                        </div>
 
                     ))}
 

@@ -1,8 +1,9 @@
 import { useState } from "react";
+
 import { useTimer } from "../../../providers/Timer/UseTimer.jsx";
+
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 import { buttonClickKey, selectKey } from "../../../constants.js";
-import {useTimerInformer} from "../../../providers/TimerInformer/UseTimerInformer.jsx";
 
 import "./NewTimer.css";
 
@@ -11,7 +12,6 @@ import "./NewTimer.css";
 function NewTimer({setTimerOpened}) {
 
     const {Timer, setTimer} = useTimer();
-    const {TimerInformer, setTimerInformer} = useTimerInformer();
     
     const [hours, setHours] = useState(0);
     const [minutes, setMinutes] = useState(60);
@@ -33,12 +33,11 @@ function NewTimer({setTimerOpened}) {
             [newId] : {
                 "timerAmount": addedTime,
                 "timeProgress": 0, 
-                "timerStatus": true
+                "timerStatus": true,
+                "alarmTriggered" : false
             }
         
         }));
-
-        setTimerInformer(prev => [...prev, newId]);
 
         setTimerOpened(false);
 
@@ -63,7 +62,24 @@ function NewTimer({setTimerOpened}) {
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
-                            setHours(e.target.value);
+
+                            //TODO!!!!
+
+
+                            setHours(() => {
+
+                                const value = e.target.value;
+                                if (value < 0){
+
+                                    return 1;
+
+                                } else {
+
+                                    return value;
+
+                                }
+
+                            });
 
                         }}
                     />
@@ -79,7 +95,29 @@ function NewTimer({setTimerOpened}) {
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
-                            setMinutes(e.target.value);
+
+                            //TODO!!!!
+
+
+                            setMinutes(() => {
+
+                                const value = e.target.value;
+
+                                if (value < 0){
+
+                                    return 0;
+
+                                } else if (value > 59){
+
+                                    return 59;
+
+                                } else {
+
+                                    return value;
+
+                                }
+
+                            });
 
                         }}
                     />
@@ -88,14 +126,34 @@ function NewTimer({setTimerOpened}) {
                     <input 
                         className="input"
                         type="number"
-                        min="0"
+                        min="1"
                         max="59"
                         step="1"
                         value={seconds}
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
-                            setSeconds(e.target.value);
+
+                            //TODO!!!!
+
+                            setSeconds(() => {
+
+                                const value = e.target.value;
+                                if (value < 1){
+
+                                    return 1;
+
+                                } else if (value > 59){
+
+                                    return 59;
+
+                                } else {
+
+                                    return value;
+
+                                }
+
+                            });
 
                         }}
                     />
