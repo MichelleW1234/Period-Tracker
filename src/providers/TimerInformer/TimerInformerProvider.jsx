@@ -4,6 +4,9 @@ import { TimerInformer_Context } from "./TimerInformerContext.jsx";
 
 import {useTimer} from "../Timer/UseTimer.jsx";
 
+import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { taskNotificationKey } from "../../constants.js";
+
 
 export function TimerInformerProvider ({ children }) {
 
@@ -19,43 +22,43 @@ export function TimerInformerProvider ({ children }) {
     });
 
 
-    //TODO!!!!
-
-
-    /**
-
     useEffect(() => {
 
         const newAdditions = Object.entries(Timer)
-                        .filter(([, timer]) =>
-                            timer["timerStatus"] === true &&
-                            timer["timerProgress"] >= timer["timerAmount"]
+                        .filter(([id, timer]) =>
+                            timer["timeProgress"] === timer["timerAmount"] &&
+                            timer["alarmTriggered"] === false &&
+                            !TimerInformer.includes(id)
                         )
                         .map(([id]) => id);
 
-        setTimer(prev => {
+        if (newAdditions.length > 0){
+        
+            helpers_Player_UIIndicatorSounds(taskNotificationKey);
 
-            let copy = structuredClone(prev);
+            setTimer(prev => {
 
-            Object.entries(copy).forEach(([id, timer]) => {
+                let copy = structuredClone(prev);
 
-                if (newAdditions.includes(id)){
+                Object.entries(copy).forEach(([id, timer]) => {
 
-                    timer["alarmTriggered"] = true;
+                    if (newAdditions.includes(id)){
 
-                }
-                
+                        copy[id]["alarmTriggered"] = true;
+
+                    }
+
+                });
+
+                return copy;
+
             });
 
-            return copy;
+            setTimerInformer(prev => [...prev, ...newAdditions]);
 
-        });
+        }
 
-        setTimerInformer(prev => [...prev, ...newAdditions.filter(id => !prev.includes(id))]);
-
-    }, [Timer, setTimer]);
-    **/
-
+    }, [Timer]);
 
 
     useEffect(() => {

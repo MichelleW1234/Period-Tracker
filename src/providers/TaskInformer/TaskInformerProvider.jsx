@@ -33,43 +33,43 @@ export function TaskInformerProvider ({ children }) {
 
     useEffect(() => {
 
-        //TODO!!!!
-
         const newAdditions = Object.entries(TaskRef.current)
-                        .filter(([, task]) =>
+                        .filter(([id, task]) =>
                             task["remind"] === true &&
                             task["reminderTriggered"] === false &&
-                            task["date"] === dayNow
+                            task["date"] === dayNow &&
+                            !TaskInformer.includes(id)
                         )
                         .map(([id]) => id);
+
 
         if (newAdditions.length > 0){
 
             helpers_Player_UIIndicatorSounds(taskNotificationKey);
 
-        }
+            setTask(prev => {
 
-        setTask(prev => {
+                let copy = structuredClone(prev);
 
-            let copy = structuredClone(prev);
+                Object.entries(copy).forEach(([id, task]) => {
 
-            Object.entries(copy).forEach(([id, task]) => {
+                    if (newAdditions.includes(id)){
 
-                if (newAdditions.includes(id)){
+                        copy[id]["reminderTriggered"] = true;
 
-                    task["reminderTriggered"] = true;
+                    }
+                    
+                });
 
-                }
-                
+                return copy;
+
             });
 
-            return copy;
+            setTaskInformer(prev => [...prev, ...newAdditions]);
 
-        });
+        }
 
-        setTaskInformer(prev => [...prev, ...newAdditions.filter(id => !prev.includes(id))]);
-
-    }, [dayNow, setTask]);
+    }, [dayNow]);
 
 
     useEffect(() => {

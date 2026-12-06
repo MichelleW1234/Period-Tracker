@@ -72,7 +72,7 @@ function Timerscreen (){
             if (copy.includes(id)) {
                 return copy.filter(item => item !== id);
             } else {
-                return [...prev, id];
+                return copy;
             }
             
         });
@@ -150,7 +150,7 @@ function Timerscreen (){
                                     )}
                                     
 
-                                    {Timer[id]["timeProgress"] < Timer[id]["timeAmount"] ? (
+                                    {Timer[id]["timeProgress"] < Timer[id]["timerAmount"] ? (
 
                                         <button className = "deleteButton" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
 

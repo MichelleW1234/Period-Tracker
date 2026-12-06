@@ -18,9 +18,11 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
         helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
+        const newTaskId = newTask["id"] === -1 ? crypto.randomUUID() : newTask["id"];
+
         setTask(prev => ({
             ...prev,
-            [newTask["id"] === -1 ? crypto.randomUUID() : newTask["id"]]: {
+            [newTaskId]: {
                 "date": newTask["date"],
                 "title": newTask["title"] !== "" ? newTask["title"] : "Untitled",
                 "remind": newTask["remind"],
@@ -33,9 +35,13 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
             const copy = [...prev];
 
-            if (copy.includes(newTask["id"]) && (newTask["date"] > dayNow)){
+            if ((copy.includes(newTaskId) && !(newTask["remind"])) || (copy.includes(newTaskId) && (newTask["date"] > dayNow))){
 
-                return copy.filter(item => item !== newTask["id"]);
+                return copy.filter(item => item !== newTaskId);
+
+            } else if (!copy.includes(newTaskId) && (newTask["date"] === dayNow)){
+
+                return [...copy, newTaskId];
 
             } else {
 

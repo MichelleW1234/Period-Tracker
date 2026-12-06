@@ -53,7 +53,7 @@ function NewTimer({setTimerOpened}) {
                 <div className="timer">
                 
                     <h2>Hours: </h2>
-                    <input 
+                    <input
                         className="input"
                         type="number"
                         min="0"
@@ -62,24 +62,14 @@ function NewTimer({setTimerOpened}) {
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
+                            setHours(e.target.value);
 
-                            //TODO!!!!
+                        }}
+                        onBlur={() => {
 
-
-                            setHours(() => {
-
-                                const value = e.target.value;
-                                if (value < 0){
-
-                                    return 1;
-
-                                } else {
-
-                                    return value;
-
-                                }
-
-                            });
+                            if (hours === "" || Number(hours) < 0) {
+                                setHours(0);
+                            }
 
                         }}
                     />
@@ -95,29 +85,16 @@ function NewTimer({setTimerOpened}) {
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
+                            setMinutes(e.target.value);
 
-                            //TODO!!!!
+                        }}
+                        onBlur={() => {
 
-
-                            setMinutes(() => {
-
-                                const value = e.target.value;
-
-                                if (value < 0){
-
-                                    return 0;
-
-                                } else if (value > 59){
-
-                                    return 59;
-
-                                } else {
-
-                                    return value;
-
-                                }
-
-                            });
+                            if (minutes === "" || Number(minutes) < 0) {
+                                setMinutes(0);
+                            } else if (Number(minutes) > 59) {
+                                setMinutes(59);
+                            }
 
                         }}
                     />
@@ -133,27 +110,16 @@ function NewTimer({setTimerOpened}) {
                         onChange={(e) => {
                             
                             helpers_Player_UIIndicatorSounds(selectKey);
+                            setSeconds(e.target.value);
 
-                            //TODO!!!!
+                        }}
+                        onBlur={() => {
 
-                            setSeconds(() => {
-
-                                const value = e.target.value;
-                                if (value < 1){
-
-                                    return 1;
-
-                                } else if (value > 59){
-
-                                    return 59;
-
-                                } else {
-
-                                    return value;
-
-                                }
-
-                            });
+                            if (seconds === "" || Number(seconds) < 1) {
+                                setSeconds(1);
+                            } else if (Number(seconds) > 59) {
+                                setSeconds(59);
+                            }
 
                         }}
                     />

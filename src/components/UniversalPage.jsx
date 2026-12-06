@@ -196,12 +196,11 @@ function UniversalPage() {
 
                 <div className="timers">
 
-                    {TimerInformer.map((id) => (
+                    {TimerInformer.map((id, index) => (
 
                         <div key={id} className="timer">
                             <h1>Time is up!!!</h1>
                             <h2>Timer Set For: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
-                            <h2>Time Since Done: {new Date(Timer[id]["timeProgress"] - Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h2>
                             <button className = "deleteButton" onClick = {() => {
                             
                                 helpers_Player_UIIndicatorSounds(deleteEntryKey);

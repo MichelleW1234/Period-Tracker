@@ -34,11 +34,12 @@ export function EventInformerProvider ({ children }) {
     const CheckReminders = useCallback(() => { 
 
         const newAdditions = Object.entries(PeriodDataRef.current)
-                        .filter(([, event]) =>
+                        .filter(([id, event]) =>
                             event["remind"] !== -1 &&
                             event["reminderTriggered"] === false &&
                             Math.floor((event["startDate"] - event["remind"]) / 60000) <= currentTime &&
-                            Math.floor((event["startDate"] - event["remind"]) / 60000) > currentTime - 1
+                            Math.floor((event["startDate"] - event["remind"]) / 60000) > currentTime - 1 &&
+                            !EventInformer.includes(id)
                         )
                         .map(([id]) => id);
 
@@ -46,29 +47,29 @@ export function EventInformerProvider ({ children }) {
 
             helpers_Player_UIIndicatorSounds(eventNotificationKey);
 
-        }
+            setPeriodData(prev => {
 
-        setPeriodData(prev => {
+                let copy = structuredClone(prev);
 
-            let copy = structuredClone(prev);
+                Object.entries(copy).forEach(([id, event]) => {
 
-            Object.entries(copy).forEach(([id, event]) => {
+                    if (newAdditions.includes(id)){
 
-                if (newAdditions.includes(id)){
+                        copy[id]["reminderTriggered"] = true;
 
-                    event["reminderTriggered"] = true;
+                    }
+                    
+                });
 
-                }
-                
+                return copy;
+
             });
 
-            return copy;
+            setEventInformer(prev => [...prev, ...newAdditions]);
 
-        });
+        }
 
-        setEventInformer(prev => [...prev, ...newAdditions.filter(id => !prev.includes(id))]);
-
-    }, [currentTime, setPeriodData]);
+    }, [currentTime]);
 
     // Run the reminder check when the minute changes.
     useEffect(() => {
