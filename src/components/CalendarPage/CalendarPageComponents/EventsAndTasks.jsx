@@ -15,7 +15,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
     const {setEventInformer} = useEventInformer();
     const {TaskInformer, setTaskInformer} = useTaskInformer();
     const {Task, setTask} = useTask();
-    const {Time} = useTime();
+    const {Time, dayNow} = useTime();
 
 
     const thisDateEvents = Object.fromEntries(
@@ -106,12 +106,14 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
         helpers_Player_UIIndicatorSounds(selectKey);
 
+        const prevStatus = Task[id]["status"];
+
         setTask(prev => {
             let copy = { ...prev };
 
             copy[id] = {
                 ...prev[id],
-                status: !prev[id].status
+                status: !prevStatus
             };
 
             return copy;
@@ -125,6 +127,10 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
             if (copy.includes(id)){
 
                 return copy.filter(item => item !== id);
+
+            } else if (prevStatus && Task[id]["remind"] && dayNow === Task[id]["date"]){
+
+                return [...copy, id];
 
             } else {
 

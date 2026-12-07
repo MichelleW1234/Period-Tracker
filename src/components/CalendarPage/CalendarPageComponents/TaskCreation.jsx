@@ -1,5 +1,5 @@
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { confirmedCreationKey, buttonClickKey } from "../../../constants.js";
+import { confirmedCreationKey, buttonClickKey, selectKey } from "../../../constants.js";
 
 import {useTask} from "../../../providers/Task/UseTask.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
@@ -66,7 +66,13 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
             <textarea 
                 type="text"
                 value={newTask.title}
-                onChange={(e) => {setNewTask({...newTask, "title": e.target.value})}}
+                onChange={(e) => {
+
+                    helpers_Player_UIIndicatorSounds(selectKey);
+
+                    setNewTask({...newTask, "title": e.target.value});
+
+                }}
                 placeholder="Untitled"
             />
 
