@@ -105,8 +105,6 @@ function EditingFlag({event, setEvent, setTab}) {
 
         const copy = [...prev];
 
-        // TODO: should i remove an event notification if the event no longer has a reminder (like I do for tasks) ????? 
-
         if (copy.includes(event["id"]) && (newStart - event["remind"] > Time)){
 
           return copy.filter(item => item !== event["id"]);

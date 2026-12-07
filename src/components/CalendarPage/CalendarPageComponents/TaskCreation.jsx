@@ -35,7 +35,7 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
             const copy = [...prev];
 
-            if ((copy.includes(newTaskId) && !(newTask["remind"])) || (copy.includes(newTaskId) && (newTask["date"] > dayNow))){
+            if (copy.includes(newTaskId) && (newTask["date"] > dayNow)){
 
                 return copy.filter(item => item !== newTaskId);
 
@@ -71,7 +71,12 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
             />
 
             <label>
-                <input type="checkbox" checked = {newTask["remind"]} onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} />
+                <input 
+                    type="checkbox" 
+                    checked = {newTask["remind"]} 
+                    onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} 
+                    disabled={newTask["date"] < dayNow}
+                />
                 Remind me on the day
             </label>
 
