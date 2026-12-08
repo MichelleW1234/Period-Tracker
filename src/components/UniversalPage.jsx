@@ -76,7 +76,7 @@ function UniversalPage() {
 
                     <h1> Your Reminders: </h1>
 
-                    {EventInformer.map((event, index) => (
+                    {EventInformer.slice().reverse().map((event, index) => (
 
                         <div key = {index} className="navigationalElement outerShell">
 
@@ -147,7 +147,7 @@ function UniversalPage() {
 
                     <h1>Your Tasks:</h1>
 
-                    {TaskInformer.map((task, index) => (
+                    {TaskInformer.slice().reverse().map((task, index) => (
 
                         <div key = {index}>
 
@@ -187,7 +187,7 @@ function UniversalPage() {
 
                 <div className="timers">
 
-                    {TimerInformer.map((timer, index) => (
+                    {TimerInformer.slice().reverse().map((timer, index) => (
 
                         <div key = {index} className="timer">
                             <h1>Time is up!!!</h1>
