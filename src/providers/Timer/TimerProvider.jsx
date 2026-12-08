@@ -2,7 +2,7 @@
   [{event start date, event end date, event title}]
 */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import { Timer_Context } from "./TimerContext.jsx";
 import { useTime } from "../Time/UseTime.jsx";
@@ -22,13 +22,19 @@ export function TimerProvider({ children }) {
   });
 
 
+  const TimerRef = useRef(Timer);
+
+  useEffect(() => {
+    TimerRef.current = Timer;
+  }, [Timer]);
+
   useEffect(() => {
 
-    Object.entries(Timer).forEach(([id, timer]) => {
+    Object.entries(TimerRef.current).forEach(([id, timer]) => {
 
-      if (Timer[id]["timerStatus"] === true){
+      if (TimerRef.current[id]["timerStatus"] === true){
       
-        if (Timer[id]["timeProgress"] < Timer[id]["timerAmount"] && Timer[id]["timerStatus"]) {
+        if (TimerRef.current[id]["timeProgress"] < TimerRef.current[id]["timerAmount"] && TimerRef.current[id]["timerStatus"]) {
 
           setTimer(prevTimer => ({
 

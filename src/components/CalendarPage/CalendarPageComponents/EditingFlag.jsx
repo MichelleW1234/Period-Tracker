@@ -1,7 +1,6 @@
 import {useState} from "react";
 
 import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
-import { useEventInformer } from "../../../providers/EventInformer/UseEventInformer.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
@@ -15,7 +14,6 @@ import "./EditingFlag.css";
 function EditingFlag({event, setEvent, setTab}) {
 
   const {setPeriodData} = usePeriodData();
-  const {setEventInformer} = useEventInformer();
   const {Time} = useTime();
 
   const [month, setMonth] = useState(new Date(event["start"]).getMonth());
@@ -99,23 +97,6 @@ function EditingFlag({event, setEvent, setTab}) {
             "details" : event["details"]
           }
       }));
-
-
-      setEventInformer(prev => {
-
-        const copy = [...prev];
-
-        if (copy.includes(event["id"]) && (newStart - event["remind"] > Time)){
-
-          return copy.filter(item => item !== event["id"]);
-
-        } else {
-
-          return copy;
-
-        }
-
-      });
 
     }
 

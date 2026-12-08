@@ -23,25 +23,33 @@ export function EventInformerProvider ({ children }) {
         }
     });
 
-    const currentTime = Math.floor(Time / 60000);
+
     const PeriodDataRef = useRef(PeriodData);
 
     useEffect(() => {
         PeriodDataRef.current = PeriodData;
     }, [PeriodData]);
 
-    // Check for newly triggered reminders.
-    const CheckReminders = useCallback(() => { 
 
+    // Check for newly triggered reminders.
+    const CheckReminders = useCallback(() => {
+        
         const newAdditions = Object.entries(PeriodDataRef.current)
-                        .filter(([id, event]) =>
-                            event["remind"] !== -1 &&
-                            event["reminderTriggered"] === false &&
-                            Math.floor((event["startDate"] - event["remind"]) / 60000) <= currentTime &&
-                            Math.floor((event["startDate"] - event["remind"]) / 60000) > currentTime - 1 &&
-                            !EventInformer.includes(id)
-                        )
-                        .map(([id]) => id);
+                                    .filter(([id, event]) =>
+                                        event["remind"] !== -1 &&
+                                        !event["reminderTriggered"] &&
+                                        (event["startDate"] - event["remind"]) <= Time &&
+                                        (event["startDate"] - event["remind"]) > Time - 1
+                                    )
+                                    .map(([id, event]) => ({
+
+                                        "id": id,
+                                        "title": event["title"],
+                                        "start": event["startDate"],
+                                        "reminder": event["remind"],
+                                        "details": event["details"]
+                                            
+                                    }));
 
         if (newAdditions.length > 0){
 
@@ -51,30 +59,27 @@ export function EventInformerProvider ({ children }) {
 
                 let copy = structuredClone(prev);
 
-                Object.entries(copy).forEach(([id, event]) => {
-
-                    if (newAdditions.includes(id)){
-
-                        copy[id]["reminderTriggered"] = true;
-
-                    }
-                    
+                newAdditions.forEach((item) => {
+                    copy[item["id"]]["reminderTriggered"] = true;
                 });
 
                 return copy;
 
             });
 
-            setEventInformer(prev => [...prev, ...newAdditions]);
+            setEventInformer(prev => ([...prev, ...newAdditions]));
 
         }
 
-    }, [currentTime]);
+    }, []);
 
     // Run the reminder check when the minute changes.
     useEffect(() => {
         CheckReminders();
-    }, [CheckReminders]);
+    }, [Time, CheckReminders]);
+
+
+
 
     useEffect(() => {
         localStorage.setItem("EventInformer", JSON.stringify(EventInformer));

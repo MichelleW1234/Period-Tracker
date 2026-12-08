@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef} from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import { useTime } from "../Time/UseTime.jsx";
 import { useTask } from "../Task/UseTask.jsx";
@@ -11,8 +11,8 @@ import { taskNotificationKey } from "../../constants.js";
 
 export function TaskInformerProvider ({ children }) {
 
-    const {dayNow} = useTime();
     const {Task, setTask} = useTask();
+    const {Time, dayNow} = useTime();
 
     const [TaskInformer, setTaskInformer] = useState(() => {
         try {
@@ -23,25 +23,34 @@ export function TaskInformerProvider ({ children }) {
         }
     });
 
-
     const TaskRef = useRef(Task);
+    const dayNowRef = useRef(dayNow);
+
+
+    useEffect(() => {
+        dayNowRef.current = dayNow;
+    }, [dayNow]);
 
     useEffect(() => {
         TaskRef.current = Task;
     }, [Task]);
 
 
-    useEffect(() => {
+    
+    // Check for newly triggered reminders.
+    const CheckReminders = useCallback(() => { 
 
         const newAdditions = Object.entries(TaskRef.current)
-                        .filter(([id, task]) =>
-                            task["remind"] === true &&
-                            task["reminderTriggered"] === false &&
-                            task["date"] === dayNow &&
-                            !TaskInformer.includes(id)
-                        )
-                        .map(([id]) => id);
-
+                                    .filter(([id, task]) =>
+                                        task["remind"] &&
+                                        !task["reminderTriggered"] &&
+                                        task["date"] === dayNowRef.current
+                                    )
+                                    .map(([id, task]) => ({
+                                        id: id,
+                                        title: task["title"],
+                                        date: task["date"],
+                                    }));
 
         if (newAdditions.length > 0){
 
@@ -51,25 +60,24 @@ export function TaskInformerProvider ({ children }) {
 
                 let copy = structuredClone(prev);
 
-                Object.entries(copy).forEach(([id, task]) => {
-
-                    if (newAdditions.includes(id)){
-
-                        copy[id]["reminderTriggered"] = true;
-
-                    }
-                    
+                newAdditions.forEach((item) => {
+                    copy[item["id"]]["reminderTriggered"] = true;
                 });
 
                 return copy;
 
             });
 
-            setTaskInformer(prev => [...prev, ...newAdditions]);
+            setTaskInformer(prev => ([...prev, ...newAdditions]));
 
         }
 
-    }, [dayNow]);
+    }, []);
+
+    // Run the reminder check when the minute changes.
+    useEffect(() => {
+        CheckReminders();
+    }, [Time, CheckReminders]);
 
 
     useEffect(() => {

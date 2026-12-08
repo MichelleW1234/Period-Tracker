@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import { TimerInformer_Context } from "./TimerInformerContext.jsx";
 
+import { useTime } from "../Time/UseTime.jsx";
 import {useTimer} from "../Timer/UseTimer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
@@ -10,6 +11,7 @@ import { taskNotificationKey } from "../../constants.js";
 
 export function TimerInformerProvider ({ children }) {
 
+    const {Time} = useTime();
     const {Timer, setTimer} = useTimer();
 
     const [TimerInformer, setTimerInformer] = useState(() => {
@@ -22,15 +24,25 @@ export function TimerInformerProvider ({ children }) {
     });
 
 
+    const TimerRef = useRef(Timer);
+    
     useEffect(() => {
+        TimerRef.current = Timer;
+    }, [Timer]);
 
-        const newAdditions = Object.entries(Timer)
-                        .filter(([id, timer]) =>
-                            timer["timeProgress"] === timer["timerAmount"] &&
-                            timer["alarmTriggered"] === false &&
-                            !TimerInformer.includes(id)
-                        )
-                        .map(([id]) => id);
+
+    const CheckReminders = useCallback(() => {
+    
+        const newAdditions =  Object.entries(TimerRef.current)
+                                    .filter(([id, timer]) =>
+                                        timer["timeProgress"] >= timer["timerAmount"] &&
+                                        !timer["alarmTriggered"]
+                                    )
+                                    .map(([id, timer]) => ({
+
+                                        "id": id,
+                                        "timerAmount": timer["timerAmount"]
+                                    }));
 
         if (newAdditions.length > 0){
         
@@ -40,25 +52,24 @@ export function TimerInformerProvider ({ children }) {
 
                 let copy = structuredClone(prev);
 
-                Object.entries(copy).forEach(([id, timer]) => {
-
-                    if (newAdditions.includes(id)){
-
-                        copy[id]["alarmTriggered"] = true;
-
-                    }
-
+                newAdditions.forEach((item) => {
+                    copy[item["id"]]["alarmTriggered"] = true;
                 });
 
                 return copy;
 
             });
 
-            setTimerInformer(prev => [...prev, ...newAdditions]);
+            setTimerInformer(prev => ([...prev, ...newAdditions]));
 
         }
 
-    }, [Timer]);
+    }, []);
+
+    // Run the reminder check when the minute changes.
+    useEffect(() => {
+        CheckReminders();
+    }, [Time, CheckReminders]);
 
 
     useEffect(() => {

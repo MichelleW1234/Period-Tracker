@@ -1,8 +1,6 @@
 
 import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
 import {useTask} from "../../../providers/Task/UseTask.jsx";
-import { useEventInformer } from "../../../providers/EventInformer/UseEventInformer.jsx";
-import { useTaskInformer } from "../../../providers/TaskInformer/UseTaskInformer.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
@@ -12,8 +10,6 @@ import { buttonClickKey, deleteEntryKey, selectKey } from "../../../constants.js
 function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
     const {PeriodData, setPeriodData} = usePeriodData();
-    const {setEventInformer} = useEventInformer();
-    const {TaskInformer, setTaskInformer} = useTaskInformer();
     const {Task, setTask} = useTask();
     const {Time, dayNow} = useTime();
 
@@ -52,22 +48,6 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
         });
 
-        setEventInformer(prev => {
-
-            const copy = [...prev];
-
-            if (copy.includes(id)){
-
-                return copy.filter(item => item !== id);
-
-            } else {
-
-                return copy;
-
-            }
-            
-        });
-
     }
 
 
@@ -83,22 +63,6 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
         });
 
-        setTaskInformer(prev => {
-
-            const copy = [...prev];
-
-            if (copy.includes(id)){
-
-                return copy.filter(item => item !== id);
-
-            } else {
-
-                return copy;
-
-            }
-
-        });
-
     }
 
 
@@ -106,37 +70,15 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
         helpers_Player_UIIndicatorSounds(selectKey);
 
-        const prevStatus = Task[id]["status"];
-
         setTask(prev => {
             let copy = { ...prev };
 
             copy[id] = {
                 ...prev[id],
-                status: !prevStatus
+                status: !Task[id]["status"]
             };
 
             return copy;
-
-        });
-
-        setTaskInformer(prev => {
-
-            const copy = [...prev];
-
-            if (copy.includes(id)){
-
-                return copy.filter(item => item !== id);
-
-            } else if (prevStatus && Task[id]["remind"] && dayNow === Task[id]["date"]){
-
-                return [...copy, id];
-
-            } else {
-
-                return copy;
-
-            }
 
         });
 

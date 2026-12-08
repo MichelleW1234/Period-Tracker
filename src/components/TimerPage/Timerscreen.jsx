@@ -1,7 +1,6 @@
 import {useState} from "react";
 
 import {useTimer} from "../../providers/Timer/UseTimer.jsx";
-import {useTimerInformer} from "../../providers/TimerInformer/UseTimerInformer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey } from "../../constants.js";
@@ -15,7 +14,6 @@ import "./Timerscreen.css";
 function Timerscreen (){
 
     const {Timer, setTimer} = useTimer();
-    const {TimerInformer, setTimerInformer} = useTimerInformer();
 
     const [timerOpened, setTimerOpened] = useState(false);
 
@@ -36,18 +34,6 @@ function Timerscreen (){
         
         }));
 
-        setTimerInformer(prev => {
-
-            const copy = [...prev];
-            
-            if (copy.includes(id)) {
-                return copy.filter(item => item !== id);
-            } else {
-                return copy;
-            }
-            
-        });
-
     }
 
 
@@ -65,18 +51,6 @@ function Timerscreen (){
 
         }));
 
-        setTimerInformer(prev => {
-
-            const copy = [...prev];
-            
-            if (copy.includes(id)) {
-                return copy.filter(item => item !== id);
-            } else {
-                return copy;
-            }
-            
-        });
-
     }
 
 
@@ -89,18 +63,6 @@ function Timerscreen (){
 
             const { [id]: _, ...rest } = prev;
             return rest;
-        });
-
-        setTimerInformer(prev => {
-
-            const copy = [...prev];
-            
-            if (copy.includes(id)) {
-                return copy.filter(item => item !== id);
-            } else {
-                return copy;
-            }
-            
         });
 
     };

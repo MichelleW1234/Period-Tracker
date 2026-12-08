@@ -3,14 +3,12 @@ import { confirmedCreationKey, buttonClickKey, selectKey } from "../../../consta
 
 import {useTask} from "../../../providers/Task/UseTask.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
-import { useTaskInformer } from "../../../providers/TaskInformer/UseTaskInformer.jsx";
 
 
 
 function TaskCreation({ newTask, setNewTask, setTab}) {
 
     const {Task, setTask} = useTask();
-    const {TaskInformer, setTaskInformer} = useTaskInformer();
     const {dayNow} = useTime();
 
 
@@ -26,30 +24,10 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                 "date": newTask["date"],
                 "title": newTask["title"] !== "" ? newTask["title"] : "Untitled",
                 "remind": newTask["remind"],
-                "reminderTriggered": newTask["date"] > dayNow ? false : newTask["remind"],
+                "reminderTriggered": newTask["date"] > dayNow ? false : newTask["reminderTriggered"],
                 "status": newTask["status"]
             }
         }));
-
-        setTaskInformer(prev => {
-
-            const copy = [...prev];
-
-            if (copy.includes(newTaskId) && (newTask["date"] > dayNow)){
-
-                return copy.filter(item => item !== newTaskId);
-
-            } else if (!copy.includes(newTaskId) && (newTask["date"] === dayNow)){
-
-                return [...copy, newTaskId];
-
-            } else {
-
-                return copy;
-
-            }
-
-        });
 
         setNewTask({});
 
