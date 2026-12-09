@@ -40,23 +40,27 @@ function OpenNote({ noteOpened, setNoteOpened }) {
 
                 <div className="stickyNoteBox">
 
-                    <h2>Title: </h2>
-                    <textarea 
-                        className="title"
-                        type="text"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        placeholder="Untitled"
-                    />
+                    <div className="section">
+                        <h1>Title: </h1>
+                        <textarea 
+                            className="title"
+                            type="text"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            placeholder="Untitled"
+                        />
+                    </div>
 
-                    <h2>Content: </h2>
-                    <textarea 
-                        className="note"
-                        type="text"
-                        value={note}
-                        onChange={(e) => setNote(e.target.value)}
-                        placeholder="Type your note here..."
-                    />
+                    <div className="section">
+                        <h1>Content: </h1>
+                        <textarea 
+                            className="note"
+                            type="text"
+                            value={note}
+                            onChange={(e) => setNote(e.target.value)}
+                            placeholder="Type your note here..."
+                        />
+                    </div>
 
                     <div className="buttonrow">
                         <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit</button>

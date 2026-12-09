@@ -74,13 +74,11 @@ function UniversalPage() {
 
                 <div className="eventList">
 
-                    <h1> Your Reminders: </h1>
-
                     {EventInformer.slice().reverse().map((event, index) => (
 
-                        <div key = {index} className="navigationalElement outerShell">
+                        <div key = {index} className="navigationalElement notificationsOuterShell">
 
-                            <div className="eventListCard">
+                            <div className="notificationCard">
 
                                 <h1> {event["title"].length > 50 ? event["title"].slice(0, 50) + "..." : event["title"]}</h1>
                                 
@@ -143,20 +141,22 @@ function UniversalPage() {
 
             {TaskInformer.length > 0 ? (
 
-                <div className="tasks">
-
-                    <h1>Your Tasks:</h1>
+                <div className="taskList">
 
                     {TaskInformer.slice().reverse().map((task, index) => (
 
-                        <div key = {index}>
+                        <div key = {index} className="navigationalElement notificationsOuterShell">
 
-                            <h1> {task["title"].length > 50 ? task["title"].slice(0, 50) + "..." : task["title"]}</h1>
-                            <h2> Task for: {new Date(task["date"]).toLocaleString("en-US", {
-                                                month: "long",
-                                                day: "numeric",
-                                                year: "numeric"
-                                            })}</h2>
+                            <div className="notificationCard">
+
+                                <h1> {task["title"].length > 50 ? task["title"].slice(0, 50) + "..." : task["title"]}</h1>
+                                <h2> Task for: {new Date(task["date"]).toLocaleString("en-US", {
+                                                    month: "long",
+                                                    day: "numeric",
+                                                    year: "numeric"
+                                                })}</h2>
+
+                            </div>
 
                             <button className="deleteButton" onClick = {() => {
                         
@@ -185,13 +185,17 @@ function UniversalPage() {
 
             {TimerInformer.length > 0 ? (
 
-                <div className="timers">
+                <div className="timerList">
 
                     {TimerInformer.slice().reverse().map((timer, index) => (
 
-                        <div key = {index} className="timer">
-                            <h1>Time is up!!!</h1>
-                            <h2>Timer Set For: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                        <div key = {index} className="navigationalElement notificationsOuterShell">
+
+                            <div className="notificationCard">
+                                <h1>Time is up!!!</h1>
+                                <h2>Timer Set For: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                            </div>
+
                             <button className = "deleteButton" onClick = {() => {
                             
                                 helpers_Player_UIIndicatorSounds(deleteEntryKey);
@@ -205,6 +209,7 @@ function UniversalPage() {
                                 });
 
                             }}>X</button>
+
                         </div>
 
                     ))}

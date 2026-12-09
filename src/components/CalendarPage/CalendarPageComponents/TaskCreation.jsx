@@ -4,6 +4,8 @@ import { confirmedCreationKey, buttonClickKey, selectKey } from "../../../consta
 import {useTask} from "../../../providers/Task/UseTask.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
 
+import "./TaskCreation.css";
+
 
 
 function TaskCreation({ newTask, setNewTask, setTab}) {
@@ -39,30 +41,34 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
         <div className="taskBox">
 
-            <h2>Add New Task: </h2>
+            <div className="taskSection">
+                <h1>Task: </h1>
+                <textarea 
+                    type="text"
+                    value={newTask.title}
+                    onChange={(e) => {
 
-            <textarea 
-                type="text"
-                value={newTask.title}
-                onChange={(e) => {
+                        helpers_Player_UIIndicatorSounds(selectKey);
 
-                    helpers_Player_UIIndicatorSounds(selectKey);
+                        setNewTask({...newTask, "title": e.target.value});
 
-                    setNewTask({...newTask, "title": e.target.value});
-
-                }}
-                placeholder="Untitled"
-            />
-
-            <label>
-                <input 
-                    type="checkbox" 
-                    checked = {newTask["remind"]} 
-                    onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} 
-                    disabled={newTask["date"] < dayNow}
+                    }}
+                    placeholder="Untitled"
                 />
-                Remind me on the day
-            </label>
+            </div>
+
+            <div className="taskSection">
+                <h1>Set a Reminder: </h1>
+                <label className = "taskReminder">
+                    <input 
+                        type="checkbox" 
+                        checked = {newTask["remind"]} 
+                        onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} 
+                        disabled={newTask["date"] < dayNow}
+                    />
+                    Remind me on the day of the task
+                </label>
+            </div>
 
             <div className="buttonrow">
                 <button className="buttonActive" onClick = {() => {

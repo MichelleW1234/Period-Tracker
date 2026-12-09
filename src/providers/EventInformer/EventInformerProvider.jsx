@@ -33,13 +33,13 @@ export function EventInformerProvider ({ children }) {
 
     // Check for newly triggered reminders.
     const CheckReminders = useCallback(() => {
-        
+
         const newAdditions = Object.entries(PeriodDataRef.current)
                                     .filter(([id, event]) =>
                                         event["remind"] !== -1 &&
                                         !event["reminderTriggered"] &&
                                         (event["startDate"] - event["remind"]) <= Time &&
-                                        (event["startDate"] - event["remind"]) > Time - 1
+                                        (event["startDate"] - event["remind"]) > Time - 1000
                                     )
                                     .map(([id, event]) => ({
 
@@ -71,12 +71,12 @@ export function EventInformerProvider ({ children }) {
 
         }
 
-    }, []);
+    }, [Time]);
 
     // Run the reminder check when the minute changes.
     useEffect(() => {
         CheckReminders();
-    }, [Time, CheckReminders]);
+    }, [CheckReminders]);
 
 
 

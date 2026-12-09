@@ -1,38 +1,18 @@
+.timer{
 
-.timerInactive{
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 2rem;
-    padding: 4rem;
-    border-radius: 10px;
-
-}
-
-.testing{
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 2rem;
-    padding: 4rem;
-    border-radius: 10px;
-}
-
-
-.timerActive{
-
+    width: 50rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: start;
+    flex-wrap: wrap;
 
     gap: 2rem;
     padding: 4rem;
-    border-radius: 10px;
+    border-radius: 25px;
+
+    background-color: rgb(234, 242, 255);
+    border-bottom: 0.5rem solid black;
+    border-left: 0.5rem solid black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);
 
 }

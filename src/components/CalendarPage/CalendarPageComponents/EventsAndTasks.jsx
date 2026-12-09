@@ -109,7 +109,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
                         <div className="eventsList">
 
-                            {Object.entries(thisDateEvents).map(([id, item], index) => {
+                            {Object.entries(thisDateEvents).sort((a, b) => new Date(a[1]["startDate"]) - new Date(b[1]["startDate"])).map(([id, item], index) => {
 
                                 return (
 
@@ -279,7 +279,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
                         <div className="tasksList">
 
-                            {Object.entries(thisDateTasks).map(([id, item], index) => {
+                            {Object.entries(thisDateTasks).slice().reverse().map(([id, item], index) => {
 
                                 return(
 

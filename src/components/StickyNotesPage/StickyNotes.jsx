@@ -57,16 +57,19 @@ function StickyNotes (){
 
                             <div key={id} className="stickyNote">
 
-                                <h2>{note["title"]}</h2>
-                                <h3>Last saved: {note["date"]}</h3>
-                                <p>{note["note"].slice(0, 20)}...</p>
+                                <div className="noteContent">
+                                    <h1>{note["title"]}</h1>
+                                    <h2>Last saved: {note["date"]}</h2>
+                                    <h2>Content: {note["note"].slice(0, 25)}...</h2>
+                                </div>
 
-                                <div className="buttonrow">
-                                    <button className = "deleteButton" onClick={() => setNoteOpened(id)}> View </button>
+                                <div className="eventButtonRow">
+                                    <button className = "deleteButton" onClick={() => setNoteOpened(id)}> &#9776; </button>
                                     <button className = "deleteButton" onClick = {() => deleteNote(id)}>X</button>
                                 </div>
 
                             </div>
+
                         ))}
 
                     </div>

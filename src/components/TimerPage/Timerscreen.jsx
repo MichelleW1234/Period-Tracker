@@ -15,7 +15,7 @@ function Timerscreen (){
 
     const {Timer, setTimer} = useTimer();
 
-    const [timerOpened, setTimerOpened] = useState(false);
+    const [timerOpened, setTimerOpened] = useState(-1);
 
 
     const resetTimer = (id) => {
@@ -74,8 +74,9 @@ function Timerscreen (){
 
         <>
 
-            {timerOpened &&
+            {timerOpened !== -1 &&
             <NewTimer
+                timerOpened={timerOpened}
                 setTimerOpened={setTimerOpened}
             />}
 
@@ -93,35 +94,37 @@ function Timerscreen (){
 
                     <div className="stickyNotesContainer">
 
-                        {Object.entries(Timer).map(([id, timer]) => (
+                        {Object.entries(Timer).slice().reverse().map(([id, timer]) => (
 
                             <div key = {id} className="timer">
-                                <h3>Timer Amount Set: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h3>
-                                <h3>Time Left:</h3>
-                                <h3>{new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h3>
+                                <h1>Timer Amount Set: {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}</h1>
+                                <h1>Time Left: {new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h1>
                                 <div className="buttonrow">
 
                                     {Timer[id]["timeProgress"] > 0 ? (
 
-                                        <button className = "deleteButton" onClick = {() => resetTimer(id)}> &#x21BB; </button>
+                                        <button className = "buttonActive" onClick = {() => resetTimer(id)}> &#x21BB; </button>
 
                                     ) : (
 
-                                        <button className = "deleteButtonInactive"> &#x21BB; </button>
+                                        <button className = "buttonInactive"> &#x21BB; </button>
 
                                     )}
                                     
 
                                     {Timer[id]["timeProgress"] < Timer[id]["timerAmount"] ? (
 
-                                        <button className = "deleteButton" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
+                                        <button className = "buttonActive" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
 
                                     ) : (
 
-                                        <button className = "deleteButtonInactive">  {"\u25B6"} </button>
+                                        <button className = "buttonInactive">  {"\u25B6"} </button>
 
                                     )}
 
+                                </div>
+                                <div className="eventButtonRow">
+                                    <button className = "deleteButton" onClick = {() => setTimerOpened(id)}> &#9776; </button>
                                     <button className = "deleteButton" onClick = {() => deleteTimer(id)}> X </button>
                                 </div>
                             </div>
@@ -132,7 +135,7 @@ function Timerscreen (){
 
                 )}
 
-                <button className = "buttonActive" onClick ={() => setTimerOpened(true)}> + </button>
+                <button className = "buttonActive" onClick ={() => setTimerOpened(crypto.randomUUID())}> + </button>
 
             </div>
 

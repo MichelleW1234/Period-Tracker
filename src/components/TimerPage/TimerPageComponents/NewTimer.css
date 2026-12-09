@@ -1,6 +1,5 @@
-.timer{
+.timerCreation{
 
-    width: 30rem;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -8,12 +7,33 @@
 
     gap: 2rem;
     padding: 4rem;
-    border-radius: 10px;
+    border-radius: 25px;
 
+    background-color: rgb(214, 212, 255);
+    border-left: 1rem solid rgb(0, 0, 114);
+    border-bottom: 1rem solid rgb(0, 0, 114);
+    box-shadow: 0 0 1rem 0.5rem rgba(4, 0, 126, 0.5);
 
-    border-left: 0.35rem solid black;
-    border-bottom: 0.35rem solid black;
-    background-color: rgb(252, 234, 255);
-    box-shadow: 0 0 1rem 0.5rem rgb(195, 112, 196);
+    input {
+
+        padding: 2rem 4rem;
+        border-radius: 10px;
+
+        background-color: rgb(247, 204, 255);
+        border-top: 0rem solid rgb(124, 0, 107);
+        border-right: 0rem solid rgb(124, 0, 107);
+        border-bottom: 0.5rem solid rgb(124, 0, 107);
+        border-left: 0.5rem solid rgb(124, 0, 107);
+        box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+        transition: transform 0.3s ease;
+
+    }
+
+    .input:hover{
+
+        transform: scale(1.15);
+
+    }
 
 }

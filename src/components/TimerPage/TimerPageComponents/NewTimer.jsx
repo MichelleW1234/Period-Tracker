@@ -9,13 +9,13 @@ import "./NewTimer.css";
 
 
 
-function NewTimer({setTimerOpened}) {
+function NewTimer({timerOpened, setTimerOpened}) {
 
     const {Timer, setTimer} = useTimer();
     
-    const [hours, setHours] = useState(0);
-    const [minutes, setMinutes] = useState(60);
-    const [seconds, setSeconds] = useState(60);
+    const [hours, setHours] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"]) / 3600000) : 0);
+    const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 0);
+    const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 1);
 
 
     
@@ -25,12 +25,10 @@ function NewTimer({setTimerOpened}) {
 
         const addedTime = (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
 
-        const newId = crypto.randomUUID();
-
         setTimer(prev =>({
 
             ...prev,
-            [newId] : {
+            [timerOpened] : {
                 "timerAmount": addedTime,
                 "timeProgress": 0, 
                 "timerStatus": true,
@@ -39,7 +37,7 @@ function NewTimer({setTimerOpened}) {
         
         }));
 
-        setTimerOpened(false);
+        setTimerOpened(-1);
 
     }
     
@@ -50,13 +48,14 @@ function NewTimer({setTimerOpened}) {
 
             <div className="content">
 
-                <div className="timer">
+                <div className="timerCreation">
                 
                     <h2>Hours: </h2>
                     <input
                         className="input"
                         type="number"
                         min="0"
+                        max="23"
                         step="1"
                         value={hours}
                         onChange={(e) => {
@@ -69,6 +68,8 @@ function NewTimer({setTimerOpened}) {
 
                             if (hours === "" || Number(hours) < 0) {
                                 setHours(0);
+                            } else if (Number(hours) > 23) {
+                                setHours(23);
                             }
 
                         }}
@@ -127,7 +128,7 @@ function NewTimer({setTimerOpened}) {
                 </div>
 
                 <div className="buttonrow">
-                    <button className="buttonActive" onClick={() => setTimerOpened(false)}>Quit</button>
+                    <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit</button>
                     <button className="buttonActive" onClick={() => creatingTimer()}>Create Timer</button>
                 </div>
 

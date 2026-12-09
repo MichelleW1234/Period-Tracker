@@ -72,12 +72,12 @@ export function TaskInformerProvider ({ children }) {
 
         }
 
-    }, []);
+    }, [Time]);
 
     // Run the reminder check when the minute changes.
     useEffect(() => {
         CheckReminders();
-    }, [Time, CheckReminders]);
+    }, [CheckReminders]);
 
 
     useEffect(() => {

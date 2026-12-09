@@ -35,7 +35,7 @@ export function TimerInformerProvider ({ children }) {
     
         const newAdditions =  Object.entries(TimerRef.current)
                                     .filter(([id, timer]) =>
-                                        timer["timeProgress"] >= timer["timerAmount"] &&
+                                        timer["timeProgress"] === timer["timerAmount"] &&
                                         !timer["alarmTriggered"]
                                     )
                                     .map(([id, timer]) => ({
@@ -64,12 +64,12 @@ export function TimerInformerProvider ({ children }) {
 
         }
 
-    }, []);
+    }, [Time]);
 
     // Run the reminder check when the minute changes.
     useEffect(() => {
         CheckReminders();
-    }, [Time, CheckReminders]);
+    }, [CheckReminders]);
 
 
     useEffect(() => {

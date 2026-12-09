@@ -174,25 +174,95 @@
 
 
 
-.timers{
+
+
+.notificationsOuterShell {
+
+  width: 60rem;
+  position: relative;
+
+  padding: 0rem 5rem;
+
+  button{
+
+    position: absolute;
+    top: 0rem;
+    right: 1rem;
+
+  }
+
+}
+
+
+.eventList {
 
   max-height: 40vh;
+  position: absolute;
+  top: 5rem;
+  right: 5rem;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  gap: 2rem;
+  padding: 2rem;
+
+}
+
+.taskList {
+
+  max-height: 40vh;
+  position: absolute;
+  bottom: 5rem;
+  right: 5rem;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  gap: 2rem;
+  padding: 2rem;
+
+}
+
+
+
+
+
+.timerList{
+
+  max-height: 40vh;
+  position: absolute;
+  bottom: 5rem;
+  left: 5rem;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: absolute;
-  bottom: 10rem;
-  left: 5rem;
   overflow-y: auto;
 
-  gap: 3rem;
-  padding: 4rem;
-  border-radius: 25px;
-
-  background-color: rgb(234, 242, 255);
-  border-bottom: 0.5rem solid black;
-  border-left: 0.5rem solid black;
-  box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
+  gap: 2rem;
+  padding: 2rem;
 
 }
+
+
+
+.notificationCard{
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  padding: 4rem;
+  gap: 1rem;
+  border-radius: 25px;
+
+  background-color: rgb(241, 203, 255);
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+}
+

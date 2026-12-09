@@ -42,6 +42,7 @@ export function TimerProvider({ children }) {
             [id]: {
               ...prevTimer[id],
               "timeProgress": prevTimer[id]["timeProgress"] + 1000,
+              "timerStatus": prevTimer[id]["timeProgress"] + 1000 === prevTimer[id]["timerAmount"] ? false : true,
             }
 
           }));
@@ -53,7 +54,6 @@ export function TimerProvider({ children }) {
     });
   
   }, [Time]);
-
 
 
 
