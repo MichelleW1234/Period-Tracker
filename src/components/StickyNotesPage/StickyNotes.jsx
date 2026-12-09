@@ -43,10 +43,10 @@ function StickyNotes (){
 
                 {Object.keys(StickyNotes).length === 0 ? (
                         
-                    <div className="blankbox">
-                        <h2>
+                    <div className="blankboxUniversal">
+                        <h1>
                             Your notes appear here.
-                        </h2>
+                        </h1>
                     </div>
                 
                 ) : (
@@ -76,7 +76,7 @@ function StickyNotes (){
 
                 )}
 
-                <button className="buttonActive" onClick = {() => {
+                <button className="longButton2" onClick = {() => {
                     
                     helpers_Player_UIIndicatorSounds(buttonClickKey);
                     setNoteOpened(crypto.randomUUID());

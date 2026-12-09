@@ -76,43 +76,39 @@ function UniversalPage() {
 
                     {EventInformer.slice().reverse().map((event, index) => (
 
-                        <div key = {index} className="navigationalElement notificationsOuterShell">
+                        <div key = {event["id"]} className="navigationalElement notificationCard">
 
-                            <div className="notificationCard">
+                            <h1> {event["title"].length > 50 ? event["title"].slice(0, 50) + "..." : event["title"]}</h1>
+                            
+                            {event["reminder"] === 0 ? (
+                            
+                                <h2> Reminder Scheduled: right now</h2>
 
-                                <h1> {event["title"].length > 50 ? event["title"].slice(0, 50) + "..." : event["title"]}</h1>
-                                
-                                {event["reminder"] === 0 ? (
-                                
-                                    <h2> Reminder Scheduled: right now</h2>
+                            ) : event["reminder"] === 1800000 ? (
 
-                                ) : event["reminder"] === 1800000 ? (
+                                <h2> Reminder Scheduled: in 30 minutes</h2>
+                            
+                            ) : event["reminder"] === 3600000 ? (
 
-                                    <h2> Reminder Scheduled: in 30 minutes</h2>
-                                
-                                ) : event["reminder"] === 3600000 ? (
+                                <h2> Reminder Scheduled: in 1 hour</h2>
 
-                                    <h2> Reminder Scheduled: in 1 hour</h2>
+                            ) : (
 
-                                ) : (
+                                <h2> Reminder Scheduled: in 1 day</h2>
 
-                                    <h2> Reminder Scheduled: in 1 day</h2>
-
-                                )}
-                                
-                                <h2> 
-                                Starts: {new Date(event["start"]).toLocaleString("en-US", {
-                                                            month: "long",
-                                                            day: "numeric",
-                                                            year: "numeric",
-                                                            hour: "numeric",
-                                                            minute: "2-digit"
-                                                        })}
-                                </h2>
-                                
-                                <h2> Details: {event["details"]} </h2>
-
-                            </div>
+                            )}
+                            
+                            <h2> 
+                            Starts: {new Date(event["start"]).toLocaleString("en-US", {
+                                                        month: "long",
+                                                        day: "numeric",
+                                                        year: "numeric",
+                                                        hour: "numeric",
+                                                        minute: "2-digit"
+                                                    })}
+                            </h2>
+                            
+                            <h2> Details: {event["details"]} </h2>
 
                             <button className="deleteButton" onClick={() => {
 
@@ -125,9 +121,9 @@ function UniversalPage() {
                                 });
                                 
                             }}> X </button>
-                            
-                        </div>
 
+                        </div>
+                            
                     ))}
 
                 </div>
@@ -145,18 +141,14 @@ function UniversalPage() {
 
                     {TaskInformer.slice().reverse().map((task, index) => (
 
-                        <div key = {index} className="navigationalElement notificationsOuterShell">
+                        <div key = {task["id"]} className="navigationalElement notificationCard">
 
-                            <div className="notificationCard">
-
-                                <h1> {task["title"].length > 50 ? task["title"].slice(0, 50) + "..." : task["title"]}</h1>
-                                <h2> Task for: {new Date(task["date"]).toLocaleString("en-US", {
-                                                    month: "long",
-                                                    day: "numeric",
-                                                    year: "numeric"
-                                                })}</h2>
-
-                            </div>
+                            <h1> {task["title"].length > 50 ? task["title"].slice(0, 50) + "..." : task["title"]}</h1>
+                            <h2> Task for: {new Date(task["date"]).toLocaleString("en-US", {
+                                                month: "long",
+                                                day: "numeric",
+                                                year: "numeric"
+                                            })}</h2>
 
                             <button className="deleteButton" onClick = {() => {
                         
@@ -189,15 +181,13 @@ function UniversalPage() {
 
                     {TimerInformer.slice().reverse().map((timer, index) => (
 
-                        <div key = {index} className="navigationalElement notificationsOuterShell">
+                        <div key = {timer["id"]} className="navigationalElement notificationCard">
 
-                            <div className="notificationCard">
-                                <h1>Time is up!!!</h1>
-                                <h2>Timer Set For: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
-                            </div>
-
+                            <h1>Time is up!!!</h1>
+                            <h2>Timer Set For: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                        
                             <button className = "deleteButton" onClick = {() => {
-                            
+                        
                                 helpers_Player_UIIndicatorSounds(deleteEntryKey);
 
                                 setTimerInformer(prev => {

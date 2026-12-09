@@ -212,6 +212,13 @@
   justify-content: center;
 
   gap: 3rem;
+  padding: 1rem;
+  border-radius: 10px;
+
+  background-color: rgb(254, 204, 255);
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -224,13 +231,6 @@
   align-items: start;
 
   gap: 1rem;
-  padding: 1rem;
-  border-radius: 10px;
-
-  background-color: rgb(254, 204, 255);
-  border-left: 0.5rem solid black;
-  border-bottom: 0.5rem solid black;
-  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 

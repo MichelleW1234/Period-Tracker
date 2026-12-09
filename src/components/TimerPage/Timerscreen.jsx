@@ -84,10 +84,10 @@ function Timerscreen (){
 
                 {Object.keys(Timer).length === 0 ? (
                         
-                    <div className="blankbox">
-                        <h2>
-                            Your timers will appear here.
-                        </h2>
+                    <div className="blankboxUniversal">
+                        <h1>
+                            Your timers appear here.
+                        </h1>
                     </div>
                 
                 ) : (
@@ -114,7 +114,7 @@ function Timerscreen (){
 
                                     {Timer[id]["timeProgress"] < Timer[id]["timerAmount"] ? (
 
-                                        <button className = "buttonActive" onClick = {() => stoppingTimer(id)}>  {Timer[id]["timerStatus"] ? "\u23F8" : "\u25B6"} </button>
+                                        <button className = {Timer[id]["timerStatus"] ? "buttonChosen" : "buttonActive"} onClick = {() => stoppingTimer(id)}>  {"\u25B6"}</button>
 
                                     ) : (
 
@@ -135,7 +135,7 @@ function Timerscreen (){
 
                 )}
 
-                <button className = "buttonActive" onClick ={() => setTimerOpened(crypto.randomUUID())}> + </button>
+                <button className = "longButton2" onClick ={() => setTimerOpened(crypto.randomUUID())}> + </button>
 
             </div>
 
