@@ -9,6 +9,8 @@ import NewTimer from "./TimerPageComponents/NewTimer.jsx";
 
 import "./Timerscreen.css";
 
+import clock from "../../../assets/images/clock.png";
+
 
 
 function Timerscreen (){
@@ -85,6 +87,7 @@ function Timerscreen (){
                 {Object.keys(Timer).length === 0 ? (
                         
                     <div className="blankboxUniversal">
+                        <img src={clock}/>
                         <h1>
                             Your timers appear here.
                         </h1>

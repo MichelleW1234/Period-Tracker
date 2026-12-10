@@ -8,6 +8,9 @@ import "./StickyNotes.css";
 import { buttonClickKey, deleteEntryKey } from "../../constants.js";
 import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 
+import stickyNote from "../../../assets/images/stickyNote.png";
+import pin from "../../../assets/images/pin.png";
+
 
 function StickyNotes (){
 
@@ -44,8 +47,9 @@ function StickyNotes (){
                 {Object.keys(StickyNotes).length === 0 ? (
                         
                     <div className="blankboxUniversal">
+                        <img src={stickyNote}/>
                         <h1>
-                            Your notes appear here.
+                            Your post-it notes appear here.
                         </h1>
                     </div>
                 
@@ -57,8 +61,10 @@ function StickyNotes (){
 
                             <div key={id} className="stickyNote">
 
+                                <img src={pin}/>
+
                                 <div className="noteContent">
-                                    <h1>{note["title"]}</h1>
+                                    <h1>{note["title"].slice(0, 25)}...</h1>
                                     <h2>Last saved: {note["date"]}</h2>
                                     <h2>Content: {note["note"].slice(0, 25)}...</h2>
                                 </div>

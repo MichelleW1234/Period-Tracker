@@ -6,6 +6,9 @@ import { useTime } from "../../../providers/Time/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey, selectKey } from "../../../constants.js";
 
+import calendar from "../../../../assets/images/calendar.png";
+import clipboard from "../../../../assets/images/clipboard.png";
+
 
 function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
@@ -100,6 +103,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                     {Object.keys(thisDateEvents).length === 0 ? (
                         
                         <div className="blankbox">
+                            <img src={calendar}/>
                             <h2>
                                 Your events appear here.
                             </h2>
@@ -270,6 +274,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                     {Object.keys(thisDateTasks).length === 0 ? (
                         
                         <div className="blankbox">
+                            <img src={clipboard}/>
                             <h2>
                                 Your tasks appear here.
                             </h2>
