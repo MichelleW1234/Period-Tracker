@@ -45,7 +45,7 @@
 
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: center;
     justify-content: center;
 
     gap: 2rem;
@@ -211,7 +211,8 @@
 
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: center;
+    justify-content: center;
 
     gap: 2rem;
 
@@ -223,7 +224,7 @@
 
     display: flex;
     flex-direction: row;
-    align-items: start;
+    align-items: center;
     justify-content: center;
 
     gap: 4rem;
@@ -234,7 +235,8 @@
 
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: center;
+    justify-content: center;
 
     gap: 2rem;
 

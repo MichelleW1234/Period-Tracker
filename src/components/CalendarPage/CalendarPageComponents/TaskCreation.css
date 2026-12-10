@@ -47,18 +47,18 @@
 
 .taskReminder{
 
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 
-    gap: 2rem;
-    padding: 2rem;
-    border-radius: 10px;
-    
-    border-bottom: 0.5rem solid rgb(111, 0, 121);
-    border-left: 0.5rem solid rgb(111, 0, 121);
-    background-color: rgb(206, 205, 255);
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+  
+  border-bottom: 0.5rem solid rgb(111, 0, 121);
+  border-left: 0.5rem solid rgb(111, 0, 121);
+  background-color: rgb(206, 205, 255);
 
 }

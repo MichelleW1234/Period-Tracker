@@ -84,28 +84,10 @@ function UniversalPage() {
 
                             <img src ={calendar}/>
                             <div className="notificationHeader">
-                                <h1> {event["title"].length > 50 ? event["title"].slice(0, 50) + "..." : event["title"]}</h1>
-                                
-                                {event["reminder"] === 0 ? (
-                                
-                                    <h2> Reminder Scheduled: right now</h2>
-
-                                ) : event["reminder"] === 1800000 ? (
-
-                                    <h2> Reminder Scheduled: in 30 minutes</h2>
-                                
-                                ) : event["reminder"] === 3600000 ? (
-
-                                    <h2> Reminder Scheduled: in 1 hour</h2>
-
-                                ) : (
-
-                                    <h2> Reminder Scheduled: in 1 day</h2>
-
-                                )}
+                                <h1> {event["title"]}</h1>
                                 
                                 <h2> 
-                                Starts: {new Date(event["start"]).toLocaleString("en-US", {
+                                Start: {new Date(event["start"]).toLocaleString("en-US", {
                                                             month: "long",
                                                             day: "numeric",
                                                             year: "numeric",
@@ -152,8 +134,8 @@ function UniversalPage() {
 
                             <img src ={clipboard}/>
                             <div className="notificationHeader">
-                                <h1> {task["title"].length > 50 ? task["title"].slice(0, 50) + "..." : task["title"]}</h1>
-                                <h2> Task for: {new Date(task["date"]).toLocaleString("en-US", {
+                                <h1> {task["title"]}</h1>
+                                <h2> Due Date: {new Date(task["date"]).toLocaleString("en-US", {
                                                     month: "long",
                                                     day: "numeric",
                                                     year: "numeric"
@@ -195,8 +177,8 @@ function UniversalPage() {
 
                             <img src ={clock}/>
                             <div className="notificationHeader">
-                                <h1>Time is up!!!</h1>
-                                <h2>Timer Set For: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
+                                <h1>Timer Completed</h1>
+                                <h2>Duration Set: {new Date(timer["timerAmount"]).toISOString().slice(11, 19)}</h2>
                             </div>
                         
                             <button className = "deleteButton" onClick = {() => {

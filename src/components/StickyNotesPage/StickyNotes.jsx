@@ -64,9 +64,9 @@ function StickyNotes (){
                                 <img src={pin}/>
 
                                 <div className="noteContent">
-                                    <h1>{note["title"].slice(0, 25)}...</h1>
+                                    <h1>{note["title"].length > 25 ? note["title"].slice(0, 25) + "..." : note["title"]}</h1>
                                     <h2>Last saved: {note["date"]}</h2>
-                                    <h2>Content: {note["note"].slice(0, 25)}...</h2>
+                                    <h2>Content: {note["note"].length > 25 ? note["note"].slice(0, 25) + "..." : note["note"]}</h2>
                                 </div>
 
                                 <div className="eventButtonRow">

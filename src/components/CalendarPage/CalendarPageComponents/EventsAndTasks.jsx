@@ -120,15 +120,8 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                                     <div key = {id} className="event">
 
                                         <div className="eventDescription">
-                                            {item["title"].length >= 75 ? (
-                
-                                                <h2>{item["title"].slice(0, 75) + "..."}</h2>
-                                            
-                                            ) : (
 
-                                                <h2>{item["title"]}</h2>
-
-                                            )}
+                                            <h2>{item["title"]}</h2>
 
                                             <div className="progressContainer"> 
 

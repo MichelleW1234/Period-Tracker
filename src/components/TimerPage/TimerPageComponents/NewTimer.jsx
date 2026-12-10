@@ -16,7 +16,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
     const [hours, setHours] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"]) / 3600000) : 0);
     const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 0);
     const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 1);
-
+    const [timerStatus, setTimerStatus] = useState(timerOpened in Timer ? Timer[timerOpened]["timerStatus"] : true);
 
     
     const creatingTimer = () => {
@@ -31,7 +31,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
             [timerOpened] : {
                 "timerAmount": addedTime,
                 "timeProgress": 0, 
-                "timerStatus": true,
+                "timerStatus": timerStatus,
                 "alarmTriggered" : false
             }
         
@@ -50,86 +50,111 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                 <div className="timerCreation">
                 
-                    <h2>Hours: </h2>
-                    <input
-                        className="input"
-                        type="number"
-                        min="0"
-                        max="23"
-                        step="1"
-                        value={hours}
-                        onChange={(e) => {
-                            
-                            helpers_Player_UIIndicatorSounds(selectKey);
-                            setHours(e.target.value);
+                    <div className="timerCreationInner">
+                        <div className="section">
+                            <h1>Hours: </h1>
+                            <input
+                                className="input"
+                                type="number"
+                                min="0"
+                                max="23"
+                                step="1"
+                                value={hours}
+                                onChange={(e) => {
+                                    
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                    setHours(e.target.value);
 
-                        }}
-                        onBlur={() => {
+                                }}
+                                onBlur={() => {
 
-                            if (hours === "" || Number(hours) < 0) {
-                                setHours(0);
-                            } else if (Number(hours) > 23) {
-                                setHours(23);
-                            }
+                                    if (hours === "" || Number(hours) < 0) {
+                                        setHours(0);
+                                    } else if (Number(hours) > 23) {
+                                        setHours(23);
+                                    }
 
-                        }}
-                    />
+                                }}
+                            />
+                        </div>
 
-                    <h2>Minutes: </h2>
-                    <input 
-                        className="input"
-                        type="number"
-                        min="0"
-                        max="59"
-                        step="1"
-                        value={minutes}
-                        onChange={(e) => {
-                            
-                            helpers_Player_UIIndicatorSounds(selectKey);
-                            setMinutes(e.target.value);
+                        <h1>:</h1>
 
-                        }}
-                        onBlur={() => {
+                        <div className="section">           
+                            <h1>Minutes: </h1>
+                            <input 
+                                className="input"
+                                type="number"
+                                min="0"
+                                max="59"
+                                step="1"
+                                value={minutes}
+                                onChange={(e) => {
+                                    
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                    setMinutes(e.target.value);
 
-                            if (minutes === "" || Number(minutes) < 0) {
-                                setMinutes(0);
-                            } else if (Number(minutes) > 59) {
-                                setMinutes(59);
-                            }
+                                }}
+                                onBlur={() => {
 
-                        }}
-                    />
+                                    if (minutes === "" || Number(minutes) < 0) {
+                                        setMinutes(0);
+                                    } else if (Number(minutes) > 59) {
+                                        setMinutes(59);
+                                    }
 
-                    <h2>Seconds: </h2>
-                    <input 
-                        className="input"
-                        type="number"
-                        min="1"
-                        max="59"
-                        step="1"
-                        value={seconds}
-                        onChange={(e) => {
-                            
-                            helpers_Player_UIIndicatorSounds(selectKey);
-                            setSeconds(e.target.value);
+                                }}
+                            />
+                        </div>
 
-                        }}
-                        onBlur={() => {
+                        <h1>:</h1>
 
-                            if (seconds === "" || Number(seconds) < 1) {
-                                setSeconds(1);
-                            } else if (Number(seconds) > 59) {
-                                setSeconds(59);
-                            }
+                        <div className="section">
+                            <h1>Seconds: </h1>
+                            <input 
+                                className="input"
+                                type="number"
+                                min="1"
+                                max="59"
+                                step="1"
+                                value={seconds}
+                                onChange={(e) => {
+                                    
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                    setSeconds(e.target.value);
 
-                        }}
-                    />
+                                }}
+                                onBlur={() => {
 
-                </div>
+                                    if (seconds === "" || Number(seconds) < 1) {
+                                        setSeconds(1);
+                                    } else if (Number(seconds) > 59) {
+                                        setSeconds(59);
+                                    }
 
-                <div className="buttonrow">
-                    <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit</button>
-                    <button className="buttonActive" onClick={() => creatingTimer()}>Create Timer</button>
+                                }}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="section">
+                        <h1>Set Timer Status: </h1>
+                        <label className="timerCheckbox">
+                            <input 
+                                type="checkbox"
+                                className="input"  
+                                checked={timerStatus}
+                                onChange={(e) => setTimerStatus(e.target.checked)}
+                            />
+                            Start timer on creation
+                        </label>
+                    </div>
+
+                    <div className="buttonrow">
+                        <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit</button>
+                        <button className="buttonActive" onClick={() => creatingTimer()}>Create Timer</button>
+                    </div>
+
                 </div>
 
             </div>

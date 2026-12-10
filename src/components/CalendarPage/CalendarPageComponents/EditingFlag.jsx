@@ -146,107 +146,108 @@ function EditingFlag({event, setEvent, setTab}) {
 
               <div className="eventCheckList">
 
-                <div className="miniCalendarRow">
+                <div className="eventDetails">
+                  <h1>Set Event Duration:</h1>
 
-                  <button className="longCalendarButton backward" onClick = {() => backMonth()}>&#11013;</button>
-                  <div className="miniCalendarOuter">
-                    <h1>{monthName} {year}</h1>
+                  <div className="miniCalendarRow">
 
-                    <div className="miniCalendarDates">
-                      <h2 className="calendarDate">Su</h2>
-                      <h2 className="calendarDate">Mo</h2>
-                      <h2 className="calendarDate">Tu</h2>
-                      <h2 className="calendarDate">We</h2>
-                      <h2 className="calendarDate">Th</h2>
-                      <h2 className="calendarDate">Fr</h2>
-                      <h2 className="calendarDate">Sat</h2>
-                    </div>
+                    <button className="longCalendarButton backward" onClick = {() => backMonth()}>&#11013;</button>
 
-                    <div className = "miniCalendar">
+                    <div className="miniCalendarOuter">
 
-                      {Array.from({ length: blanks }, (_, index) => {
+                      <h2>{monthName} {year}</h2>
 
-                        return(
+                      <div className="miniCalendarDates">
+                        <h2 className="calendarDate">Su</h2>
+                        <h2 className="calendarDate">Mo</h2>
+                        <h2 className="calendarDate">Tu</h2>
+                        <h2 className="calendarDate">We</h2>
+                        <h2 className="calendarDate">Th</h2>
+                        <h2 className="calendarDate">Fr</h2>
+                        <h2 className="calendarDate">Sat</h2>
+                      </div>
 
-                          blanks !== 0 ? (
+                      <div className = "miniCalendar">
 
-                            <div
-                              key={index} 
-                              className="miniCalendarBoxFiller">
-                            </div>
+                        {Array.from({ length: blanks }, (_, index) => {
 
-                          ) : (
+                          return(
 
-                            null
+                            blanks !== 0 ? (
+
+                              <div
+                                key={index} 
+                                className="miniCalendarBoxFiller">
+                              </div>
+
+                            ) : (
+
+                              null
+
+                            )
 
                           )
 
-                        )
+                        })}
 
-                      })}
+                        {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
 
-                      {Array.from({ length: 42 - blanks }, (_, index) => index + 1).map(index => {
+                          const currDate = new Date(year, month, index).getTime();
 
-                        const currDate = new Date(year, month, index).getTime();
+                          return (
 
-                        return (
+                            index <= daysInMonth ? (
 
-                          index <= daysInMonth ? (
+                              currDate >= event["start"] ? (
 
-                            currDate >= event["start"] ? (
+                                <div 
+                                  key={index} 
+                                  className= {currDate === event["start"] ?  "miniCalendarBoxInteractiveMarked"
+                                    : currDate > event["start"] && (event["end"] !== -1 && currDate <= event["end"]) ? "miniCalendarBoxInteractiveMarked" 
+                                    : "miniCalendarBoxInteractiveUnmarked"}
+                                  onClick={() => addEventEndDate(currDate)}
+                                >
+                                  <p>{index}</p>
+                                </div>
 
-                              <div 
-                                key={index} 
-                                className= {currDate === event["start"] ?  "miniCalendarBoxInteractiveMarked"
-                                  : currDate > event["start"] && (event["end"] !== -1 && currDate <= event["end"]) ? "miniCalendarBoxInteractiveMarked" 
-                                  : "miniCalendarBoxInteractiveUnmarked"}
-                                onClick={() => addEventEndDate(currDate)}
-                              >
-                                <p>{index}</p>
-                              </div>
+                              ) : (
+
+                                <div 
+                                  key={index} 
+                                  className= "miniCalendarBoxNoninteractive"
+                                >
+                                  <p>{index}</p>
+                                </div>
+
+                              )
 
                             ) : (
 
                               <div 
                                 key={index} 
-                                className= "miniCalendarBoxNoninteractive"
+                                className= "miniCalendarBoxFiller"
                               >
-                                <p>{index}</p>
                               </div>
 
                             )
 
-                          ) : (
-
-                            <div 
-                              key={index} 
-                              className= "miniCalendarBoxFiller"
-                            >
-                            </div>
-
                           )
+                        
+                        })}
 
-                        )
+                      </div>
                       
-                      })}
-
                     </div>
+
+                    <button className="longCalendarButton forward" onClick = {() => forwardMonth()}>&#11157;</button>
                     
                   </div>
-
-                  <button className="longCalendarButton forward" onClick = {() => forwardMonth()}>&#11157;</button>
                 </div>
 
                 <div className="eventCalendar">
 
                   <div className="eventDetails">
-                    <h1>
-                      Starts: {new Date(event["start"]).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric"
-                      })} at: 
-                    </h1>
+                    <h1> Start Time: </h1>
                     <input 
                         className="input"
                         type="time"
@@ -265,32 +266,25 @@ function EditingFlag({event, setEvent, setTab}) {
                   </div>
 
                   <div className="eventDetails">
-                    <h1>
-                      Ends: {new Date(event["end"]).toLocaleDateString("en-US", {
-                              month: "long",
-                              day: "numeric",
-                              year: "numeric"
-                            })} at: 
-                    </h1>
+                    <h1>End Time:</h1>
+                      <input 
+                        className="input"
+                        type="time"
+                        value={event["endTime"] ?? ""}
+                        onChange={(e) => {
+                          
+                          helpers_Player_UIIndicatorSounds(selectKey);
+                          setEvent((prev) => ({
+                            ...prev,
+                            "endTime": e.target.value
+                          }));
 
-                    <input 
-                      className="input"
-                      type="time"
-                      value={event["endTime"] ?? ""}
-                      onChange={(e) => {
-                        
-                        helpers_Player_UIIndicatorSounds(selectKey);
-                        setEvent((prev) => ({
-                          ...prev,
-                          "endTime": e.target.value
-                        }));
-
-                      }}
-                    />
+                        }}
+                      />
                   </div>
 
                   <div className="eventDetails">
-                  <h1> Set a Reminder: </h1>
+                    <h1> Set a Reminder: </h1>
                     <select 
                       className="input"
                       value = {event["remind"]} 

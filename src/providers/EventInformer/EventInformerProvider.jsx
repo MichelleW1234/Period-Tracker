@@ -46,7 +46,6 @@ export function EventInformerProvider ({ children }) {
                                         "id": id,
                                         "title": event["title"],
                                         "start": event["startDate"],
-                                        "reminder": event["remind"],
                                         "details": event["details"]
                                             
                                     }));
