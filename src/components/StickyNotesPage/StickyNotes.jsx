@@ -52,7 +52,7 @@ function StickyNotes (){
 
                             {Object.keys(StickyNotes).length === 0 ? (
                                     
-                                <div className="blankboxUniversal">
+                                <div className="blankStickyNote">
                                     <img src={stickyNote}/>
                                     <h1>
                                         Your post-it notes appear here.

@@ -94,7 +94,7 @@ function Timerscreen (){
 
                             {Object.keys(Timer).length === 0 ? (
                                     
-                                <div className="blankboxUniversal">
+                                <div className="blankTimer">
                                     <img src={clock}/>
                                     <h1>
                                         Your timers appear here.
