@@ -63,8 +63,8 @@ function OpenNote({ noteOpened, setNoteOpened }) {
                     </div>
 
                     <div className="buttonrow">
-                        <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit</button>
-                        <button className="buttonActive" onClick={() => saveNote()}>Save</button>
+                        <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive" onClick={() => saveNote()}>Save and Close</button>
                     </div>
 
                 </div>

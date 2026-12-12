@@ -147,7 +147,7 @@ function EditingFlag({event, setEvent, setTab}) {
               <div className="eventCheckList">
 
                 <div className="eventDetails">
-                  <h1>Set Event Duration:</h1>
+                  <h1>Set End Date:</h1>
 
                   <div className="miniCalendarRow">
 
@@ -357,14 +357,14 @@ function EditingFlag({event, setEvent, setTab}) {
                     setEvent({});
                     setTab(0);
 
-                }}>Cancel</button>
+                }}>Back</button>
 
                 <button className="buttonActive" onClick = {() => {
                     
                   confirm();
                   setTab(0);
                     
-                }}>Confirm and Save Task</button>
+                }}>Save</button>
 
               </div>
     

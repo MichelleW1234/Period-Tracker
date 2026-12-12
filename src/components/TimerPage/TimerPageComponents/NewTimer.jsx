@@ -49,12 +49,20 @@ function NewTimer({timerOpened, setTimerOpened}) {
             <div className="content">
 
                 <div className="timerCreation">
-                
-                    <div className="timerCreationInner">
-                        <div className="section">
-                            <h1>Hours: </h1>
+
+                    <div className="timerCreationContent">
+                        <div className="testing">
+                            <h1>Hours:</h1>
+                            <div></div>
+                            <h1>Minutes:</h1>
+                            <div></div>
+                            <h1>Seconds: </h1>
+                        </div>
+
+                        <div className="testing">
+
                             <input
-                                className="input"
+                                className="timerInput"
                                 type="number"
                                 min="0"
                                 max="23"
@@ -76,14 +84,14 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                                 }}
                             />
-                        </div>
 
-                        <h1>:</h1>
-
-                        <div className="section">           
-                            <h1>Minutes: </h1>
+                            <div className="timerGaps">
+                                <div></div>
+                                <div></div>
+                            </div>
+          
                             <input 
-                                className="input"
+                                className="timerInput"
                                 type="number"
                                 min="0"
                                 max="59"
@@ -105,14 +113,14 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                                 }}
                             />
-                        </div>
 
-                        <h1>:</h1>
+                            <div className="timerGaps">
+                                <div></div>
+                                <div></div>
+                            </div>
 
-                        <div className="section">
-                            <h1>Seconds: </h1>
                             <input 
-                                className="input"
+                                className="timerInput"
                                 type="number"
                                 min="1"
                                 max="59"
@@ -134,6 +142,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                                 }}
                             />
+
                         </div>
                     </div>
 
@@ -141,8 +150,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
                         <h1>Set Timer Status: </h1>
                         <label className="timerCheckbox">
                             <input 
-                                type="checkbox"
-                                className="input"  
+                                type="checkbox" 
                                 checked={timerStatus}
                                 onChange={(e) => setTimerStatus(e.target.checked)}
                             />
@@ -151,8 +159,8 @@ function NewTimer({timerOpened, setTimerOpened}) {
                     </div>
 
                     <div className="buttonrow">
-                        <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit</button>
-                        <button className="buttonActive" onClick={() => creatingTimer()}>Create Timer</button>
+                        <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive" onClick={() => creatingTimer()}>Save and Close</button>
                     </div>
 
                 </div>

@@ -1,18 +1,18 @@
 .timer{
 
-    width: 55rem;
+    width: 45rem;
     display: flex;
     flex-direction: column;
     align-items: start;
 
     gap: 3rem;
-    padding: 4rem;
+    padding: 3rem;
     border-radius: 25px;
 
-    background-color: rgb(234, 242, 255);
-    border-bottom: 0.5rem solid black;
+    background-color: rgb(254, 193, 255);
     border-left: 0.5rem solid black;
-    box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);
+    border-bottom: 0.5rem solid black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
 }
 
@@ -24,6 +24,19 @@
     flex-direction: column;
     align-items: center;
 
-    gap: 2rem;
+    gap: 3rem;
+
+}
+
+
+.timerTime{
+
+    padding: 2rem 4rem;
+    border-radius: 10px;
+
+    border-left: 0.25rem solid rgb(11, 0, 57);
+    border-bottom: 0.25rem solid rgb(11, 0, 57);
+    box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);
+    background-color: rgb(220, 221, 255);
 
 }

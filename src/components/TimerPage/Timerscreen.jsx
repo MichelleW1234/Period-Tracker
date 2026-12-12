@@ -6,6 +6,7 @@ import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey } from "../../constants.js";
 
 import NewTimer from "./TimerPageComponents/NewTimer.jsx";
+import StopWatch from "./TimerPageComponents/StopWatch.jsx";
 
 import "./Timerscreen.css";
 
@@ -84,117 +85,132 @@ function Timerscreen (){
 
             <div className="content">
 
-                {Object.keys(Timer).length === 0 ? (
-                        
-                    <div className="blankboxUniversal">
-                        <img src={clock}/>
-                        <h1>
-                            Your timers appear here.
-                        </h1>
-                    </div>
-                
-                ) : (
 
-                    <div className="stickyNotesContainer">
+                <div className="overallContainer">
 
-                        {Object.entries(Timer).slice().reverse().map(([id, timer]) => (
+                    <div className="outerStickyNotesContainer">
 
-                            <div key = {id} className="timer">
-                                <div className="eventButtonRow">
-                                    <button className = "deleteButton" onClick = {() => setTimerOpened(id)}> &#9776; </button>
-                                    <button className = "deleteButton" onClick = {() => deleteTimer(id)}> X </button>
+                        <div className="stickyNotesContainer">
+
+                            {Object.keys(Timer).length === 0 ? (
+                                    
+                                <div className="blankboxUniversal">
+                                    <img src={clock}/>
+                                    <h1>
+                                        Your timers appear here.
+                                    </h1>
                                 </div>
+                            
+                            ) : (
 
-                                <div className="timerContent">
+                                Object.entries(Timer).slice().reverse().map(([id, timer]) => (
 
-                                    <h1>{new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h1>
-
-                                    <div className="progressContainer"> 
-
-                                        <div className="progressDates">
-
-                                            <div className = "progressStart">
-                                                <h2>
-                                                    00:00:00
-                                                </h2>
-                                            </div>
-
-                                            <div className = "progressEnd">
-                                                <h2>
-                                                    {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}
-                                                </h2>
-                                            </div>
-
+                                    <div key = {id} className="timer">
+                                        <div className="eventButtonRow">
+                                            <button className = "deleteButton" onClick = {() => setTimerOpened(id)}> &#9776; </button>
+                                            <button className = "deleteButton" onClick = {() => deleteTimer(id)}> X </button>
                                         </div>
 
-                                        <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
+                                        <div className="timerContent">
 
-                                            {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
+                                            <h1 className = "timerTime">{new Date(Timer[id]["timerAmount"] - Timer[id]["timeProgress"]).toISOString().slice(11, 19)}</h1>
 
-                                                const notStarted = Timer[id]["timeProgress"] === 0 && Timer[id]["timerStatus"] === false;
+                                            <div className="progressContainer"> 
 
-                                                return(
+                                                <div className="progressDates">
 
-                                                    notStarted ? (
+                                                    <div className = "progressStart">
+                                                        <h2>
+                                                            00:00:00
+                                                        </h2>
+                                                    </div>
 
-                                                        <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                    <div className = "progressEnd">
+                                                        <h2>
+                                                            {new Date(Timer[id]["timerAmount"]).toISOString().slice(11, 19)}
+                                                        </h2>
+                                                    </div>
 
-                                                    ) : (
+                                                </div>
 
-                                                        num <= Math.min(100, Math.max(0, Math.floor((Timer[id]["timeProgress"] / Timer[id]["timerAmount"]) * 100))) ? (
+                                                <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
 
-                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+                                                    {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
 
-                                                        ) : (
+                                                        const notStarted = Timer[id]["timeProgress"] === 0 && Timer[id]["timerStatus"] === false;
 
-                                                            <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                        return(
+
+                                                            notStarted ? (
+
+                                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+
+                                                            ) : (
+
+                                                                num <= Math.min(100, Math.max(0, Math.floor((Timer[id]["timeProgress"] / Timer[id]["timerAmount"]) * 100))) ? (
+
+                                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+
+                                                                ) : (
+
+                                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+
+                                                                )
+
+                                                            )
 
                                                         )
+                                                
+                                                    })}
 
-                                                    )
+                                                </div>
 
-                                                )
-                                        
-                                            })}
+                                            </div>
 
+                                            <div className="buttonrow">
+
+                                                {Timer[id]["timeProgress"] > 0 ? (
+
+                                                    <button className = "buttonActive" onClick = {() => resetTimer(id)}> &#x21BB; </button>
+
+                                                ) : (
+
+                                                    <button className = "buttonInactive"> &#x21BB; </button>
+
+                                                )}
+                                                
+
+                                                {Timer[id]["timeProgress"] < Timer[id]["timerAmount"] ? (
+
+                                                    <button className = {Timer[id]["timerStatus"] ? "buttonChosen" : "buttonActive"} onClick = {() => stoppingTimer(id)}>  {"\u25B6"}</button>
+
+                                                ) : (
+
+                                                    <button className = "buttonInactive">  {"\u25B6"} </button>
+
+                                                )}
+
+                                            </div>
                                         </div>
-
                                     </div>
 
-                                    <div className="buttonrow">
+                                ))
 
-                                        {Timer[id]["timeProgress"] > 0 ? (
+                            )}
 
-                                            <button className = "buttonActive" onClick = {() => resetTimer(id)}> &#x21BB; </button>
 
-                                        ) : (
+                        </div>
 
-                                            <button className = "buttonInactive"> &#x21BB; </button>
-
-                                        )}
-                                        
-
-                                        {Timer[id]["timeProgress"] < Timer[id]["timerAmount"] ? (
-
-                                            <button className = {Timer[id]["timerStatus"] ? "buttonChosen" : "buttonActive"} onClick = {() => stoppingTimer(id)}>  {"\u25B6"}</button>
-
-                                        ) : (
-
-                                            <button className = "buttonInactive">  {"\u25B6"} </button>
-
-                                        )}
-
-                                    </div>
-                                </div>
-                            </div>
-
-                        ))}
+                        <button className = "longButton2" onClick ={() => setTimerOpened(crypto.randomUUID())}>
+                            <img src={clock}/>
+                            <h1> + </h1>
+                        </button>
 
                     </div>
 
-                )}
+                    <StopWatch />
 
-                <button className = "longButton2" onClick ={() => setTimerOpened(crypto.randomUUID())}> + </button>
+                </div>
 
             </div>
 

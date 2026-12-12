@@ -32,22 +32,18 @@ export function TimerProvider({ children }) {
 
     Object.entries(TimerRef.current).forEach(([id, timer]) => {
 
-      if (TimerRef.current[id]["timerStatus"] === true){
-      
-        if (TimerRef.current[id]["timeProgress"] < TimerRef.current[id]["timerAmount"] && TimerRef.current[id]["timerStatus"]) {
+      if (TimerRef.current[id]["timerStatus"]){
 
-          setTimer(prevTimer => ({
+        setTimer(prevTimer => ({
 
-            ...prevTimer,
-            [id]: {
-              ...prevTimer[id],
-              "timeProgress": prevTimer[id]["timeProgress"] + 1000,
-              "timerStatus": prevTimer[id]["timeProgress"] + 1000 === prevTimer[id]["timerAmount"] ? false : true,
-            }
+          ...prevTimer,
+          [id]: {
+            ...prevTimer[id],
+            "timeProgress": prevTimer[id]["timeProgress"] + 1000,
+            "timerStatus": prevTimer[id]["timeProgress"] + 1000 === prevTimer[id]["timerAmount"] ? false : true,
+          }
 
-          }));
-
-        }
+        }));
 
       }
 

@@ -1,15 +1,45 @@
+.overallContainer{
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10rem;
+
+}
+
+.outerStickyNotesContainer{
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5rem;
+    padding: 3rem;    
+    border-radius: 25px;
+
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+    background-color: rgb(220, 221, 255);
+    box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
+
+}
+
 
 .stickyNotesContainer{
 
-    max-height: 50vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    height: 50vh;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 1fr);
+    align-items: start;
     overflow-y: auto;
 
-    gap: 5rem;
-    padding: 5rem;
+    gap: 2rem;
+    padding: 2rem;
 
 }
 
@@ -25,22 +55,80 @@
     gap: 2rem;
     border-radius: 25px;
 
-    background-color: rgb(234, 242, 255);
-    border-bottom: 0.5rem solid black;
+    background-color: rgb(254, 193, 255);
     border-left: 0.5rem solid black;
-    box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);
+    border-bottom: 0.5rem solid black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+}
+
+
+
+.longButton2{
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.5rem;
+    border-radius: 10px;
+    border-top: 0px solid black;
+    border-right: 0px solid black;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+    background-color: rgb(220, 194, 255);
+    color: black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+    transition: transform 0.3s ease;
 
     img {
 
-        width: 8rem;
-        position: absolute;
-        top: -5rem;
-        left: 50%;
-        transform: translateX(-50%);
+        width: 4rem;
 
     }
 
 }
+
+
+.longButton2:hover{
+
+    transform: scale(1.1);
+
+}
+
+
+.longButton2Inactive{
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.5rem;
+    border-radius: 10px;
+    border-top: 0px solid black;
+    border-right: 0px solid black;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+    background-color: rgb(122, 107, 141);
+    color: black;
+    box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+    img {
+
+        width: 4rem;
+
+    }
+
+}
+
+
+
+
 
 .noteContent{
 

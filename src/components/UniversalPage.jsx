@@ -47,13 +47,13 @@ function UniversalPage() {
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(1);
                         
-                    }}> Post-It Notes </button>
+                    }}> Workspace </button>
                     <button className={currentTab === 2 ? "buttonChosen" : "buttonActive"} onClick={() => {
                         
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(2);
                         
-                    }}> Timers
+                    }}> Timekeepers
                     </button>
 
                 </div>
@@ -87,13 +87,13 @@ function UniversalPage() {
                                 <h1> {event["title"]}</h1>
                                 
                                 <h2> 
-                                Start: {new Date(event["start"]).toLocaleString("en-US", {
-                                                            month: "long",
-                                                            day: "numeric",
-                                                            year: "numeric",
-                                                            hour: "numeric",
-                                                            minute: "2-digit"
-                                                        })}
+                                    Start: {new Date(event["start"]).toLocaleString("en-US", {
+                                                                month: "long",
+                                                                day: "numeric",
+                                                                year: "numeric",
+                                                                hour: "numeric",
+                                                                minute: "2-digit"
+                                                            })}
                                 </h2>
                                 
                                 <h2> Details: {event["details"]} </h2>
@@ -130,6 +130,7 @@ function UniversalPage() {
 
                     {TaskInformer.slice().reverse().map((task, index) => (
 
+                        /*TODO: why are edited ones just replacing the ones that already exist in the list instead of adding new ones*/
                         <div key = {task["id"]} className="navigationalElement notificationCard">
 
                             <img src ={clipboard}/>
@@ -173,6 +174,7 @@ function UniversalPage() {
 
                     {TimerInformer.slice().reverse().map((timer, index) => (
 
+                        /*TODO: why are repeated ones just replacing the ones that already exist in the list instead of adding new ones*/
                         <div key = {timer["id"]} className="navigationalElement notificationCard">
 
                             <img src ={clock}/>

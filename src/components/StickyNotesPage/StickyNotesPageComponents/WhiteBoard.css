@@ -1,0 +1,14 @@
+.whiteBoard{
+
+    width: 80rem;
+    height: 60rem;
+
+    padding: 5rem;    
+    border-radius: 25px;
+
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+    background-color: rgb(220, 221, 255);
+    box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
+
+}

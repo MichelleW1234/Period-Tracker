@@ -10,16 +10,19 @@ import { TimeProvider } from './providers/Time/TimeProvider.jsx';
 import { TimerProvider } from './providers/Timer/TimerProvider.jsx';
 import { StickyNotesProvider } from './providers/StickyNotes/StickyNotesProvider.jsx';
 import { TimerInformerProvider } from './providers/TimerInformer/TimerInformerProvider.jsx';
+import { WhiteBoardProvider } from './providers/WhiteBoard/WhiteBoardProvider.jsx';
+import { StopWatchProvider } from './providers/StopWatch/StopWatchProvider.jsx';
+
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <TimeProvider>
-      <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider>
+      <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider><WhiteBoardProvider><StopWatchProvider>
         <TimerInformerProvider><EventInformerProvider><TaskInformerProvider>
           <App />
         </TaskInformerProvider></EventInformerProvider></TimerInformerProvider>
-      </TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
+      </StopWatchProvider></WhiteBoardProvider></TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
     </TimeProvider>
   </StrictMode>
 )

@@ -101,7 +101,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                 <div className="eventClipboard">
 
                     {Object.keys(thisDateEvents).length === 0 ? (
-                        
+
                         <div className="blankbox">
                             <img src={calendar}/>
                             <h2>
@@ -252,20 +252,23 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
 
                     )}
 
-                    <button className="longButton" onClick = {() => {
-                
+                    <button className="addCalendarItemButton" onClick = {() => {
+                    
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setEvent({"start": currentDate, "startTime": "00:00", "end": currentDate, "endTime": "23:59", "title": "Untitled", "id": -1, "remind": -1, "reminderTriggered": false, "details": ""})
                         setTab(1);
                     
-                    }}>&#10010;</button>
+                    }}>
+                        <img src={calendar}/>
+                        <h1>+</h1>
+                    </button>
 
                 </div>
 
                 <div className="taskClipboard">
 
                     {Object.keys(thisDateTasks).length === 0 ? (
-                        
+
                         <div className="blankbox">
                             <img src={clipboard}/>
                             <h2>
@@ -322,7 +325,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                     
                     )}
 
-                    <button className="longButton" onClick = {() => {
+                    <button className="addCalendarItemButton" onClick = {() => {
                         
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setNewTask({"date": currentDate,
@@ -335,7 +338,10 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                         setTab(2);
                     
                     }}>
-                        &#10010;
+                        <img src={clipboard}/>
+                        <h2>
+                            +
+                        </h2>
                     </button>
 
                 </div>

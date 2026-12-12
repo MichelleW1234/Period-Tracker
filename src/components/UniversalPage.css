@@ -123,7 +123,6 @@
   min-height: 40rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
   position: absolute;
   z-index: 2;
@@ -148,7 +147,7 @@
   flex: 0 1 auto;
 
   padding: 5rem;
-  gap: 3rem;
+  gap: 5rem;
 
 }
 
@@ -269,32 +268,6 @@
   flex-direction: column;
   align-items: start;
   gap: 0.5rem;
-  
-}
-
-
-
-.longButton2{
-
-  width: 50%;
-  padding: 1rem;
-
-  border-radius: 5px;
-  border-top: 0px solid black;
-  border-right: 0px solid black;
-  border-left: 0.5rem solid black;
-  border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
-  color: black;
-  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
-
-  transition: transform 0.3s ease;
-
-}
-
-.longButton2:hover{
-
-  transform: scale(1.1);
   
 }
 

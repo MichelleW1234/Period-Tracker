@@ -26,7 +26,7 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                 "date": newTask["date"],
                 "title": newTask["title"] !== "" ? newTask["title"] : "Untitled",
                 "remind": newTask["remind"],
-                "reminderTriggered": newTask["date"] > dayNow ? false : newTask["reminderTriggered"],
+                "reminderTriggered": newTask["date"] >= dayNow ? false : newTask["reminderTriggered"],
                 "status": newTask["status"]
             }
         }));
@@ -77,14 +77,14 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                     setNewTask({});
                     setTab(0);
 
-                }}>Cancel</button>
+                }}>Back</button>
 
                 <button className="buttonActive" onClick = {() => {
                     
                     addTask();
                     setTab(0);
                     
-                }}>Confirm and Save Task</button>
+                }}>Save</button>
             </div>
         
         </div>

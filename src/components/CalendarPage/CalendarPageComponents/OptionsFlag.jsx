@@ -70,7 +70,7 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
 
             <div className="buttonrow">
 
-                <button className="buttonActive close" onClick = {() => {
+                <button className="longButton close" onClick = {() => {
                     helpers_Player_UIIndicatorSounds(buttonClickKey);
                     setCurrentDate(-1);
                     setEvent({});
