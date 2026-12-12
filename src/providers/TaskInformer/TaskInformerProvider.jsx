@@ -47,9 +47,10 @@ export function TaskInformerProvider ({ children }) {
                                         task["date"] === dayNowRef.current
                                     )
                                     .map(([id, task]) => ({
-                                        id: id,
-                                        title: task["title"],
-                                        date: task["date"],
+                                        "oldId": id,
+                                        "newId": crypto.randomUUID(),
+                                        "title": task["title"],
+                                        "date": task["date"]
                                     }));
 
         if (newAdditions.length > 0){
@@ -61,7 +62,7 @@ export function TaskInformerProvider ({ children }) {
                 let copy = structuredClone(prev);
 
                 newAdditions.forEach((item) => {
-                    copy[item["id"]]["reminderTriggered"] = true;
+                    copy[item["oldId"]]["reminderTriggered"] = true;
                 });
 
                 return copy;

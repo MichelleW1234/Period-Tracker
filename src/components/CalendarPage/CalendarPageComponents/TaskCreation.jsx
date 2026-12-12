@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 import { confirmedCreationKey, buttonClickKey, selectKey } from "../../../constants.js";
 
@@ -12,6 +14,15 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
     const {Task, setTask} = useTask();
     const {dayNow} = useTime();
+
+    const oldTask = useRef(newTask);
+    const areEqual = (obj1, obj2) => {
+    
+        return Object.keys(obj1).length === Object.keys(obj2).length
+            && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
+    
+    };
+    const isUnchanged = areEqual(oldTask.current, newTask);
 
 
     const addTask = () => {
@@ -79,12 +90,21 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
                 }}>Back</button>
 
-                <button className="buttonActive" onClick = {() => {
+                {isUnchanged ? (
+
+                    <button className="buttonInactive">Save</button>
+
+                ) : (
+
+                    <button className="buttonActive" onClick = {() => {
                     
-                    addTask();
-                    setTab(0);
-                    
-                }}>Save</button>
+                        addTask();
+                        setTab(0);
+                        
+                    }}>Save</button>
+
+                )}
+    
             </div>
         
         </div>

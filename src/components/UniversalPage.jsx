@@ -80,7 +80,7 @@ function UniversalPage() {
 
                     {EventInformer.slice().reverse().map((event, index) => (
 
-                        <div key = {event["id"]} className="navigationalElement notificationCard">
+                        <div key = {event["newId"]} className="navigationalElement notificationCard">
 
                             <img src ={calendar}/>
                             <div className="notificationHeader">
@@ -130,8 +130,7 @@ function UniversalPage() {
 
                     {TaskInformer.slice().reverse().map((task, index) => (
 
-                        /*TODO: why are edited ones just replacing the ones that already exist in the list instead of adding new ones*/
-                        <div key = {task["id"]} className="navigationalElement notificationCard">
+                        <div key = {task["newId"]} className="navigationalElement notificationCard">
 
                             <img src ={clipboard}/>
                             <div className="notificationHeader">
@@ -173,9 +172,8 @@ function UniversalPage() {
                 <div className="timerList">
 
                     {TimerInformer.slice().reverse().map((timer, index) => (
-
-                        /*TODO: why are repeated ones just replacing the ones that already exist in the list instead of adding new ones*/
-                        <div key = {timer["id"]} className="navigationalElement notificationCard">
+                        
+                        <div key = {timer["newId"]} className="navigationalElement notificationCard">
 
                             <img src ={clock}/>
                             <div className="notificationHeader">

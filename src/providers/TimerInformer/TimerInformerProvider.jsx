@@ -40,7 +40,8 @@ export function TimerInformerProvider ({ children }) {
                                     )
                                     .map(([id, timer]) => ({
 
-                                        "id": id,
+                                        "oldId": id,
+                                        "newId": crypto.randomUUID(),
                                         "timerAmount": timer["timerAmount"]
                                     }));
 
@@ -53,7 +54,7 @@ export function TimerInformerProvider ({ children }) {
                 let copy = structuredClone(prev);
 
                 newAdditions.forEach((item) => {
-                    copy[item["id"]]["alarmTriggered"] = true;
+                    copy[item["oldId"]]["alarmTriggered"] = true;
                 });
 
                 return copy;

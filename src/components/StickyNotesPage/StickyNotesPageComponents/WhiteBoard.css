@@ -11,4 +11,7 @@
     background-color: rgb(220, 221, 255);
     box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
 
+    overflow-y: hidden;
+    overflow-x: hidden;
+
 }

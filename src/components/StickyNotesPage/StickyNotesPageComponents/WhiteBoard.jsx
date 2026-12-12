@@ -13,7 +13,21 @@ function WhiteBoard() {
             className="whiteBoard"
             placeholder="Write anything..."
             value={WhiteBoard}
-            onChange={(e) => setWhiteBoard(e.target.value)}
+            onChange={(e) => {
+
+                if (e.target.value.length > 3128) {
+
+                    e.preventDefault();
+
+                } else {
+
+                    setWhiteBoard(e.target.value);
+
+                }
+                
+            }}
+                
+                
         > 
         </textarea>
 

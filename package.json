@@ -35,5 +35,20 @@
   },
   "overrides": {
     "minimatch": "^11.0.8"
+  },
+  "build": {
+    "appId": "com.MichellesDomain.Period-Tracker",
+    "productName": "Period-Tracker",
+    "files": [
+      "dist",
+      "main.js"
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/AppIcon.icns"
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }

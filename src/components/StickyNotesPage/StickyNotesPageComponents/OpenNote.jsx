@@ -1,7 +1,7 @@
 
 import { useStickyNotes } from "../../../providers/StickyNotes/UseStickyNotes.jsx";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import "./OpenNote.css";
 
@@ -13,6 +13,14 @@ function OpenNote({ noteOpened, setNoteOpened }) {
 
     const [note, setNote] = useState(noteOpened in StickyNotes ? StickyNotes[noteOpened]["note"] : "");
     const [title, setTitle] = useState(noteOpened in StickyNotes ? StickyNotes[noteOpened]["title"] : "Untitled");
+
+    const oldNote = useRef({ note, title });
+    const areEqual = (obj1, obj2) => {
+
+        return Object.keys(obj1).length === Object.keys(obj2).length
+            && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
+    };
+    const isUnchanged = areEqual(oldNote.current, { note, title });
     
 
     const saveNote = () => {
@@ -64,7 +72,13 @@ function OpenNote({ noteOpened, setNoteOpened }) {
 
                     <div className="buttonrow">
                         <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit and Close</button>
-                        <button className="buttonActive" onClick={() => saveNote()}>Save and Close</button>
+
+                        {isUnchanged ? (
+                            <button className="buttonInactive">Save and Close</button>
+                        ) : (
+                            <button className="buttonActive" onClick={() => saveNote()}>Save and Close</button>
+                        )}
+
                     </div>
 
                 </div>

@@ -54,11 +54,17 @@ function StopWatch() {
 
                 {StopWatch["status"] ? (
 
-                    <button className = "longButton2" onClick={() => setStopWatch(prev => ({...prev, "laps": [...prev["laps"], prev["totalTime"]]}))}>+</button>
+                    <button className = "longButton2" onClick={() => setStopWatch(prev => ({...prev, "laps": [...prev["laps"], prev["totalTime"]]}))}>
+                        <img src ={flag}/>
+                        <h2>+</h2>
+                    </button>
 
                 ) : (
 
-                    <button className = "longButton2Inactive">+</button>
+                    <button className = "longButton2Inactive">
+                        <img src ={flag}/>
+                        <h2>+</h2>
+                    </button>
 
                 )}
                 

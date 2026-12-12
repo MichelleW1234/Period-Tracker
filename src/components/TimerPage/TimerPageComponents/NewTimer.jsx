@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import { useTimer } from "../../../providers/Timer/UseTimer.jsx";
 
@@ -17,6 +17,15 @@ function NewTimer({timerOpened, setTimerOpened}) {
     const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 0);
     const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 1);
     const [timerStatus, setTimerStatus] = useState(timerOpened in Timer ? Timer[timerOpened]["timerStatus"] : true);
+
+    const oldTimer = useRef({ hours, minutes, seconds, timerStatus });
+    const areEqual = (obj1, obj2) => {
+
+        return Object.keys(obj1).length === Object.keys(obj2).length
+            && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
+    };
+    const isUnchanged = areEqual(oldTimer.current, { hours, minutes, seconds, timerStatus });
+    
 
     
     const creatingTimer = () => {
@@ -159,8 +168,19 @@ function NewTimer({timerOpened, setTimerOpened}) {
                     </div>
 
                     <div className="buttonrow">
+
                         <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit and Close</button>
-                        <button className="buttonActive" onClick={() => creatingTimer()}>Save and Close</button>
+
+                        {isUnchanged ? (
+
+                            <button className="buttonInactive">Save and Close</button>
+
+                        ) : (
+                            
+                            <button className="buttonActive" onClick={() => creatingTimer()}>Save and Close</button>
+
+                        )}
+                        
                     </div>
 
                 </div>

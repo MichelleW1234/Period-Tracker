@@ -43,7 +43,8 @@ export function EventInformerProvider ({ children }) {
                                     )
                                     .map(([id, event]) => ({
 
-                                        "id": id,
+                                        "oldId": id,
+                                        "newId": crypto.randomUUID(),
                                         "title": event["title"],
                                         "start": event["startDate"],
                                         "details": event["details"]
@@ -59,7 +60,7 @@ export function EventInformerProvider ({ children }) {
                 let copy = structuredClone(prev);
 
                 newAdditions.forEach((item) => {
-                    copy[item["id"]]["reminderTriggered"] = true;
+                    copy[item["oldId"]]["reminderTriggered"] = true;
                 });
 
                 return copy;

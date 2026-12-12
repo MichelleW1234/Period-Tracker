@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useRef} from "react";
 
 import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
@@ -15,6 +15,24 @@ function EditingFlag({event, setEvent, setTab}) {
 
   const {setPeriodData} = usePeriodData();
   const {Time} = useTime();
+
+  const oldEvent = useRef(event);
+  const areEqual = (obj1, obj2) => {
+      
+    const normalize = (obj) => ({
+        ...obj,
+        startTime: obj.startTime || "00:00",
+        endTime: obj.endTime || "23:59"
+    });
+
+    const a = normalize(obj1);
+    const b = normalize(obj2);
+
+    return Object.keys(a).length === Object.keys(b).length
+        && Object.keys(a).every(key => a[key] === b[key]);
+
+  };
+  const isUnchanged = areEqual(oldEvent.current, event);
 
   const [month, setMonth] = useState(new Date(event["start"]).getMonth());
   const [year, setYear] = useState(new Date(event["start"]).getFullYear());
@@ -353,18 +371,26 @@ function EditingFlag({event, setEvent, setTab}) {
 
                 <button className="buttonActive" onClick = {() => {
 
-                    helpers_Player_UIIndicatorSounds(buttonClickKey);
-                    setEvent({});
-                    setTab(0);
+                  helpers_Player_UIIndicatorSounds(buttonClickKey);
+                  setEvent({});
+                  setTab(0);
 
                 }}>Back</button>
 
-                <button className="buttonActive" onClick = {() => {
+                {isUnchanged ? (
+
+                  <button className="buttonInactive">Save</button>
+
+                ) : (
+
+                  <button className="buttonActive" onClick = {() => {
                     
-                  confirm();
-                  setTab(0);
-                    
-                }}>Save</button>
+                    confirm();
+                    setTab(0);
+                      
+                  }}>Save</button>
+
+                )}
 
               </div>
     
