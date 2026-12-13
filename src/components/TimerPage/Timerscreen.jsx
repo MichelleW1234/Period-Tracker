@@ -85,15 +85,14 @@ function Timerscreen (){
 
             <div className="content">
 
-
                 <div className="overallContainer">
 
                     <div className="outerStickyNotesContainer">
 
-                        <div className="stickyNotesContainer">
+                        <div className="timerContainer">
 
                             {Object.keys(Timer).length === 0 ? (
-                                    
+                        
                                 <div className="blankTimer">
                                     <img src={clock}/>
                                     <h1>

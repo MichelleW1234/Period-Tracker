@@ -1,6 +1,46 @@
 :root{
 
-  /*colors:*/
+  /*background colors:*/
+
+    /*buttons*/
+    --universal-button-color: rgb(220, 194, 255);
+    --universal-button-color-inactive: rgb(123, 108, 142);
+    --universal-button-color-selected: rgb(111, 0, 255);
+
+
+    /*screen floating flag*/
+    --floatingflag-color: rgba(2, 0, 113, 0.75);
+
+
+    /*universal stuff*/
+    --universal-color-one: rgb(200, 212, 255);
+
+
+    /*screen stuff*/
+    --screen-color-one: rgb(209, 200, 255);
+    --screen-color-two: rgb(241, 203, 255);
+
+
+    /*progression bars:*/
+
+    --progression-bar-done-cell: rgb(47, 0, 255);
+    --progression-bar-not-done-cell: rgb(211, 201, 255);
+
+
+    /*borders*/
+    --universal-button-border-color: rgb(220, 194, 255);
+    --universal-button-border-color-inactive: rgb(123, 108, 142);
+    --universal-button-border-color-selected: rgb(111, 0, 255);
+
+    --universal-border-color-one: rgb(200, 212, 255);
+
+    --screen-border-color-one: rgb(209, 200, 255);
+    --screen-border-color-two: rgb(241, 203, 255);
+
+
+
+    /*font*/
+
 
 
 
@@ -16,6 +56,7 @@
 
 
   /*box shadows:*/
+
   box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
 
 }

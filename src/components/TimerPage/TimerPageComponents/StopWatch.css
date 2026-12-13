@@ -13,7 +13,7 @@
 
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
-    background-color: rgb(220, 221, 255);
+    background-color: var(--screen-color-one);
     box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
 
 }
@@ -26,7 +26,7 @@
     border-left: 0.25rem solid rgb(11, 0, 57);
     border-bottom: 0.25rem solid rgb(11, 0, 57);
     box-shadow: 0 0 0.5rem 0.25rem rgb(121, 0, 123);
-    background-color: rgb(254, 193, 255);
+    background-color: var(--screen-color-two);
 
 }
 
@@ -71,7 +71,7 @@
     border-left: 0.25rem solid rgb(11, 0, 57);
     border-bottom: 0.25rem solid rgb(11, 0, 57);
     box-shadow: 0 0 0.5rem 0.25rem rgb(121, 0, 123);
-    background-color: rgb(254, 193, 255);
+    background-color: var(--screen-color-two);
 
 }
 

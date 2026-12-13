@@ -7,7 +7,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
+  background-color: var(--universal-button-color);
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: black;
 
@@ -33,7 +33,7 @@
   border-bottom: 0.5rem solid black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: white;
-  background-color: rgb(123, 108, 142);
+  background-color: var(--universal-button-color-inactive);
 
 }
 
@@ -47,7 +47,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(111, 0, 255);
+  background-color: var(--universal-button-color-selected);
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: white;
 
@@ -74,7 +74,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
+  background-color: var(--universal-button-color);
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: black;
 
@@ -132,7 +132,7 @@
   padding: 5rem;
   gap: 3rem;
 
-  background-color: rgba(2, 0, 113, 0.75);
+  background-color: var(--floatingflag-color);
 
 }
 
@@ -164,7 +164,7 @@
   padding: 4rem 8rem;
   border-radius: 25px;
 
-  background-color: rgb(234, 242, 255);
+  background-color: var(--universal-color-one);
   border-bottom: 0.5rem solid black;
   border-left: 0.5rem solid black;
   box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
@@ -241,7 +241,7 @@
   gap: 3rem;
   border-radius: 25px;
 
-  background-color: rgb(234, 242, 255);
+  background-color: var(--universal-color-one);
   border-bottom: 0.5rem solid black;
   border-left: 0.5rem solid black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);

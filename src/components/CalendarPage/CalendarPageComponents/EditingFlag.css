@@ -9,7 +9,7 @@
     padding: 6rem;
     border-radius: 50px;
 
-    background-color: rgb(214, 212, 255);
+    background-color: var(--screen-color-one);
     border-left: 1rem solid rgb(0, 0, 114);
     border-bottom: 1rem solid rgb(0, 0, 114);
     box-shadow: 0 0 1rem 0.5rem rgba(0, 8, 126, 0.5);
@@ -100,7 +100,7 @@
 
     border-radius: 5px;
 
-    background-color: rgb(134, 110, 139);
+    background-color: var(--universal-button-color-inactive);
     border-bottom: 0.3rem solid rgb(0, 0, 0);
     border-left: 0.3rem solid rgb(0, 0, 0);
     box-shadow: 0 0 0.5rem 0.25rem rgba(124, 124, 124, 0.5);
@@ -138,7 +138,7 @@
 
     border-radius: 5px;
 
-    background-color: rgb(247, 204, 255);
+    background-color: var(--universal-button-color);
     border-bottom: 0.3rem solid rgb(124, 0, 107);
     border-left: 0.3rem solid rgb(124, 0, 107);
     box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
@@ -166,7 +166,8 @@
 
     border-radius: 5px;
 
-    background-color: rgb(255, 203, 203);
+    color: white;
+    background-color: var(--universal-button-color-selected);
     border-bottom: 0.3rem solid rgb(255, 0, 0);
     border-left: 0.3rem solid rgb(255, 0, 0);
     box-shadow: 0 0 0.5rem 0.25rem rgba(126, 0, 0, 0.5);
@@ -196,7 +197,7 @@
     padding: 2rem 4rem;
     border-radius: 10px;
 
-    background-color: rgb(247, 204, 255);
+    background-color: var(--screen-color-two);
     border-top: 0rem solid rgb(124, 0, 107);
     border-right: 0rem solid rgb(124, 0, 107);
     border-bottom: 0.5rem solid rgb(124, 0, 107);
@@ -258,7 +259,7 @@
         border-right: 0rem solid rgb(124, 0, 107);
         border-bottom: 0.5rem solid rgb(124, 0, 107);
         border-left: 0.5rem solid rgb(124, 0, 107);
-        background-color: rgb(247, 204, 255);
+        background-color: var(--screen-color-two);
         box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
     }

@@ -15,24 +15,26 @@ function NewTimer({timerOpened, setTimerOpened}) {
     
     const [hours, setHours] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"]) / 3600000) : 0);
     const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 0);
-    const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 1);
+    const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 0);
     const [timerStatus, setTimerStatus] = useState(timerOpened in Timer ? Timer[timerOpened]["timerStatus"] : true);
 
-    const oldTimer = useRef({ hours, minutes, seconds, timerStatus });
+    const addedTime = (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
+    const oldTimer = useRef({
+                            "timerAmount": addedTime,
+                            "timerStatus": timerStatus
+                        });
     const areEqual = (obj1, obj2) => {
 
         return Object.keys(obj1).length === Object.keys(obj2).length
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
-    };
-    const isUnchanged = areEqual(oldTimer.current, { hours, minutes, seconds, timerStatus });
-    
 
+    };
+    const isUnchanged = areEqual(oldTimer.current, { "timerAmount": addedTime, "timerStatus": timerStatus });
+    
     
     const creatingTimer = () => {
 
         helpers_Player_UIIndicatorSounds(buttonClickKey);
-
-        const addedTime = (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
 
         setTimer(prev =>({
 

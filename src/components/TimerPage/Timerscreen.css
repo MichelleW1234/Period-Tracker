@@ -21,6 +21,25 @@
   
 }
 
+
+.timerContainer{
+
+  max-height: 50vh;
+  width: 60rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 1fr);
+  align-items: start;
+  overflow-y: auto;
+
+  gap: 3rem;
+  padding: 3rem;
+
+}
+
+
+
+
+
 .timer{
 
     width: 100%;
@@ -32,7 +51,7 @@
     padding: 3rem;
     border-radius: 25px;
 
-    background-color: rgb(254, 193, 255);
+    background-color: var(--screen-color-two);
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
     box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
@@ -60,6 +79,6 @@
     border-left: 0.25rem solid rgb(11, 0, 57);
     border-bottom: 0.25rem solid rgb(11, 0, 57);
     box-shadow: 0 0 0.5rem 0.25rem rgb(112, 125, 196);
-    background-color: rgb(220, 221, 255);
+    background-color: var(--screen-color-one);
 
 }

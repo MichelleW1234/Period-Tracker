@@ -9,7 +9,7 @@
   padding: 4rem;
   border-radius: 50px;
 
-  background-color: rgb(210, 210, 255);
+  background-color: var(--screen-color-one);
   border-left: 1rem solid rgb(0, 0, 114);
   border-bottom: 1rem solid rgb(0, 0, 114);
   box-shadow: 0 0 1rem 0.5rem rgba(6, 0, 126, 0.5);
@@ -67,7 +67,7 @@
   border-radius: 25px;
   gap: 1rem;
 
-  background-color: rgb(254, 193, 255);
+  background-color: var(--screen-color-two);
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
@@ -164,14 +164,14 @@
 
 .ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done {
 
-  background-color: rgb(47, 0, 255);
+  background-color: var(--progression-bar-done-cell);
 
 }
 
 
 .ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted {
 
-  background-color: rgb(211, 201, 255);
+  background-color: var(--progression-bar-not-done-cell);
 }
 
 
@@ -215,7 +215,7 @@
   padding: 1rem;
   border-radius: 10px;
 
-  background-color: rgb(254, 204, 255);
+  background-color: var(--screen-color-two);
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
@@ -249,7 +249,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
+  background-color: var(--universal-button-color);
   color: black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
@@ -274,7 +274,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(120, 106, 139);
+  background-color: var(--universal-button-color-inactive);
   color: black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
@@ -319,7 +319,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
+  background-color: var(--universal-button-color);
   color: black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
@@ -350,7 +350,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-  background-color: rgb(220, 194, 255);
+  background-color: var(--universal-button-color);
   color: black;
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
