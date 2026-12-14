@@ -40,7 +40,6 @@
 
     gap: 2rem;
 
-
 }
 
 .lapsContainer{
@@ -82,15 +81,15 @@
     align-items: center;
     justify-content: center;
 
-    padding: 1rem 2rem;
+    padding: 2rem;
     gap: 1rem;
-    border-radius: 25px;
+    border-radius: 10px;
 
     border: 0.25rem dashed rgb(126, 126, 255);
 
     img {
 
-        width: 10rem;
+        width: 5rem;
 
     }
 

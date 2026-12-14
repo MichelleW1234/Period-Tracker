@@ -7,8 +7,6 @@ import EditingFlag from "./EditingFlag.jsx";
 import TaskCreation from "./TaskCreation.jsx";
 import EventsAndTasks from "./EventsAndTasks.jsx";
 
-import useKeyboardShortcut from "../../../hooks/useKeyboardShortcut.js";
-
 import "./OptionsFlag.css";
 
 
@@ -18,17 +16,6 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
     const [newTask, setNewTask] = useState({});
     const [event, setEvent] = useState({});
 
-
-    useKeyboardShortcut("Escape", () => {
-    
-        helpers_Player_UIIndicatorSounds(buttonClickKey);
-        setCurrentDate(-1);
-        setEvent({});
-        setHoliday("");
-
-    },
-        ".close"
-    );
 
 
 
@@ -70,7 +57,7 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
 
             <div className="buttonrow">
 
-                <button className="longButton close" onClick = {() => {
+                <button className="longButton" onClick = {() => {
                     helpers_Player_UIIndicatorSounds(buttonClickKey);
                     setCurrentDate(-1);
                     setEvent({});

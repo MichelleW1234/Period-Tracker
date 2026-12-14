@@ -9,8 +9,6 @@ import { useTime } from "../../providers/Time/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
 import { selectKey, swipeKey } from "../../constants.js";
 
-import useKeyboardShortcut from "../../hooks/useKeyboardShortcut.js";
-
 import "./Homescreen.css";
 
 
@@ -35,34 +33,7 @@ function Homescreen() {
   const blanks = new Date(year, month, 1).getDay();
 
 
-
   const timeoutRef= useRef(null);
-
-
-
-  useKeyboardShortcut("ArrowLeft", () => {
-  
-    if(currentDate === -1) {
-
-      backMonth();
-      
-    }
-
-  },
-      ".backward"
-  );
-
-  useKeyboardShortcut("ArrowRight", () => {
-  
-    if(currentDate === -1) {
-
-      forwardMonth();
-
-    }
-
-  },
-      ".forward"
-  );
 
 
 

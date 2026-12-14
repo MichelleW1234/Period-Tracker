@@ -36,6 +36,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
         year: "numeric"
     });
 
+    
 
 
     

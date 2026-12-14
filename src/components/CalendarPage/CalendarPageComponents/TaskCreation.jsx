@@ -25,6 +25,8 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
     const isUnchanged = areEqual(oldTask.current, newTask);
 
 
+
+
     const addTask = () => {
 
         helpers_Player_UIIndicatorSounds(confirmedCreationKey);

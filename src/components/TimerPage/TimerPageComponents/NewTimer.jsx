@@ -30,7 +30,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
     };
     const isUnchanged = areEqual(oldTimer.current, { "timerAmount": addedTime, "timerStatus": timerStatus });
-    
+
     
     const creatingTimer = () => {
 
@@ -171,7 +171,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                     <div className="buttonrow">
 
-                        <button className="buttonActive" onClick={() => setTimerOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive QuitAndClose" onClick={() => setTimerOpened(-1)}>Quit and Close</button>
 
                         {isUnchanged ? (
 
@@ -179,7 +179,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                         ) : (
                             
-                            <button className="buttonActive" onClick={() => creatingTimer()}>Save and Close</button>
+                            <button className="buttonActive SaveAndClose" onClick={() => creatingTimer()}>Save and Close</button>
 
                         )}
                         

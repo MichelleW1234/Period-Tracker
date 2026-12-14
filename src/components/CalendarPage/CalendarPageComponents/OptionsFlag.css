@@ -340,6 +340,34 @@
 }
 
 
+.addCalendarItemButtonInactive{
+
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.5rem;
+  border-radius: 5px;
+  border-top: 0px solid black;
+  border-right: 0px solid black;
+  border-left: 0.5rem solid black;
+  border-bottom: 0.5rem solid black;
+  background-color: var(--universal-button-color-inactive);
+  color: black;
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+  img {
+
+    width: 3rem;
+
+  }
+
+}
+
+
+
 .longButton{
 
   width: 50%;

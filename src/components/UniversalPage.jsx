@@ -27,6 +27,8 @@ function UniversalPage() {
     const [currentTab, setCurrentTab] = useState(0);
 
     
+
+    
     return (
 
         <>
@@ -35,20 +37,21 @@ function UniversalPage() {
 
                 <div className = "NavBarContainer">
 
-                    <button className={currentTab === 0 ? "buttonChosen" : "buttonActive"} onClick={() => {
+                    <button className={currentTab === 0 ? "buttonChosen Calendar" : "buttonActive Calendar"} onClick={() => {
                         
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(0);
                         
                     }}> Calendar 
                     </button>
-                    <button className={currentTab === 1 ? "buttonChosen" : "buttonActive"} onClick={() => {
+                    <button className={currentTab === 1 ? "buttonChosen Workspace" : "buttonActive Workspace"} onClick={() => {
                         
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(1);
                         
-                    }}> Workspace </button>
-                    <button className={currentTab === 2 ? "buttonChosen" : "buttonActive"} onClick={() => {
+                    }}> Workspace
+                    </button>
+                    <button className={currentTab === 2 ? "buttonChosen Timekeepers" : "buttonActive Timekeepers"} onClick={() => {
                         
                         helpers_Player_UIIndicatorSounds(buttonClickKey);
                         setCurrentTab(2);

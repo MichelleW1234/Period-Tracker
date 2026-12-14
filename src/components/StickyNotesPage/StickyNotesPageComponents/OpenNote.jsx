@@ -4,6 +4,8 @@ import { useStickyNotes } from "../../../providers/StickyNotes/UseStickyNotes.js
 import { useState, useRef } from "react";
 
 import "./OpenNote.css";
+import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
+import { buttonClickKey } from "../../../constants.js";
 
 
 
@@ -21,6 +23,7 @@ function OpenNote({ noteOpened, setNoteOpened }) {
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
     };
     const isUnchanged = areEqual(oldNote.current, { note, title });
+
     
 
     const saveNote = () => {
@@ -29,7 +32,7 @@ function OpenNote({ noteOpened, setNoteOpened }) {
             ...prev,
 
             [noteOpened]: {
-                "title": title,
+                "title": title === "" ? "Untitled" : title,
                 "note": note,
                 "date": new Date().toLocaleString()
             }
@@ -56,6 +59,7 @@ function OpenNote({ noteOpened, setNoteOpened }) {
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Untitled"
+                            onBlur = {(e) => setTitle(e.target.value.trim() === "" ? "Untitled" : e.target.value)}
                         />
                     </div>
 
@@ -67,15 +71,19 @@ function OpenNote({ noteOpened, setNoteOpened }) {
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
                             placeholder="Type your note here..."
+                            onBlur = {(e) => setNote(e.target.value.trim() === "" ? "" : e.target.value.trim)}
                         />
                     </div>
 
                     <div className="buttonrow">
-                        <button className="buttonActive" onClick={() => setNoteOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive QuitAndClose" onClick={() => setNoteOpened(-1)}>Quit and Close</button>
 
                         {isUnchanged ? (
+
                             <button className="buttonInactive">Save and Close</button>
+                            
                         ) : (
+
                             <button className="buttonActive" onClick={() => saveNote()}>Save and Close</button>
                         )}
 

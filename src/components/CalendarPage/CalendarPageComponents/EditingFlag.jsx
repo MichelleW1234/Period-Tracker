@@ -6,8 +6,6 @@ import { useTime } from "../../../providers/Time/UseTime.jsx";
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 import { buttonClickKey, confirmedCreationKey, selectKey, swipeKey } from "../../../constants.js";
 
-import useKeyboardShortcut from "../../../hooks/useKeyboardShortcut.js";
-
 import "./EditingFlag.css";
 
 
@@ -47,23 +45,6 @@ function EditingFlag({event, setEvent, setTab}) {
   const newEnd = Object.keys(event).length > 0 ? new Date(event["end"]).setHours(...event["endTime"].split(":").map(Number)) : -1;
 
 
-
-
-  useKeyboardShortcut("ArrowLeft", () => {
-  
-    backMonth();
-
-  },
-      ".backward"
-  );
-
-  useKeyboardShortcut("ArrowRight", () => {
-  
-    forwardMonth();
-
-  },
-      ".forward"
-  );
   
 
   
@@ -379,16 +360,16 @@ function EditingFlag({event, setEvent, setTab}) {
 
                 {isUnchanged ? (
 
-                  <button className="buttonInactive">Save</button>
+                  <button className="buttonInactive">Save </button>
 
                 ) : (
 
-                  <button className="buttonActive" onClick = {() => {
+                  <button className="buttonActive Save" onClick = {() => {
                     
                     confirm();
                     setTab(0);
                       
-                  }}>Save</button>
+                  }}>Save </button>
 
                 )}
 
