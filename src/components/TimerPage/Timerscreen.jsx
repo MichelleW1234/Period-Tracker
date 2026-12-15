@@ -106,7 +106,12 @@ function Timerscreen (){
 
                                     <div key = {id} className="timer">
                                         <div className="eventButtonRow">
-                                            <button className = "deleteButton" onClick = {() => setTimerOpened(id)}> &#9776; </button>
+                                            <button className = "deleteButton" onClick = {() => {
+                                                
+                                                helpers_Player_UIIndicatorSounds(buttonClickKey);
+                                                setTimerOpened(id);
+                                            
+                                            }}> &#9776; </button>
                                             <button className = "deleteButton" onClick = {() => deleteTimer(id)}> X </button>
                                         </div>
 
@@ -200,7 +205,12 @@ function Timerscreen (){
 
                         </div>
 
-                        <button className = "longButton2" onClick ={() => setTimerOpened(crypto.randomUUID())}>
+                        <button className = "longButton2" onClick ={() => {
+
+                            helpers_Player_UIIndicatorSounds(buttonClickKey);
+                            setTimerOpened(crypto.randomUUID());
+                        
+                        }}>
                             <img src={clock}/>
                             <h1> + </h1>
                         </button>

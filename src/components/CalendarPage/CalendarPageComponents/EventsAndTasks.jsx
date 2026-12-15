@@ -235,8 +235,7 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                                             </button>  
                                             <button className="deleteButton" onClick = {() => {
 
-                                                helpers_Player_UIIndicatorSounds(deleteEntryKey);
-                                                
+                                                helpers_Player_UIIndicatorSounds(deleteEntryKey); 
                                                 deleteEvent(id);
                                             
                                             }}>&times;</button>
@@ -298,7 +297,6 @@ function EventsAndTasks({currentDate, holiday, setTab, setEvent, setNewTask}) {
                                                 onClick = {() => {
 
                                                     helpers_Player_UIIndicatorSounds(buttonClickKey);
-                                                    
                                                     setNewTask({"date": item["date"],
                                                                 "title": item["title"],
                                                                 "remind": item["remind"],

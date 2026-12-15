@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-import { buttonClickKey} from "../../../constants.js";
+import { buttonClickKey, cancelKey} from "../../../constants.js";
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
 
 import EditingFlag from "./EditingFlag.jsx";
@@ -58,7 +58,7 @@ function OptionsFlag({currentDate, setCurrentDate, holiday, setHoliday}) {
             <div className="buttonrow">
 
                 <button className="longButton" onClick = {() => {
-                    helpers_Player_UIIndicatorSounds(buttonClickKey);
+                    helpers_Player_UIIndicatorSounds(cancelKey);
                     setCurrentDate(-1);
                     setEvent({});
                     setHoliday("");

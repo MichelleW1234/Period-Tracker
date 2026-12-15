@@ -5,7 +5,7 @@ import { useState, useRef } from "react";
 
 import "./OpenNote.css";
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { buttonClickKey } from "../../../constants.js";
+import { cancelKey, confirmedCreationKey } from "../../../constants.js";
 
 
 
@@ -22,11 +22,15 @@ function OpenNote({ noteOpened, setNoteOpened }) {
         return Object.keys(obj1).length === Object.keys(obj2).length
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
     };
-    const isUnchanged = areEqual(oldNote.current, { note, title });
+
+    //TODO: Make the other ones like this!!!!
+    const isUnchanged = noteOpened in StickyNotes ? areEqual(oldNote.current, { note, title }) : false;
 
     
 
     const saveNote = () => {
+
+        helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
         setStickyNotes(prev => ({
             ...prev,
@@ -71,12 +75,19 @@ function OpenNote({ noteOpened, setNoteOpened }) {
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
                             placeholder="Type your note here..."
-                            onBlur = {(e) => setNote(e.target.value.trim() === "" ? "" : e.target.value.trim)}
+                            onBlur = {(e) => setNote(e.target.value.trim())}
                         />
                     </div>
 
                     <div className="buttonrow">
-                        <button className="buttonActive QuitAndClose" onClick={() => setNoteOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive QuitAndClose" onClick={() => {
+                            
+                            helpers_Player_UIIndicatorSounds(cancelKey);
+                            setNoteOpened(-1);
+                            
+                        }}>
+                        Quit and Close
+                        </button>
 
                         {isUnchanged ? (
 

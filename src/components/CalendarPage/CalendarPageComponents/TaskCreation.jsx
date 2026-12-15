@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { confirmedCreationKey, buttonClickKey, selectKey } from "../../../constants.js";
+import { confirmedCreationKey, buttonClickKey, selectKey, cancelKey } from "../../../constants.js";
 
 import {useTask} from "../../../providers/Task/UseTask.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
@@ -86,7 +86,7 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
             <div className="buttonrow">
                 <button className="buttonActive" onClick = {() => {
 
-                    helpers_Player_UIIndicatorSounds(buttonClickKey);
+                    helpers_Player_UIIndicatorSounds(cancelKey);
                     setNewTask({});
                     setTab(0);
 

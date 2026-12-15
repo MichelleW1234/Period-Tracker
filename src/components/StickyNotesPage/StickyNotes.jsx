@@ -72,7 +72,12 @@ function StickyNotes (){
                                         </div>
 
                                         <div className="eventButtonRow">
-                                            <button className = "deleteButton" onClick={() => setNoteOpened(id)}> &#9776; </button>
+                                            <button className = "deleteButton" onClick={() => {
+                                                
+                                                helpers_Player_UIIndicatorSounds(buttonClickKey);
+                                                setNoteOpened(id);
+                                                
+                                            }}> &#9776; </button>
                                             <button className = "deleteButton" onClick = {() => deleteNote(id)}>X</button>
                                         </div>
 

@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 import { useTimer } from "../../../providers/Timer/UseTimer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { buttonClickKey, selectKey } from "../../../constants.js";
+import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey } from "../../../constants.js";
 
 import "./NewTimer.css";
 
@@ -14,7 +14,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
     const {Timer, setTimer} = useTimer();
     
     const [hours, setHours] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"]) / 3600000) : 0);
-    const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 0);
+    const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 5);
     const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 0);
     const [timerStatus, setTimerStatus] = useState(timerOpened in Timer ? Timer[timerOpened]["timerStatus"] : true);
 
@@ -29,26 +29,35 @@ function NewTimer({timerOpened, setTimerOpened}) {
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
 
     };
-    const isUnchanged = areEqual(oldTimer.current, { "timerAmount": addedTime, "timerStatus": timerStatus });
+    const isUnchanged = timerOpened in Timer ? areEqual(oldTimer.current, { "timerAmount": addedTime, "timerStatus": timerStatus }) : false;
 
     
     const creatingTimer = () => {
 
-        helpers_Player_UIIndicatorSounds(buttonClickKey);
+        if (addedTime < 5000) {
 
-        setTimer(prev =>({
+            //TODO: create an error message for this
+            helpers_Player_UIIndicatorSounds(errorKey);
 
-            ...prev,
-            [timerOpened] : {
-                "timerAmount": addedTime,
-                "timeProgress": 0, 
-                "timerStatus": timerStatus,
-                "alarmTriggered" : false
-            }
-        
-        }));
+        } else {
 
-        setTimerOpened(-1);
+            helpers_Player_UIIndicatorSounds(confirmedCreationKey);
+
+            setTimer(prev =>({
+
+                ...prev,
+                [timerOpened] : {
+                    "timerAmount": addedTime,
+                    "timeProgress": 0, 
+                    "timerStatus": timerStatus,
+                    "alarmTriggered" : false
+                }
+            
+            }));
+
+            setTimerOpened(-1);
+
+        }
 
     }
     
@@ -133,7 +142,7 @@ function NewTimer({timerOpened, setTimerOpened}) {
                             <input 
                                 className="timerInput"
                                 type="number"
-                                min="1"
+                                min="0"
                                 max="59"
                                 step="1"
                                 value={seconds}
@@ -145,8 +154,8 @@ function NewTimer({timerOpened, setTimerOpened}) {
                                 }}
                                 onBlur={() => {
 
-                                    if (seconds === "" || Number(seconds) < 1) {
-                                        setSeconds(1);
+                                    if (seconds === "" || Number(seconds) < 0) {
+                                        setSeconds(0);
                                     } else if (Number(seconds) > 59) {
                                         setSeconds(59);
                                     }
@@ -163,7 +172,12 @@ function NewTimer({timerOpened, setTimerOpened}) {
                             <input 
                                 type="checkbox" 
                                 checked={timerStatus}
-                                onChange={(e) => setTimerStatus(e.target.checked)}
+                                onChange={(e) => {
+                                    
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                    setTimerStatus(e.target.checked);
+                                
+                                }}
                             />
                             Start timer on creation
                         </label>
@@ -171,7 +185,12 @@ function NewTimer({timerOpened, setTimerOpened}) {
 
                     <div className="buttonrow">
 
-                        <button className="buttonActive QuitAndClose" onClick={() => setTimerOpened(-1)}>Quit and Close</button>
+                        <button className="buttonActive QuitAndClose" onClick={() => {
+                            
+                            helpers_Player_UIIndicatorSounds(cancelKey);
+                            setTimerOpened(-1);
+                        
+                        }}>Quit and Close</button>
 
                         {isUnchanged ? (
 

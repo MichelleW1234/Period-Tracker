@@ -4,7 +4,7 @@ import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
 import { useTime } from "../../../providers/Time/UseTime.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { buttonClickKey, confirmedCreationKey, selectKey, swipeKey } from "../../../constants.js";
+import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../../../constants.js";
 
 import "./EditingFlag.css";
 
@@ -105,6 +105,7 @@ function EditingFlag({event, setEvent, setTab}) {
 
   const backMonth = () => {
 
+    // TODO: increase volume
     helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 0) {
@@ -122,6 +123,7 @@ function EditingFlag({event, setEvent, setTab}) {
 
   const forwardMonth = () => {
 
+    // TODO: increase volume
     helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 11) {
@@ -352,7 +354,7 @@ function EditingFlag({event, setEvent, setTab}) {
 
                 <button className="buttonActive" onClick = {() => {
 
-                  helpers_Player_UIIndicatorSounds(buttonClickKey);
+                  helpers_Player_UIIndicatorSounds(cancelKey);
                   setEvent({});
                   setTab(0);
 
