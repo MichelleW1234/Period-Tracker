@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 import { useTimer } from "../../../providers/Timer/UseTimer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey } from "../../../constants.js";
+import { errorKey, cancelKey, confirmedCreationKey, selectKey } from "../../../constants.js";
 
 import "./NewTimer.css";
 
@@ -17,6 +17,8 @@ function NewTimer({timerOpened, setTimerOpened}) {
     const [minutes, setMinutes] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 3600000) / 60000) : 5);
     const [seconds, setSeconds] = useState(timerOpened in Timer ? Math.floor((Timer[timerOpened]["timerAmount"] % 60000) / 1000) : 0);
     const [timerStatus, setTimerStatus] = useState(timerOpened in Timer ? Timer[timerOpened]["timerStatus"] : true);
+    const [error, setError] = useState("");
+
 
     const addedTime = (hours * 60 * 60 * 1000) + (minutes * 60 * 1000) + (seconds * 1000);
     const oldTimer = useRef({
@@ -31,13 +33,33 @@ function NewTimer({timerOpened, setTimerOpened}) {
     };
     const isUnchanged = timerOpened in Timer ? areEqual(oldTimer.current, { "timerAmount": addedTime, "timerStatus": timerStatus }) : false;
 
+    const timeoutRef= useRef(null);
+
     
+
+
+    const errorMessageTimer = () => {
+  
+        setError("ERROR: Minimum timer length is 5 seconds.");
+
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+
+        timeoutRef.current = setTimeout(() => {
+            setError("");
+            timeoutRef.current = null;
+        }, 5000);
+        
+    }
+
+
     const creatingTimer = () => {
 
         if (addedTime < 5000) {
 
-            //TODO: create an error message for this
             helpers_Player_UIIndicatorSounds(errorKey);
+            errorMessageTimer();
 
         } else {
 
@@ -182,6 +204,8 @@ function NewTimer({timerOpened, setTimerOpened}) {
                             Start timer on creation
                         </label>
                     </div>
+
+                    <p className="timerError">{error}</p>
 
                     <div className="buttonrow">
 

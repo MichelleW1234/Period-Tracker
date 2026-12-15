@@ -6,7 +6,7 @@ import { useTime } from "../Time/UseTime.jsx";
 import {useTimer} from "../Timer/UseTimer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
-import { taskNotificationKey } from "../../constants.js";
+import { timerNotificationKey } from "../../constants.js";
 
 
 export function TimerInformerProvider ({ children }) {
@@ -48,7 +48,7 @@ export function TimerInformerProvider ({ children }) {
         if (newAdditions.length > 0){
         
             // TODO: 
-            helpers_Player_UIIndicatorSounds(taskNotificationKey);
+            helpers_Player_UIIndicatorSounds(timerNotificationKey);
 
             setTimer(prev => {
 

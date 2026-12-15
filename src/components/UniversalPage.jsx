@@ -9,7 +9,7 @@ import { useTaskInformer } from "../providers/TaskInformer/UseTaskInformer.jsx";
 import { useTimerInformer } from "../providers/TimerInformer/UseTimerInformer.jsx";
 
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
-import { buttonClickKey, deleteEntryKey } from "../constants.js";
+import { buttonClickKey, deleteEntryKey} from "../constants.js";
 
 import clock from "../../assets/images/clock.png";
 import calendar from "../../assets/images/calendar.png";

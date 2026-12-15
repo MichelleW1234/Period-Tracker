@@ -1,4 +1,4 @@
-import { buttonClickKey, cancelKey, confirmedCreationKey, deleteEntryKey, eventNotificationKey, selectKey, swipeKey,taskNotificationKey } from "../constants";
+import { buttonClickKey, cancelKey, confirmedCreationKey, deleteEntryKey, errorKey, eventNotificationKey, selectKey, swipeKey,taskNotificationKey, timerNotificationKey } from "../constants";
 
 import buttonClick from "./../music/buttonClick.mp3";
 import confirmedCreation from "./../music/confirmedCreation.mp3";
@@ -8,6 +8,8 @@ import deleteEntry from "./../music/delete.mp3";
 import taskNotification from "./../music/taskNotification.mp3";
 import select from "./../music/select.mp3";
 import cancel from "./../music/cancel.mp3";
+import error from "./../music/error.mp3";
+import timerNotification from "./../music/timerNotification.mp3";
 
 
 export const helpers_Player_UIIndicatorSounds = (parameter_Key_SoundToPlay) => {
@@ -21,7 +23,9 @@ export const helpers_Player_UIIndicatorSounds = (parameter_Key_SoundToPlay) => {
         [swipeKey] : swipe,
         [taskNotificationKey] : taskNotification,
         [selectKey] : select,
-        [cancelKey] : cancel
+        [cancelKey] : cancel,
+        [errorKey] : error,
+        [timerNotificationKey] : timerNotification
 
     };
 

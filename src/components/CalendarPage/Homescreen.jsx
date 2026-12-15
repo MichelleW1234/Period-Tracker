@@ -39,8 +39,7 @@ function Homescreen() {
 
   
   const backMonth = () => {
-
-    // TODO: increase volume
+    
     helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 0) {
