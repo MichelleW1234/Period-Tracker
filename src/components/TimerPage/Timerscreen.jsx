@@ -87,7 +87,7 @@ function Timerscreen (){
 
                 <div className="overallContainer">
 
-                    <div className="outerStickyNotesContainer">
+                    <div className="outerTimerContainer">
 
                         <div className="timerContainer">
 
@@ -137,7 +137,7 @@ function Timerscreen (){
 
                                                 </div>
 
-                                                <div className = "ProgressBar_ComponentContainer-Template--Progressionbar">
+                                                <div className = "timerscreen_ProgressBar_ComponentContainer-Template--Progressionbar">
 
                                                     {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
 
@@ -147,17 +147,17 @@ function Timerscreen (){
 
                                                             notStarted ? (
 
-                                                                <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                                <div key = {num} className="timerscreen_ProgressBar_ComponentContainer-Template--ProgressionbarCell timerScreen_ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
 
                                                             ) : (
 
                                                                 num <= Math.min(100, Math.max(0, Math.floor((Timer[id]["timeProgress"] / Timer[id]["timerAmount"]) * 100))) ? (
 
-                                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--Done"></div>
+                                                                    <div key = {num} className="timerscreen_ProgressBar_ComponentContainer-Template--ProgressionbarCell timerScreen_ProgressBar_ComponentContainer-Template--ProgressionbarCell--done"></div>
 
                                                                 ) : (
 
-                                                                    <div key = {num} className="ProgressBar_ComponentContainer-Template--ProgressionbarCell ProgressBar_ComponentContainer-Template--ProgressionbarCell--NotStarted"></div>
+                                                                    <div key = {num} className="timerscreen_ProgressBar_ComponentContainer-Template--ProgressionbarCell"></div>
 
                                                                 )
 

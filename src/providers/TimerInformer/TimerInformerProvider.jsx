@@ -47,7 +47,6 @@ export function TimerInformerProvider ({ children }) {
 
         if (newAdditions.length > 0){
         
-            // TODO: 
             helpers_Player_UIIndicatorSounds(timerNotificationKey);
 
             setTimer(prev => {

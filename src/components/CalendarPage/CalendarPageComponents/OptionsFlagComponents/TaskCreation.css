@@ -1,0 +1,72 @@
+.taskBox {
+
+  width: 75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4rem;
+  padding: 4rem;
+  border-radius: 50px;
+
+  border-top: none;
+  border-right: none;
+  color: black;
+  border-bottom: 1rem solid var(--screen-border-color-one);
+  border-left: 1rem solid var(--screen-border-color-one);
+  background-color: var(--screen-color-one);
+  box-shadow: 0 0 1rem 0.5rem rgba(209, 200, 255, 50%);
+
+  textarea{
+
+    height: 10rem;
+    width: 100%;
+
+    padding: 2rem;
+    border-radius: 10px;
+    
+    border-top: none;
+    border-right: none;
+    color: black;
+    border-bottom: 0.5rem solid var(--screen-border-color-two);
+    border-left: 0.5rem solid var(--screen-border-color-two);
+    background-color: var(--screen-color-two);
+    box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
+
+  }
+  
+}
+
+
+.taskSection {
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1rem;
+}
+
+
+.taskReminder{
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+  
+  border-top: none;
+  border-right: none;
+  color: black;
+  border-bottom: 0.5rem solid var(--screen-border-color-two);
+  border-left: 0.5rem solid var(--screen-border-color-two);
+  background-color: var(--screen-color-two);
+  box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
+
+}

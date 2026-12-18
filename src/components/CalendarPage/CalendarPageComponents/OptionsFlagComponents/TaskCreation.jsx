@@ -1,19 +1,35 @@
-import { useRef } from "react";
+import { useState, useRef } from "react";
 
-import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { confirmedCreationKey, buttonClickKey, selectKey, cancelKey } from "../../../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../../../helpers/helpers.js";
+import { confirmedCreationKey, selectKey, cancelKey } from "../../../../constants.js";
 
-import {useTask} from "../../../providers/Task/UseTask.jsx";
-import { useTime } from "../../../providers/Time/UseTime.jsx";
+import {useTask} from "../../../../providers/Task/UseTask.jsx";
+import { useTime } from "../../../../providers/Time/UseTime.jsx";
 
 import "./TaskCreation.css";
 
 
 
-function TaskCreation({ newTask, setNewTask, setTab}) {
+function TaskCreation({ currentDate, taskId, setTaskId, setTab}) {
 
     const {Task, setTask} = useTask();
     const {dayNow} = useTime();
+
+    const [newTask, setNewTask] = useState(taskId in Task 
+                                        ? {"date": Task[taskId]["date"],
+                                            "title": Task[taskId]["title"],
+                                            "remind": Task[taskId]["remind"],
+                                            "reminderTriggered": Task[taskId]["reminderTriggered"],
+                                            "status": Task[taskId]["status"]
+                                            }
+                                        : {"date": currentDate,
+                                            "title": "Untitled",
+                                            "remind": false,
+                                            "reminderTriggered": false,
+                                            "status": false,
+                                            }
+                                    );
+
 
     const oldTask = useRef(newTask);
     const areEqual = (obj1, obj2) => {
@@ -22,7 +38,7 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
     
     };
-    const isUnchanged = areEqual(oldTask.current, newTask);
+    const isUnchanged = taskId in Task ? areEqual(oldTask.current, newTask) : false;
 
 
 
@@ -31,20 +47,18 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
 
         helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
-        const newTaskId = newTask["id"] === -1 ? crypto.randomUUID() : newTask["id"];
-
         setTask(prev => ({
             ...prev,
-            [newTaskId]: {
+            [taskId]: {
                 "date": newTask["date"],
-                "title": newTask["title"] !== "" ? newTask["title"] : "Untitled",
+                "title": newTask["title"],
                 "remind": newTask["remind"],
                 "reminderTriggered": newTask["date"] >= dayNow ? false : newTask["reminderTriggered"],
                 "status": newTask["status"]
             }
         }));
 
-        setNewTask({});
+        setTaskId(-1);
 
     }
 
@@ -62,10 +76,12 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                     onChange={(e) => {
 
                         helpers_Player_UIIndicatorSounds(selectKey);
-
-                        setNewTask({...newTask, "title": e.target.value});
+                        setNewTask({...newTask, "title": e.target.value.trim()});
 
                     }}
+                    onBlur = {(e) => 
+                        setNewTask({...newTask, "title": e.target.value.trim() === "" ? "Untitled" : e.target.value.trim()}
+                    )}
                     placeholder="Untitled"
                 />
             </div>
@@ -76,7 +92,12 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                     <input 
                         type="checkbox" 
                         checked = {newTask["remind"]} 
-                        onChange={() => setNewTask({...newTask, "remind": !newTask["remind"]})} 
+                        onChange={() => {
+
+                            helpers_Player_UIIndicatorSounds(selectKey);
+                            setNewTask({...newTask, "remind": !newTask["remind"]})
+                        
+                        }} 
                         disabled={newTask["date"] < dayNow}
                     />
                     Remind me on the day of the task
@@ -87,7 +108,7 @@ function TaskCreation({ newTask, setNewTask, setTab}) {
                 <button className="buttonActive" onClick = {() => {
 
                     helpers_Player_UIIndicatorSounds(cancelKey);
-                    setNewTask({});
+                    setTaskId(-1);
                     setTab(0);
 
                 }}>Back</button>

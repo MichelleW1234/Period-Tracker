@@ -1,37 +1,47 @@
 import {useState, useRef} from "react";
 
-import { usePeriodData } from "../../../providers/PeriodData/UsePeriodData.jsx";
-import { useTime } from "../../../providers/Time/UseTime.jsx";
+import { usePeriodData } from "../../../../providers/PeriodData/UsePeriodData.jsx";
+import { useTime } from "../../../../providers/Time/UseTime.jsx";
 
-import { helpers_Player_UIIndicatorSounds } from "../../../helpers/helpers.js";
-import { buttonClickKey, cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../../../constants.js";
+import { helpers_Player_UIIndicatorSounds } from "../../../../helpers/helpers.js";
+import { cancelKey, confirmedCreationKey, selectKey, swipeKey } from "../../../../constants.js";
 
 import "./EditingFlag.css";
 
 
-function EditingFlag({event, setEvent, setTab}) {
+function EditingFlag({currentDate, eventId, setEventId, setTab}) {
 
-  const {setPeriodData} = usePeriodData();
+  const {PeriodData, setPeriodData} = usePeriodData();
   const {Time} = useTime();
 
-  const oldEvent = useRef(event);
-  const areEqual = (obj1, obj2) => {
-      
-    const normalize = (obj) => ({
-        ...obj,
-        startTime: obj.startTime || "00:00",
-        endTime: obj.endTime || "23:59"
-    });
 
-    const a = normalize(obj1);
-    const b = normalize(obj2);
-
-    return Object.keys(a).length === Object.keys(b).length
-        && Object.keys(a).every(key => a[key] === b[key]);
-
-  };
-  const isUnchanged = areEqual(oldEvent.current, event);
-
+  const [event, setEvent] = useState(eventId in PeriodData 
+                            ? {"start": new Date(new Date(PeriodData[eventId]["startDate"]).getFullYear(), new Date(PeriodData[eventId]["startDate"]).getMonth(), new Date(PeriodData[eventId]["startDate"]).getDate()).getTime(), 
+                                "startTime": new Date(PeriodData[eventId]["startDate"]).toLocaleTimeString("en-US", {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                    hour12: false
+                                    }), 
+                                "end": new Date(new Date(PeriodData[eventId]["endDate"]).getFullYear(), new Date(PeriodData[eventId]["endDate"]).getMonth(), new Date(PeriodData[eventId]["endDate"]).getDate()).getTime(), 
+                                "endTime": new Date(PeriodData[eventId]["endDate"]).toLocaleTimeString("en-US", {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                    hour12: false
+                                    }), 
+                                "title": PeriodData[eventId]["title"],
+                                "remind": PeriodData[eventId]["remind"],
+                                "reminderTriggered": PeriodData[eventId]["reminderTriggered"],
+                                "details": PeriodData[eventId]["details"]
+                              }
+                            : {"start": currentDate, 
+                              "startTime": "00:00", 
+                              "end": currentDate, 
+                              "endTime": "23:59", 
+                              "title": "Untitled", 
+                              "remind": -1, 
+                              "reminderTriggered": false, 
+                              "details": ""}
+                            );
   const [month, setMonth] = useState(new Date(event["start"]).getMonth());
   const [year, setYear] = useState(new Date(event["start"]).getFullYear());
 
@@ -40,9 +50,18 @@ function EditingFlag({event, setEvent, setTab}) {
     month: "long"
   });
   const blanks = new Date(year, month, 1).getDay();
-
   const newStart = Object.keys(event).length > 0 ? new Date(event["start"]).setHours(...event["startTime"].split(":").map(Number)) : -1;
   const newEnd = Object.keys(event).length > 0 ? new Date(event["end"]).setHours(...event["endTime"].split(":").map(Number)) : -1;
+
+
+  const oldEvent = useRef(event);
+  const areEqual = (obj1, obj2) => {
+
+    return Object.keys(obj1).length === Object.keys(obj2).length
+        && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
+
+  };
+  const isUnchanged = eventId in PeriodData ? areEqual(oldEvent.current, event) : false;
 
 
   
@@ -67,45 +86,24 @@ function EditingFlag({event, setEvent, setTab}) {
 
     helpers_Player_UIIndicatorSounds(confirmedCreationKey);
 
-    if (event["id"] === -1) {
-
-      const newId = crypto.randomUUID(); 
-
-      setPeriodData(prev => ({
+    setPeriodData(prev => ({
         ...prev,
-        [newId]: {
-            "startDate": newStart,
-            "endDate": newEnd,
-            "title": event["title"] === "" ? "Untitled" : event["title"],
-            "remind": event["remind"],
-            "reminderTriggered": false,
-            "details" : event["details"]
+        [eventId]: {
+          "startDate": newStart,
+          "endDate": newEnd,
+          "title": event["title"] === "" ? "Untitled" : event["title"],
+          "remind": event["remind"],
+          "reminderTriggered": newStart - event["remind"] > Time || event["remind"] === -1 ? false : event["reminderTriggered"],
+          "details" : event["details"]
         }
-      }));
+    }));
 
-    } else {
-
-      setPeriodData(prev => ({
-          ...prev,
-          [event["id"]]: {
-            "startDate": newStart,
-            "endDate": newEnd,
-            "title": event["title"] === "" ? "Untitled" : event["title"],
-            "remind": event["remind"],
-            "reminderTriggered": newStart - event["remind"] > Time ? false : event["reminderTriggered"],
-            "details" : event["details"]
-          }
-      }));
-
-    }
-
-    setEvent({});
+    setEventId(-1);
 
   }
 
   const backMonth = () => {
 
-    // TODO: increase volume
     helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 0) {
@@ -123,7 +121,6 @@ function EditingFlag({event, setEvent, setTab}) {
 
   const forwardMonth = () => {
 
-    // TODO: increase volume
     helpers_Player_UIIndicatorSounds(swipeKey);
 
     if (month === 11) {
@@ -250,20 +247,23 @@ function EditingFlag({event, setEvent, setTab}) {
                   <div className="eventDetails">
                     <h1> Start Time: </h1>
                     <input 
-                        className="input"
-                        type="time"
-                        value={event["startTime"] ?? ""}
-                        onChange={(e) => {
+                      className="input"
+                      type="time"
+                      value={event["startTime"] ?? ""}
+                      onClick = {(e) => {
+                        helpers_Player_UIIndicatorSounds(selectKey);
+                      }}
+                      onChange={(e) => {
 
-                          helpers_Player_UIIndicatorSounds(selectKey);
-                          setEvent((prev) => ({
-                            ...prev,
-                            "startTime": e.target.value,
-                            "reminderTriggered": false
-                          }));
+                        helpers_Player_UIIndicatorSounds(selectKey);
+                        setEvent((prev) => ({
+                          ...prev,
+                          "startTime": e.target.value || "00:00",
+                        }));
 
-                        }}
+                      }}
                     />
+                    
                   </div>
 
                   <div className="eventDetails">
@@ -272,12 +272,15 @@ function EditingFlag({event, setEvent, setTab}) {
                         className="input"
                         type="time"
                         value={event["endTime"] ?? ""}
+                        onClick = {(e) => {
+                          helpers_Player_UIIndicatorSounds(selectKey);
+                        }}
                         onChange={(e) => {
                           
                           helpers_Player_UIIndicatorSounds(selectKey);
                           setEvent((prev) => ({
                             ...prev,
-                            "endTime": e.target.value
+                            "endTime": e.target.value  || "00:00",
                           }));
 
                         }}
@@ -289,13 +292,15 @@ function EditingFlag({event, setEvent, setTab}) {
                     <select 
                       className="input"
                       value = {event["remind"]} 
+                      onClick = {(e) => {
+                        helpers_Player_UIIndicatorSounds(selectKey);
+                      }}
                       onChange = {(e) => {
                         
                         helpers_Player_UIIndicatorSounds(selectKey);
                         setEvent((prev) => ({
                                           ...prev,
                                           "remind": Number(e.target.value),
-                                          "reminderTriggered": false
                                         }))
 
                       }}
@@ -355,7 +360,7 @@ function EditingFlag({event, setEvent, setTab}) {
                 <button className="buttonActive" onClick = {() => {
 
                   helpers_Player_UIIndicatorSounds(cancelKey);
-                  setEvent({});
+                  setEventId(-1);
                   setTab(0);
 
                 }}>Back</button>

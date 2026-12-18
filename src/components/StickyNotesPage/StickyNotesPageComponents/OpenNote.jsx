@@ -23,7 +23,6 @@ function OpenNote({ noteOpened, setNoteOpened }) {
             && Object.keys(obj1).every(key => obj1[key] === obj2[key]);
     };
 
-    //TODO: Make the other ones like this!!!!
     const isUnchanged = noteOpened in StickyNotes ? areEqual(oldNote.current, { note, title }) : false;
 
     
@@ -36,7 +35,7 @@ function OpenNote({ noteOpened, setNoteOpened }) {
             ...prev,
 
             [noteOpened]: {
-                "title": title === "" ? "Untitled" : title,
+                "title": title,
                 "note": note,
                 "date": new Date().toLocaleString()
             }

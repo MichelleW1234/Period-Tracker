@@ -110,6 +110,9 @@ function NewTimer({timerOpened, setTimerOpened}) {
                                 max="23"
                                 step="1"
                                 value={hours}
+                                onClick = {(e) => {
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                }}
                                 onChange={(e) => {
                                     
                                     helpers_Player_UIIndicatorSounds(selectKey);
@@ -139,6 +142,9 @@ function NewTimer({timerOpened, setTimerOpened}) {
                                 max="59"
                                 step="1"
                                 value={minutes}
+                                onClick = {(e) => {
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                }}
                                 onChange={(e) => {
                                     
                                     helpers_Player_UIIndicatorSounds(selectKey);
@@ -168,6 +174,9 @@ function NewTimer({timerOpened, setTimerOpened}) {
                                 max="59"
                                 step="1"
                                 value={seconds}
+                                onClick = {(e) => {
+                                    helpers_Player_UIIndicatorSounds(selectKey);
+                                }}
                                 onChange={(e) => {
                                     
                                     helpers_Player_UIIndicatorSounds(selectKey);
