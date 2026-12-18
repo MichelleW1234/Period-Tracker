@@ -28,14 +28,14 @@
 
 
     /*borders*/
-    --universal-button-border-color: rgb(220, 194, 255);
-    --universal-button-border-color-inactive: rgb(123, 108, 142);
-    --universal-button-border-color-selected: rgb(111, 0, 255);
+    --universal-button-border-color: rgb(56, 0, 129);
+    --universal-button-border-color-inactive: rgb(54, 0, 126);
+    --universal-button-border-color-selected: rgb(46, 0, 106);
 
     --universal-border-color-one: rgb(200, 212, 255);
 
-    --screen-border-color-one: rgb(209, 200, 255);
-    --screen-border-color-two: rgb(241, 203, 255);
+    --screen-border-color-one: rgb(21, 0, 124);
+    --screen-border-color-two: rgb(84, 0, 115);
 
 
 

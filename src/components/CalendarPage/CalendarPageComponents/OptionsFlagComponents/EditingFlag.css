@@ -12,9 +12,9 @@
     border-top: none;
     border-right: none;
     color: black;
-    border-bottom: 1rem solid var(--screen-border-color-one);
-    border-left: 1rem solid var(--screen-border-color-one);
-    background-color: var(--screen-color-one);
+    border-bottom: 1rem solid var(--screen-border-color-two);
+    border-left: 1rem solid var(--screen-border-color-two);
+    background-color: var(--screen-color-two);
     box-shadow: 0 0 1rem 0.5rem rgba(209, 200, 255, 50%);
 }
 
@@ -105,10 +105,10 @@
     border-top: none;
     border-right: none;
     color: black;
-    border-bottom: 0.3rem solid var(--screen-border-color-one);
-    border-left: 0.3rem solid var(--screen-border-color-one);
-    background-color: var(--screen-color-one);
-    box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
+    border-bottom: 0.3rem solid var(--universal-button-border-color-inactive);
+    border-left: 0.3rem solid var(--universal-button-border-color-inactive);
+    background-color: var(--universal-button-color-inactive);
+    box-shadow: 0 0 0.5rem 0.25rem rgba(120, 114, 146, 0.5);
 }
 
 
@@ -124,7 +124,7 @@
 
     border-radius: 5px;
 
-    border: 0.25rem dashed hsl(var(--blue-hue), calc(var(--saturation-variation-one) - var(--inactive)));
+    border: 0.25rem dashed rgb(126, 126, 255);
 
 }
 
@@ -145,10 +145,10 @@
     border-top: none;
     border-right: none;
     color: black;
-    border-bottom: 0.3rem solid var(--screen-border-color-one);
-    border-left: 0.3rem solid var(--screen-border-color-one);
-    background-color: var(--screen-color-one);
-    box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
+    border-bottom: 0.3rem solid var(--universal-button-border-color);
+    border-left: 0.3rem solid var(--universal-button-border-color);
+    background-color: var(--universal-button-color);
+    box-shadow: 0 0 0.5rem 0.25rem rgba(123, 117, 150, 0.5);
 
     transition: transform 0.3s ease;
 
@@ -176,9 +176,9 @@
     border-top: none;
     border-right: none;
     color: black;
-    border-bottom: 0.3rem solid var(--screen-border-color-one);
-    border-left: 0.3rem solid var(--screen-border-color-one);
-    background-color: var(--screen-color-one);
+    border-bottom: 0.3rem solid var(--universal-button-border-color-selected);
+    border-left: 0.3rem solid var(--universal-button-border-color-selected);
+    background-color: var(--universal-button-color-selected);
     box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
 
     transition: transform 0.3s ease;
@@ -265,13 +265,13 @@
         padding: 2rem;
         border-radius: 10px;
         
-            border-top: none;
-            border-right: none;
-            color: black;
-            border-bottom: 0.5rem solid var(--screen-border-color-one);
-            border-left: 0.5rem solid var(--screen-border-color-one);
-            background-color: var(--screen-color-one);
-            box-shadow: 0 0 0.5rem 0.25rem rgba(209, 200, 255, 50%);
+        border-top: none;
+        border-right: none;
+        color: black;
+        border-bottom: 0.5rem solid var(--screen-border-color-one);
+        border-left: 0.5rem solid var(--screen-border-color-one);
+        background-color: var(--screen-color-one);
+        box-shadow: 0 0 0.5rem 0.25rem rgba(115, 110, 142, 0.5);
 
     }
 
