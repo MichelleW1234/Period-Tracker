@@ -1,5 +1,4 @@
 import {HashRouter} from "react-router-dom";
-import {useEffect} from "react";
 
 import UniversalPage from "./components/UniversalPage.jsx";
 import ScrollToTop from "./ScrollToTop.jsx";

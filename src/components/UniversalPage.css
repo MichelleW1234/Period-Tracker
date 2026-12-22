@@ -109,6 +109,7 @@
   flex-direction: column;
   overflow-y: auto;
   align-items: center;
+  position: relative;
 
   padding: 5rem;
   gap: 3rem;
@@ -152,6 +153,48 @@
 }
 
 
+
+
+.specialDayImageOne {
+
+  height: 30rem;
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: -1;
+
+}
+
+
+.specialDayImageTwo {
+
+  height: 30rem;
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: -1;
+
+}
+
+.specialDayImageThree {
+
+  height: 30rem;
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: -1;
+
+}
+
+.specialDayImageFour {
+
+  height: 30rem;
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: -1;
+
+}
 
 
 .NavBarContainer{

@@ -15,18 +15,9 @@ function WhiteBoard() {
             value={WhiteBoard}
             onChange={(e) => {
 
-                if (e.target.value.length > 3128) {
-
-                    e.preventDefault();
-
-                } else {
-
-                    setWhiteBoard(e.target.value);
-
-                }
+                setWhiteBoard(e.target.value.slice(0, 1755));
                 
-            }}
-                
+            }}  
                 
         > 
         </textarea>

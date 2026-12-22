@@ -64,7 +64,10 @@ function StopWatch() {
 
                         helpers_Player_UIIndicatorSounds(confirmedCreationKey);
                         
-                        setStopWatch(prev => ({...prev, "laps": [...prev["laps"], prev["totalTime"]]}))}
+                        setStopWatch(prev => ({
+                            ...prev, 
+                            "laps": [...prev["laps"], prev["totalTime"]]
+                        }))}
                         
                     }>
                         <img src ={flag}/>
@@ -83,13 +86,26 @@ function StopWatch() {
             </div>
 
             <div className="buttonrow"> 
+
+                {StopWatch["totalTime"] > 0 ? (
                 
-                <button className = "buttonActive" onClick = {() => {
-                    
-                    helpers_Player_UIIndicatorSounds(buttonClickKey);
-                    setStopWatch(prev => ({...prev, "totalTime": 0, "laps": []}))}
-                    
-                }> &#x21BB; </button>
+                    <button className = "buttonActive" onClick = {() => {
+                        
+                        helpers_Player_UIIndicatorSounds(buttonClickKey);
+                        setStopWatch(prev => ({
+                            ...prev, 
+                            "totalTime": 0, 
+                            "laps": [],
+                            "status": false
+                        }))}
+                        
+                    }> &#x21BB; </button>
+
+                ) : (
+
+                    <button className = "buttonInactive"> &#x21BB; </button>
+
+                )}
 
                 {StopWatch["totalTime"] < 86399000 ? (
 
@@ -102,7 +118,7 @@ function StopWatch() {
 
                 ) : (
 
-                    <button className = "buttonActive"> {"\u25B6"} </button>
+                    <button className = "buttonInactive"> {"\u25B6"} </button>
 
                 )}
                

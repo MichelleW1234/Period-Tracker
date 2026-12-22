@@ -66,9 +66,9 @@ function StickyNotes (){
                                     <div key={id} className="stickyNote">
 
                                         <div className="noteContent">
-                                            <h1>{note["title"].length > 25 ? note["title"].slice(0, 25) + "..." : note["title"]}</h1>
+                                            <h1>{note["title"].length > 20 ? note["title"].slice(0, 20) + "..." : note["title"]}</h1>
                                             <h2>Last saved: {note["date"]}</h2>
-                                            <h2>Content: {note["note"].length > 25 ? note["note"].slice(0, 25) + "..." : note["note"]}</h2>
+                                            <h2>Content: {note["note"].length > 20 ? note["note"].slice(0, 20) + "..." : note["note"]}</h2>
                                         </div>
 
                                         <div className="eventButtonRow">

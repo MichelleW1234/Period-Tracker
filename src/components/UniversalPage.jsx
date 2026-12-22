@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 import Homescreen from "./CalendarPage/Homescreen.jsx";
 import Timerscreen from "./TimerPage/Timerscreen.jsx";
@@ -7,6 +7,9 @@ import StickyNotes from "./StickyNotesPage/StickyNotes.jsx";
 import { useEventInformer } from "../providers/EventInformer/UseEventInformer.jsx";
 import { useTaskInformer } from "../providers/TaskInformer/UseTaskInformer.jsx";
 import { useTimerInformer } from "../providers/TimerInformer/UseTimerInformer.jsx";
+import { useTime } from "../providers/Time/UseTime.jsx";
+import {useHolidays} from "../providers/Holidays/UseHolidays.jsx";
+
 
 import { helpers_Player_UIIndicatorSounds } from "../helpers/helpers.js";
 import { buttonClickKey, deleteEntryKey} from "../constants.js";
@@ -15,18 +18,44 @@ import clock from "../../assets/images/clock.png";
 import calendar from "../../assets/images/calendar.png";
 import clipboard from "../../assets/images/clipboard.png";
 
+import pumpkin from "../../assets/images/SpecialDayDesigns/pumpkin.png";
+import fireworks from "../../assets/images/SpecialDayDesigns/fireworks.png";
+import newyears from "../../assets/images/SpecialDayDesigns/newyears.png";
+import snowman from "../../assets/images/SpecialDayDesigns/snowman.png";
+
 import "./UniversalPage.css";
 
 
 function UniversalPage() {
 
+    const {dayNow} = useTime();
     const {EventInformer, setEventInformer} = useEventInformer();
     const {TaskInformer, setTaskInformer} = useTaskInformer();
     const {TimerInformer, setTimerInformer} = useTimerInformer();
+    const {Holidays} = useHolidays();
 
     const [currentTab, setCurrentTab] = useState(0);
 
-    
+    const holidayToday = Object.entries(Holidays).filter(([key, value]) => value === dayNow).map(([key, value]) => key);
+
+    const specialHolidays = {
+
+        "Halloween": pumpkin,
+        "New Year's Eve": newyears,
+        "New Year's Day": newyears,
+        "Christmas Eve": snowman,
+        "Christmas Day": snowman,
+        "Independence Day": fireworks,
+        "Valentine's Day": fireworks,
+        "St. Patrick's Day": fireworks,
+        "Easter Sunday": fireworks,
+        "Cinco de Mayo": fireworks,
+        "Mother's Day": fireworks,
+        "Memorial Day": fireworks,
+        "Thanksgiving": fireworks,
+        "Kwanzaa": fireworks,
+
+    }
 
     
     return (
@@ -72,6 +101,21 @@ function UniversalPage() {
                 ) : (
 
                     <Timerscreen/>
+
+                )}
+
+                {holidayToday !== "" ? (
+
+                    <>
+                        <img className = "specialDayImageOne" src = {specialHolidays[holidayToday]}/>
+                        <img className = "specialDayImageTwo" src = {specialHolidays[holidayToday]}/>
+                        <img className = "specialDayImageThree" src = {specialHolidays[holidayToday]}/>
+                        <img className = "specialDayImageFour" src = {specialHolidays[holidayToday]}/>
+                    </>
+
+                ) : (
+
+                    null
 
                 )}
 

@@ -1,8 +1,10 @@
 .whiteBoard{
 
-    width: 80rem;
-    height: 60rem;
-
+    width: 60rem;
+    height: 50rem;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    
     padding: 5rem;    
     border-radius: 25px;
 
@@ -10,8 +12,5 @@
     border-bottom: 0.5rem solid black;
     background-color: var(--screen-color-one);
     box-shadow: 0 0 1rem 0.5rem rgb(112, 125, 196);
-
-    overflow-y: hidden;
-    overflow-x: hidden;
 
 }

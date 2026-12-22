@@ -6,7 +6,7 @@ import { usePeriodData } from "../../providers/PeriodData/UsePeriodData.jsx";
 import { useTask } from "../../providers/Task/UseTask.jsx";
 import { useTime } from "../../providers/Time/UseTime.jsx";
 
-import { helpers_Player_UIIndicatorSounds } from "../../helpers/helpers.js";
+import { helpers_Player_UIIndicatorSounds, refreshHolidays } from "../../helpers/helpers.js";
 import { selectKey, swipeKey } from "../../constants.js";
 
 import "./Homescreen.css";
@@ -20,20 +20,16 @@ function Homescreen() {
   const {dayNow} = useTime();
 
   const [currentDate, setCurrentDate] = useState(-1);
-  const [month, setMonth] = useState(new Date().getMonth());
-  const [year, setYear] = useState(new Date().getFullYear());
-  const [holidays, setHolidays] = useState([]);
+  const [month, setMonth] = useState(new Date(dayNow).getMonth());
+  const [year, setYear] = useState(new Date(dayNow).getFullYear());
+  const [holidays, setHolidays] = useState(refreshHolidays(year));
   const [holiday, setHoliday] = useState("");
-  const [error, setError] = useState("");
 
   const daysInMonth = new Date(year, month + 1,0).getDate();
   const monthName = new Date(2000, month).toLocaleString("en-US", {
     month: "long"
   });
   const blanks = new Date(year, month, 1).getDay();
-
-
-  const timeoutRef= useRef(null);
 
 
 
@@ -72,49 +68,12 @@ function Homescreen() {
 
   }
 
-  const errorMessageTimer = () => {
-  
-    setError("ERROR: Failed to retrieve holidays.");
-
-    if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-    }
-
-    timeoutRef.current = setTimeout(() => {
-        setError("");
-        timeoutRef.current = null;
-    }, 5000); 
-    
-  }
 
   useEffect(() => {
     
-    async function getHolidays() {
-
-        const response = await fetch(
-            `https://date.nager.at/api/v3/PublicHolidays/${year}/US`
-        );
-
-        if (!response.ok) {
-            errorMessageTimer();
-            throw new Error("Failed to retrieve holidays.");
-        }
-
-        const newHolidays = await response.json();
-        const cleanedHolidays = newHolidays.map(holiday => ({
-                                    date: new Date(holiday.date + "T00:00:00"),
-                                    name: holiday.name
-                                }));
-
-        setHolidays(cleanedHolidays);
-
-    }
-
-    getHolidays();
+    setHolidays(refreshHolidays(year));
 
   }, [year]);
-
-  
 
   
   return (
@@ -181,7 +140,7 @@ function Homescreen() {
                                     date >= new Date(new Date(event["startDate"]).getFullYear(), new Date(event["startDate"]).getMonth(), new Date(event["startDate"]).getDate()).getTime()
                                 ).length;
                 const tasks = Object.entries(Task).filter(([, task]) => date === task["date"] && task["status"] === false).length;
-                const todayHoliday = holidays.find(holiday => holiday.date.getTime() === date);
+                const todayHoliday = Object.entries(holidays).filter(([key, value]) => value === date).map(([key, value]) => key);
 
                 return(
 
@@ -196,7 +155,7 @@ function Homescreen() {
                       onClick = {() => {
                         helpers_Player_UIIndicatorSounds(selectKey);
                         setCurrentDate(date);
-                        setHoliday(todayHoliday !== undefined ? todayHoliday.name : "");
+                        setHoliday(todayHoliday.length > 0 ? todayHoliday[0] : "");
                       }}
                     >
 
@@ -218,9 +177,9 @@ function Homescreen() {
 
                       )}
 
-                      {todayHoliday !== undefined ? (
+                      {todayHoliday.length > 0 ? (
 
-                        <p className="calendarCellHoliday">{todayHoliday.name.length > 7 ? todayHoliday.name.slice(0, 7) + "..." : todayHoliday.name}</p>
+                        <p className="calendarCellHoliday">{todayHoliday[0].length > 7 ? todayHoliday[0].slice(0, 7) + "..." : todayHoliday[0]}</p>
 
                       ) : (
 
@@ -254,8 +213,6 @@ function Homescreen() {
         </div>
 
       </div>
-
-      <h2 className="error">{error}</h2>
       
     </>
   );

@@ -12,17 +12,18 @@ import { StickyNotesProvider } from './providers/StickyNotes/StickyNotesProvider
 import { TimerInformerProvider } from './providers/TimerInformer/TimerInformerProvider.jsx';
 import { WhiteBoardProvider } from './providers/WhiteBoard/WhiteBoardProvider.jsx';
 import { StopWatchProvider } from './providers/StopWatch/StopWatchProvider.jsx';
+import { HolidaysProvider } from './providers/Holidays/HolidaysProvider.jsx';
 
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <TimeProvider>
-      <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider><WhiteBoardProvider><StopWatchProvider>
+      <PeriodDataProvider><TaskProvider><StickyNotesProvider><TimerProvider><WhiteBoardProvider><StopWatchProvider><HolidaysProvider>
         <TimerInformerProvider><EventInformerProvider><TaskInformerProvider>
           <App />
         </TaskInformerProvider></EventInformerProvider></TimerInformerProvider>
-      </StopWatchProvider></WhiteBoardProvider></TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
+      </HolidaysProvider></StopWatchProvider></WhiteBoardProvider></TimerProvider></StickyNotesProvider></TaskProvider></PeriodDataProvider>
     </TimeProvider>
   </StrictMode>
 )

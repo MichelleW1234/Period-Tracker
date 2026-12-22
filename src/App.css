@@ -2,6 +2,53 @@
 
   /*background colors:*/
 
+  --pink-normal-background: rgb(241, 203, 255);
+  --purple-normal-background: rgb(220, 194, 255);
+  --blue-normal-background: rgb(209, 200, 255);
+
+  --pink-normal-border-font: rgb(91, 0, 124);
+  --purple-normal-border-font: rgb(50, 0, 116);
+  --blue-normal-border-font: rgb(19, 0, 117);
+
+  --pink-normal-shadow: rgb(182, 152, 192);
+  --purple-normal-shadow: rgb(164, 144, 189);
+  --blue-normal-shadow: rgb(163, 156, 199);
+
+
+
+
+  /*
+  --pink-highlighted-background: ;
+  --purple-highlighted-background:;
+  --blue-highlighted-background:;
+
+  --pink-highlighted-border-font:;
+  --purple-highlighted-border-font:;
+  --blue-highlighted-border-font:;
+
+  --pink-highlighted-shadow:;
+  --purple-highlighted-shadow:;
+  --blue-highlighted-shadow:;
+
+
+
+
+
+  --pink-obscured-background:;
+  --purple-obscured-background:;
+  --blue-obscured-background:;
+
+  --pink-obscured-border-font:;
+  --purple-obscured-border-font:;
+  --blue-obscured-border-font:;
+
+  --pink-obscured-shadow:;
+  --purple-obscured-shadow:;
+  --blue-obscured-shadow:;
+  */
+
+
+
     /*buttons*/
     --universal-button-color: rgb(220, 194, 255);
     --universal-button-color-inactive: rgb(123, 108, 142);
